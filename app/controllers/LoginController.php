@@ -38,4 +38,10 @@ class LoginController extends BaseController {
             }
         }
     }
+
+    public function logout()
+    {
+        User::logout();
+        return Redirect::to('/');
+    }
 }

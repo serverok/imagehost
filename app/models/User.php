@@ -44,4 +44,9 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
         Auth::loginUsingId($userId);
     }
 
+    public static function logout()
+    {
+        Auth::logout();
+    }
+
 }

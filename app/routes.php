@@ -19,3 +19,4 @@ Route::get('/signup/resend-activation', 'SignupController@resend');
 Route::post('/signup/resend-activation', ['before' => 'csrf', 'uses' => 'SignupController@resendPost']);
 Route::get('/login', 'LoginController@index');
 Route::post('/login', ['before' => 'csrf', 'uses' => 'LoginController@post']);
+Route::get('/logout', 'LoginController@logout');
