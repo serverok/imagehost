@@ -23,4 +23,21 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
 	 */
 	protected $hidden = array('password', 'remember_token');
 
+    public static function sendActivationMail($userId) {
+        $verifyKey = str_random(30);
+        $verifyUrl = url('/signup/verify/' . $verifyKey);
+
+        $user = self::find($userId);
+        $user->remember_token = $verifyKey;
+        $user->save();
+
+        Mail::send(['text' => 'emails.auth.verify'], [
+            'name' => $user->name,
+            'verifyUrl' => $verifyUrl,
+        ], function($message) use($user) {
+            $message->to($user->email, $user->name)
+                ->subject('[ImageHost] Account Verification');
+        });
+    }
+
 }
