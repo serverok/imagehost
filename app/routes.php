@@ -12,3 +12,6 @@
 */
 
 Route::get('/', 'HomeController@index');
+Route::get('/signup', 'SignupController@index');
+Route::post('/signup', 'SignupController@post');
+Route::get('/signup/verify/{key}', 'SignupController@verify');

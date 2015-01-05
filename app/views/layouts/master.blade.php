@@ -28,14 +28,24 @@
                     <div class="navbar-collapse collapse navbar-right" id="navbar">
                         <ul class="nav navbar-nav">
                             <li>
-                                <a href="{{ url('/') }}">Home</a>
+                                <a href="/">Home</a>
+                            </li>
+                            <li>
+                                <a href="/signup">Sign up</a>
                             </li>
                         </ul>
                     </div>
                 </div>
             </nav>
         </div>
+        @if (Session::has('flash_message'))
         <div class="clearfix">&nbsp;</div>
+        <div class="alert alert-success">{{ Session::get('flash_message') }}</div>
+        @endif
+        @if (Session::has('flash_error'))
+        <div class="clearfix">&nbsp;</div>
+        <div class="alert alert-danger">{{ Session::get('flash_error') }}</div>
+        @endif
 
         @yield('content')
 
