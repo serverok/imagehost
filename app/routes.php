@@ -13,5 +13,9 @@
 
 Route::get('/', 'HomeController@index');
 Route::get('/signup', 'SignupController@index');
-Route::post('/signup', 'SignupController@post');
+Route::post('/signup', ['before' => 'csrf', 'uses' => 'SignupController@post']);
 Route::get('/signup/verify/{key}', 'SignupController@verify');
+Route::get('/signup/resend-activation', 'SignupController@resend');
+Route::post('/signup/resend-activation', ['before' => 'csrf', 'uses' => 'SignupController@resendPost']);
+Route::get('/login', 'LoginController@index');
+Route::post('/login', ['before' => 'csrf', 'uses' => 'LoginController@post']);

@@ -30,9 +30,13 @@
                             <li>
                                 <a href="/">Home</a>
                             </li>
-                            <li>
-                                <a href="/signup">Sign up</a>
-                            </li>
+                            @if (! Auth::check())
+                            <li><a href="/signup">Sign up</a></li>
+                            <li><a href="/login">Log in</a></li>
+                            @else
+                            <li><a href="#">{{ Auth::user()->name }}</a></li>
+                            <li><a href="/logout">Log out</a></li>
+                            @endif
                         </ul>
                     </div>
                 </div>

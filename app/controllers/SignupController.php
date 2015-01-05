@@ -59,4 +59,47 @@ class SignupController extends BaseController {
                 ->with('flash_message', 'Your account is now active. Login now.');
         }
     }
+
+    public function resend()
+    {
+        if (! Session::has('inactive_user_email')) {
+            return Redirect::to('/login');
+        }
+        $email = Session::get('inactive_user_email');
+        return View::make('signup.resend', [
+            'email' => $email,
+        ]);
+    }
+
+    public function resendPost()
+    {
+        if (! Session::has('inactive_user_email')) {
+            return Redirect::to('/login');
+        }
+
+        $userInfo = User::where('email', Session::get('inactive_user_email'))
+                ->first();
+        if (! $userInfo) {
+            return Redirect::to('/login');
+        }
+
+        $validator = Validator::make(Input::all(), [
+            'email' => 'required|email|unique:users,email,' . $userInfo->id,
+        ]);
+
+        if ($validator->fails()) {
+            return Redirect::back()
+                ->withErrors($validator)->withInput();
+        } else {
+            Session::forget('inactive_user_email');
+
+            $userInfo->email = Input::get('email');
+            $userInfo->save();
+
+            User::sendActivationMail($userInfo->id);
+
+            return Redirect::to('/login')
+                ->with('flash_message', 'An activation mail has been sent. Please check your mail.');
+        }
+    }
 }
