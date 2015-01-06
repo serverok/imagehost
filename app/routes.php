@@ -20,3 +20,7 @@ Route::post('/signup/resend-activation', ['before' => 'csrf', 'uses' => 'SignupC
 Route::get('/login', 'LoginController@index');
 Route::post('/login', ['before' => 'csrf', 'uses' => 'LoginController@post']);
 Route::get('/logout', 'LoginController@logout');
+Route::get('/forgot-password', 'LoginController@recover');
+Route::post('/forgot-password', ['before' => 'csrf', 'uses' => 'LoginController@recoverPost']);
+Route::get('/reset-password/{key}', 'LoginController@reset');
+Route::post('/reset-password/{key}', 'LoginController@resetPost');

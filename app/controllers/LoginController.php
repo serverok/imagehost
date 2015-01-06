@@ -44,4 +44,80 @@ class LoginController extends BaseController {
         User::logout();
         return Redirect::to('/');
     }
+
+    public function recover()
+    {
+        return View::make('login.recover');
+    }
+
+    public function recoverPost()
+    {
+        $validator = Validator::make(Input::all(), [
+            'email' => 'required|email|exists:users,email',
+        ]);
+
+        if ($validator->fails()) {
+            return Redirect::back()
+                ->withInput()->withErrors($validator);
+        } else {
+            $userInfo = User::where('email', Input::get('email'))->first();
+
+            $verifyKey = str_random(30);
+            $verifyUrl = url('/reset-password/' . $verifyKey);
+
+            $userInfo->remember_token = $verifyKey;
+            $userInfo->save();
+
+            Mail::send(['text' => 'emails.auth.recover'], [
+                'name' => $userInfo->name,
+                'verifyUrl' => $verifyUrl,
+            ], function($message) use($userInfo) {
+                $message->to($userInfo->email, $userInfo->name)
+                    ->subject('[ImageHost] Recover Password');
+            });
+
+            return Redirect::to('/login')
+                ->with('flash_message', 'We have sent a mail to the address you provided with password reset link. Please check your mail.');
+        }
+    }
+
+    public function reset($key)
+    {
+        $userInfo = User::where('remember_token', $key)->first();
+        if (! $userInfo) {
+            return Redirect::to('/login')
+                ->with('flash_error', 'Invalid verification key.');
+        }
+        return View::make('login.reset', [
+            'userInfo' => $userInfo,
+        ]);
+    }
+
+    public function resetPost($key)
+    {
+        $userInfo = User::where('remember_token', $key)->first();
+        if (! $userInfo) {
+            return Redirect::to('/login')
+                ->with('flash_error', 'Invalid verification key.');
+        }
+
+        $validator = Validator::make(Input::all(), [
+            'password' => 'required|min:8',
+            'password_confirm' => 'required|same:password',
+        ]);
+
+        if ($validator->fails()) {
+            return Redirect::back()
+                ->withInput()->withErrors($validator);
+        } else {
+            $passwordHashed = Hash::make(Input::get('password'));
+
+            $userInfo->password = $passwordHashed;
+            $userInfo->remember_token = '';
+            $userInfo->save();
+
+            return Redirect::to('/login')
+                ->with('flash_message', 'New password has been saved.');
+        }
+    }
 }
