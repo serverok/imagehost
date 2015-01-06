@@ -2,5 +2,47 @@
 
 @section('content')
 
+<div class="page-header">
+    <h1>Upload File</h1>
+</div>
+
+<link href="/css/uploadfile.min.css" rel="stylesheet">
+<script src="/js/jquery.form.js"></script>
+<script src="/js/uploadfile.min.js"></script>
+
+<div class="col-md-6">
+    <div id="fileuploader">Select File</div>
+    <div id="eventsmessage" class="text-danger"></div>
+    <script>
+    $(document).ready(function(){
+        var uploadObj = $("#fileuploader").uploadFile({
+            url: "/upload",
+            fileName: "image",
+            allowedTypes: 'jpg,png,gif,bmp,tiff',
+            autoSubmit: true,
+            dragDrop: true,
+            showDelete: false,
+            showDone: false,
+            multiple: false,
+            maxFileSize: 3145728,
+            returnType: 'json',
+            uploadButtonClass:"btn btn-default btn-lg",
+            afterUploadAll:function(){
+            },
+            onSuccess:function(files, data, xhr){
+                if (data.return == 'success') {
+                    document.location = '/upload/success/' + data.imageId;
+                } else {
+                    $("#eventsmessage").html(data.message);
+                }
+            },
+            onError: function(files, status, errMsg){
+                $("#eventsmessage").html($("#eventsmessage").html()+"<br/>Error for: "+JSON.stringify(files));
+            }
+        });
+    });
+    </script>
+</div>
+<div class="clearfix"></div>
 
 @stop
