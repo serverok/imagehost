@@ -21,11 +21,6 @@
                     <span class="glyphicon glyphicon-fullscreen"></span> Fullscreen
                 </a>
             </div>
-            <div class="col-md-6">
-                <a href="/download/{{ $imageInfo->id }}/{{ $imageInfo->seo_name }}" class="btn btn-success btn-block btn-lg">
-                    <span class="glyphicon glyphicon-download"></span> Download
-                </a>
-            </div>
         </div>
         <div class="clearfix"><hr></div>
 
@@ -33,14 +28,6 @@
             <li>
                 <h5><strong>Preview Link</strong></h5>
                 <input type="text" value="{{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}" class="form-control input-lg" rel="file-links">
-            </li>
-            <li>
-                <h5><strong>Download Link</strong></h5>
-                <input type="text" value="{{ url('/download/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}" class="form-control input-lg" rel="file-links">
-            </li>
-            <li>
-                <h5><strong>Download Link in HTML</strong></h5>
-                <input type="text" value='<a href="{{ url("/download/" . $imageInfo->id . "/" . $imageInfo->seo_name) }}">{{ url("/download/" . $imageInfo->id . "/" . $imageInfo->seo_name) }}</a>' class="form-control input-lg" rel="file-links">
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
