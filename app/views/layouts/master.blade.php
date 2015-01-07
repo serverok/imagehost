@@ -34,7 +34,14 @@
                             <li><a href="/signup">Sign up</a></li>
                             <li><a href="/login">Log in</a></li>
                             @else
-                            <li><a href="#">{{ Auth::user()->name }}</a></li>
+                            <li class="drop-down">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                                    {{ Auth::user()->name }} <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="/user/images">Images</a></li>
+                                </ul>
+                            </li>
                             <li><a href="/logout">Log out</a></li>
                             @endif
                         </ul>
