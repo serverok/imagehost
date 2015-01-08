@@ -15,4 +15,21 @@ class ImageController extends BaseController {
             'imageUrl' => $imageUrl,
         ]);
     }
+
+    public function delete($id)
+    {
+        $imageInfo = Image::where('id', $id)
+            ->where('user_id', Auth::user()->id)
+            ->first();
+        if (! $imageInfo) {
+            return Redirect::to('/user/images')
+                ->with('flash_error', 'Image not found.');
+        }
+
+        Image::remove($id);
+
+        $page = Input::has('page') ? (int) Input::get('page') : 1;
+        return Redirect::to('/user/images?page=' . $page)
+            ->with('flash_message', 'Image has been deleted.');
+    }
 }
