@@ -13,6 +13,9 @@
             <a href="/view/{{ $image->id }}/{{ $image->seo_name }}">
                 <img src="/uploads/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
             </a>
+            <div class="caption">
+                <a href="/image-delete/{{ $image->id }}?page={{ Input::get('page') }}" class="btn btn-danger btn-sm" role="button" onclick="javascript:return confirm('Are you sure, you want to delete?');">Delete</a>
+            </div>
         </div>
     </div>
     @endforeach
