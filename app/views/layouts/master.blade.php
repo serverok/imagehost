@@ -30,6 +30,7 @@
                             <li>
                                 <a href="/">Home</a>
                             </li>
+                            <li><a href="/gallery">Gallery</a></li>
                             @if (! Auth::check())
                             <li><a href="/signup">Sign up</a></li>
                             <li><a href="/login">Log in</a></li>
