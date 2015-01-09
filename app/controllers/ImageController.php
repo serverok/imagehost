@@ -41,4 +41,20 @@ class ImageController extends BaseController {
             'images' => $images,
         ]);
     }
+
+    public function setType($id)
+    {
+        $imageInfo = Image::where('id', $id)
+            ->where('user_id', Auth::user()->id)
+            ->first();
+        if (! $imageInfo) {
+            return 0;
+        }
+
+        $newType = ($imageInfo->type == 'private') ? 'public' : 'private';
+
+        $imageInfo->type = $newType;
+        $imageInfo->save();
+        return $newType;
+    }
 }
