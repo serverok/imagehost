@@ -32,4 +32,13 @@ class ImageController extends BaseController {
         return Redirect::to('/user/images?page=' . $page)
             ->with('flash_message', 'Image has been deleted.');
     }
+
+    public function gallery()
+    {
+        $images = Image::orderBy('id', 'desc')
+            ->paginate(16);
+        return View::make('image.gallery', [
+            'images' => $images,
+        ]);
+    }
 }
