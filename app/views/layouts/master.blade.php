@@ -40,6 +40,7 @@
                                 </a>
                                 <ul class="dropdown-menu" role="menu">
                                     <li><a href="/user/images">Images</a></li>
+                                    <li><a href="/user/change-password">Settings</a></li>
                                 </ul>
                             </li>
                             <li><a href="/logout">Log out</a></li>
