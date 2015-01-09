@@ -29,3 +29,5 @@ Route::get('/upload/success/{id}', 'UploadController@success');
 Route::get('/view/{id}/{seo_name}', 'ImageController@index');
 Route::get('/user/images', ['before' => 'auth', 'uses' => 'UserController@images']);
 Route::get('/image-delete/{id}', ['before' => 'auth', 'uses' => 'ImageController@delete']);
+Route::get('/user/change-password', ['before' => 'auth', 'uses' => 'UserController@password']);
+Route::post('/user/change-password', ['before' => 'csrf|auth', 'uses' => 'UserController@passwordPost']);
