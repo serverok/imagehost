@@ -35,3 +35,21 @@ Route::get('/gallery', 'ImageController@gallery');
 Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
+
+
+/***************
+* Admin Routes
+***************/
+Route::get('/admin', 'Admin\\AuthController@index');
+Route::post('/admin', ['before' => 'csrf', 'uses' => 'Admin\\AuthController@loginPost']);
+
+Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
+    Route::get('/logout', 'Admin\\AuthController@logout');
+    Route::get('/home', 'Admin\\HomeController@index');
+});
+
+Route::filter('adminAuth', function()
+{
+    if (!Session::has('ADMIN_USERNAME') || !Session::has('ADMIN_PASSWORD'))
+        return Redirect::to('admin');
+});
