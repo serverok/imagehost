@@ -49,4 +49,21 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
         Auth::logout();
     }
 
+    public static function imageCount($id)
+    {
+        return Image::where('user_id', $id)->count();
+    }
+
+    public static function remove($id)
+    {
+        $images = Image::where('user_id', $id)->get();
+
+        foreach ($images as $image) {
+            Image::remove($image->id);
+        }
+
+        $userInfo = User::find($id);
+        $userInfo->delete();
+    }
+
 }

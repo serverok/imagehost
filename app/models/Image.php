@@ -14,4 +14,13 @@ class Image extends Eloquent {
 
         $imageInfo->delete();
     }
+
+    public static function sizeReadable($sizeInBytes)
+    {
+        if ($sizeInBytes > (1024 * 1024)) {
+            return number_format($sizeInBytes / (1024 * 1024), 1) . 'MB';
+        } elseif ($sizeInBytes > 1024) {
+            return number_format($sizeInBytes / 1024, 1) . 'KB';
+        }
+    }
 }
