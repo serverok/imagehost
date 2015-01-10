@@ -31,6 +31,17 @@
         <div class="navbar-collapse collapse navbar-right" id="navbar">
             <ul class="nav navbar-nav">
                 <li><a href="/admin/home"><span class="glyphicon glyphicon-home"></span> Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                        <span class="glyphicon glyphicon-user"></span> Users <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="/admin/users">All Users</a></li>
+                        <li><a href="/admin/users?status=active">Active Users</a></li>
+                        <li><a href="/admin/users?status=inactive">Inactive Users</a></li>
+                        <li><a href="/admin/users?status=suspended">Suspended Users</a></li>
+                    </ul>
+                </li>
                 <li><a href="/admin/logout"><span class="glyphicon glyphicon-log-out"></span> Log out</a></li>
             </ul>
         </div>

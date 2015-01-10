@@ -46,6 +46,11 @@ Route::post('/admin', ['before' => 'csrf', 'uses' => 'Admin\\AuthController@logi
 Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/logout', 'Admin\\AuthController@logout');
     Route::get('/home', 'Admin\\HomeController@index');
+    Route::get('/users', 'Admin\\UserController@index');
+    Route::get('/user/edit/{id}', 'Admin\\UserController@edit');
+    Route::post('/user/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\UserController@editPost']);
+    Route::get('/user/delete/{id}', 'Admin\\UserController@delete');
+    Route::get('/user/images/{id}', 'Admin\\UserController@images');
 });
 
 Route::filter('adminAuth', function()
