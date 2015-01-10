@@ -33,3 +33,5 @@ Route::get('/user/change-password', ['before' => 'auth', 'uses' => 'UserControll
 Route::post('/user/change-password', ['before' => 'csrf|auth', 'uses' => 'UserController@passwordPost']);
 Route::get('/gallery', 'ImageController@gallery');
 Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
+Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
+Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);

@@ -40,4 +40,19 @@ class UserController extends BaseController {
             }
         }
     }
+
+    public function imageSettings()
+    {
+        return View::make('user.image_settings');
+    }
+
+    public function imageSettingsPost()
+    {
+        $defaultImagePrivacy = (Input::get('default_image_privacy') == 'private') ? 'private' : 'public';
+        Auth::user()->default_image_privacy = $defaultImagePrivacy;
+        Auth::user()->save();
+
+        return Redirect::back()
+            ->with('flash_message', 'Image settings have been saved.');
+    }
 }

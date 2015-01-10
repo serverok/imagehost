@@ -18,6 +18,7 @@ class UploadController extends BaseController {
             $originalName = Input::file('image')->getClientOriginalName();
             $extension = Input::file('image')->getClientOriginalExtension();
             $size = Input::file('image')->getSize();
+            $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
 
             $image = new Image;
             $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
@@ -25,6 +26,7 @@ class UploadController extends BaseController {
             $image->file_extn = $extension;
             $image->file_size = $size;
             $image->seo_name = Str::slug($originalName);
+            $image->type = $type;
             $image->save();
 
             $destinationPath = public_path('uploads');
