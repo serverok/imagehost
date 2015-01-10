@@ -32,3 +32,4 @@ Route::get('/image-delete/{id}', ['before' => 'auth', 'uses' => 'ImageController
 Route::get('/user/change-password', ['before' => 'auth', 'uses' => 'UserController@password']);
 Route::post('/user/change-password', ['before' => 'csrf|auth', 'uses' => 'UserController@passwordPost']);
 Route::get('/gallery', 'ImageController@gallery');
+Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
