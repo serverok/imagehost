@@ -35,7 +35,8 @@ class ImageController extends BaseController {
 
     public function gallery()
     {
-        $images = Image::orderBy('id', 'desc')
+        $images = Image::where('type', 'public')
+            ->orderBy('id', 'desc')
             ->paginate(16);
         return View::make('image.gallery', [
             'images' => $images,
