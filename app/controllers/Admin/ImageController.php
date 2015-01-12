@@ -1,0 +1,70 @@
+<?php
+
+namespace Admin;
+use BaseController;
+use View;
+use Image;
+use Input;
+use Redirect;
+use Session;
+
+class ImageController extends BaseController {
+
+    public function index()
+    {
+        $images = new Image;
+        $status = 'all';
+
+        if (Input::has('status')) {
+            $images = $images->where('status', Input::get('status'));
+            $status = Input::get('status');
+        }
+        $images = $images->orderBy('id', 'desc')
+            ->paginate(10);
+
+        if ($status == 'all') {
+            $paginationLinks = $images->links();
+        } else {
+            $paginationLinks = $images->appends(array('status' => $status))->links();
+        }
+        return View::make('admin.image.index', [
+            'images' => $images,
+            'status' => $status,
+            'paginationLinks' => $paginationLinks,
+        ]);
+    }
+
+    public function activate($id)
+    {
+        Image::activate($id);
+        return Redirect::back()
+            ->with('flash_message', 'Image has been activated.');
+    }
+
+    public function inactivate($id)
+    {
+        Image::inactivate($id);
+        return Redirect::back()
+            ->with('flash_message', 'Image has been inactivated.');
+    }
+
+    public function delete($id)
+    {
+        Image::remove($id);
+        Session::flash('flash_message', 'Image has been deleted.');
+
+        if (Input::has('status')) {
+            return Redirect::back();
+        } else {
+            return Redirect::to('/admin/images');
+        }
+    }
+
+    public function view($id)
+    {
+        $imageInfo = Image::find($id);
+        return View::make('admin.image.view', [
+            'imageInfo' => $imageInfo,
+        ]);
+    }
+}

@@ -23,4 +23,18 @@ class Image extends Eloquent {
             return number_format($sizeInBytes / 1024, 1) . 'KB';
         }
     }
+
+    public static function activate($id)
+    {
+        $imageInfo = self::find($id);
+        $imageInfo->status = 'active';
+        $imageInfo->save();
+    }
+
+    public static function inactivate($id)
+    {
+        $imageInfo = self::find($id);
+        $imageInfo->status = 'inactive';
+        $imageInfo->save();
+    }
 }
