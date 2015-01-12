@@ -56,6 +56,10 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/image/inactivate/{id}', 'Admin\\ImageController@inactivate');
     Route::get('/image/delete/{id}', 'Admin\\ImageController@delete');
     Route::get('/image/{id}', 'Admin\\ImageController@view');
+    Route::get('/settings', 'Admin\\SettingsController@index');
+    Route::post('/settings', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@settingsPost']);
+    Route::get('/change-password', 'Admin\\SettingsController@changePassword');
+    Route::post('/change-password', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@changePasswordPost']);
 });
 
 Route::filter('adminAuth', function()

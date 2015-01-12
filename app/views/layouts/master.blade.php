@@ -4,7 +4,10 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ImageHost</title>
+    <title>{{ Settings::get('site_name') }}</title>
+    <meta name="title" content="{{ Settings::get('site_name') }}">
+    <meta name="description" content="{{ Settings::get('meta_description') }}">
+    <meta name="keywords" content="{{ Settings::get('meta_keywords') }}">
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
     <script src="/js/jquery.min.js"></script>
@@ -22,7 +25,7 @@
                             <span class="icon-bar"></span>
                             <span class="icon-bar"></span>
                         </button>
-                        <a href="/" class="navbar-brand">IMAGE-HOST</a>
+                        <a href="/" class="navbar-brand">{{ Settings::get('site_name') }}</a>
                     </div>
 
                     <div class="navbar-collapse collapse navbar-right" id="navbar">
