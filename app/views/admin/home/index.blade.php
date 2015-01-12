@@ -2,4 +2,40 @@
 
 @section('content')
 
+<div class="page-header">
+    <h1>Site Statistics</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="list-group">
+            <a href="/admin/images" class="list-group-item active">
+                <strong>Images</strong> <span class="badge">{{ $imagesTotal }}</span>
+            </a>
+            <a href="/admin/images?status=active" class="list-group-item">
+                Active Images <span class="badge">{{ $imagesActive }}</span>
+            </a>
+            <a href="/admin/images?status=inactive" class="list-group-item">
+                Inactive Images <span class="badge">{{ $imagesInactive }}</span>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="list-group">
+            <a href="/admin/users" class="list-group-item active">
+                <strong>Users</strong> <span class="badge">{{ $usersTotal }}</span>
+            </a>
+            <a href="/admin/users?status=active" class="list-group-item">
+                Active Users <span class="badge">{{ $usersActive }}</span>
+            </a>
+            <a href="/admin/users?status=inactive" class="list-group-item">
+                Inactive Users <span class="badge">{{ $usersInctive }}</span>
+            </a>
+            <a href="/admin/users?status=suspended" class="list-group-item">
+                Suspended Users <span class="badge">{{ $usersSuspended }}</span>
+            </a>
+        </div>
+    </div>
+</div>
+
 @stop
