@@ -1,0 +1,41 @@
+@extends('admin.layouts.master')
+
+@section('content')
+
+<div class="page-header">
+    <h1>Site Settings</h1>
+</div>
+
+{{ Form::open(['url' => '/admin/settings', 'class' => 'form-horizontal', 'role' => 'form']) }}
+    <div class="form-group">
+        {{ Form::label('site_name', 'Site Name', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('site_name', Settings::get('site_name'), ['class' => 'form-control']) }}
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('meta_description', 'Meta Description', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('meta_description', Settings::get('meta_description'), ['class' => 'form-control']) }}
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('meta_keywords', 'Meta Keywords', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('meta_keywords', Settings::get('meta_keywords'), ['class' => 'form-control']) }}
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('auto_approve', 'Auto Approve Images', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::select('auto_approve', ['1' => 'Yes', '0' => 'No'], Settings::get('auto_approve'), ['class' => 'form-control']) }}
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-offset-3 col-md-3">
+            {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
+        </div>
+    </div>
+{{ Form::close() }}
+
+@stop

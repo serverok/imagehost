@@ -25,7 +25,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a href="/" class="navbar-brand">IMAGE-HOST</a>
+            <a href="/" class="navbar-brand">{{ Settings::get('site_name') }}</a>
         </div>
 
         <div class="navbar-collapse collapse navbar-right" id="navbar">
@@ -50,6 +50,15 @@
                         <li><a href="/admin/images">All Images</a></li>
                         <li><a href="/admin/images?status=active">Active Images</a></li>
                         <li><a href="/admin/images?status=inactive">Inactive Images</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                        <span class="glyphicon glyphicon-cog"></span> Settings <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="/admin/settings">Site Settings</a></li>
+                        <li><a href="/admin/change-password">Change Password</a></li>
                     </ul>
                 </li>
                 <li><a href="/admin/logout"><span class="glyphicon glyphicon-log-out"></span> Log out</a></li>

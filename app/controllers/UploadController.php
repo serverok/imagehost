@@ -26,6 +26,7 @@ class UploadController extends BaseController {
             $image->file_extn = $extension;
             $image->file_size = $size;
             $image->seo_name = Str::slug($originalName);
+            $image->status = (Settings::get('auto_approve')) ? 'active' : 'inactive';
             $image->type = $type;
             $image->save();
 

@@ -1,0 +1,57 @@
+<?php
+
+namespace Admin;
+use BaseController;
+use View;
+use Input;
+use Settings;
+use Redirect;
+use Validator;
+use Hash;
+
+class SettingsController extends BaseController {
+
+    public function index()
+    {
+        return View::make('admin.settings.index');
+    }
+
+    public function settingsPost()
+    {
+        Settings::put('site_name', Input::get('site_name'));
+        Settings::put('meta_description', Input::get('meta_description'));
+        Settings::put('meta_keywords', Input::get('meta_keywords'));
+        Settings::put('auto_approve', Input::get('auto_approve'));
+
+        return Redirect::to('/admin/settings')
+            ->with('flash_message', 'Settings have been updated.');
+    }
+
+    public function changePassword()
+    {
+        return View::make('admin.settings.change_password');
+    }
+
+    public function changePasswordPost()
+    {
+        $validator = Validator::make(Input::all(), [
+            'password_current' => 'required',
+            'password_new' => 'required|min:6',
+            'password_new_confirm' => 'required|same:password_new',
+        ]);
+
+        if ($validator->fails()) {
+            return Redirect::back()
+                ->withErrors($validator);
+        } else {
+            if (! Hash::check(Input::get('password_current'), Settings::get('admin_pass'))) {
+                return Redirect::back()
+                    ->with('flash_error', 'Current password is invalid.');
+            } else {
+                Settings::put('admin_pass', Hash::make(Input::get('password_new')));
+                return Redirect::to('/admin/settings')
+                    ->with('flash_message', 'New password has been saved.');
+            }
+        }
+    }
+}
