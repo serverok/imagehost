@@ -50,6 +50,7 @@
                         <li><a href="/admin/images">All Images</a></li>
                         <li><a href="/admin/images?status=active">Active Images</a></li>
                         <li><a href="/admin/images?status=inactive">Inactive Images</a></li>
+                        <li><a href="/admin/spam-reports">Spam Reports</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">

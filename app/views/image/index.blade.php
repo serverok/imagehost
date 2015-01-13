@@ -34,6 +34,30 @@
                 <input type="text" value="[URL={{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}]{{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}[/URL]" class="form-control input-lg" rel="file-links">
             </li>
         </ul>
+        <div class="clearfix"><hr></div>
+
+        <button class="btn btn-default btn-lg btn-report-modal" title="Report Image" data-toggle="modal" data-target=".report-modal">
+            <span class="glyphicon glyphicon-flag"></span>
+        </button>
+        <div class="modal fade report-modal" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title">Report Submission</h4>
+                    </div>
+                    <div class="modal-body">
+                        Are you sure you want to report this submission for spam or abuse?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary btn-report-spam">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <script src="/js/ekko-lightbox.min.js"></script>
@@ -44,6 +68,14 @@ $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
 });
 $("input[rel=file-links]").click(function(){
     $(this).focus().select();
+});
+$(".btn-report-spam").click(function(){
+    $(this).button('loading');
+    var imageId = "{{ $imageInfo->id }}";
+    $.get("/image-report/" + imageId, function(msg){
+        $(".report-modal").modal("hide");
+    });
+    $(".btn-report-modal").attr("disabled", true).addClass("btn-danger");
 });
 </script>
 
