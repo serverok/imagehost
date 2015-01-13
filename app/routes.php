@@ -35,6 +35,7 @@ Route::get('/gallery', 'ImageController@gallery');
 Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
+Route::get('/image-report/{id}', 'ImageController@report');
 
 
 /***************
@@ -60,6 +61,7 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::post('/settings', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@settingsPost']);
     Route::get('/change-password', 'Admin\\SettingsController@changePassword');
     Route::post('/change-password', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@changePasswordPost']);
+    Route::get('/spam-reports', 'Admin\\SpamReportsController@index');
 });
 
 Route::filter('adminAuth', function()

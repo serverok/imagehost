@@ -59,4 +59,13 @@ class ImageController extends BaseController {
         $imageInfo->save();
         return $newType;
     }
+
+    public function report($id)
+    {
+        $imageInfo = Image::find($id);
+        if ($imageInfo) {
+            SpamReport::add($id);
+        }
+        exit();
+    }
 }
