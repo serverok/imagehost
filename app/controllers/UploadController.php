@@ -30,7 +30,15 @@ class UploadController extends BaseController {
             $image->type = $type;
             $image->save();
 
-            $destinationPath = public_path('uploads');
+            $imageFolder = floor($image->id / 1000) + 1;
+            $imageFolder = md5($imageFolder);
+            $imageFolder = substr($imageFolder, 1, 10);
+            $imageFolder = trim($imageFolder);
+
+            $image->folder = $imageFolder;
+            $image->save();
+
+            $destinationPath = public_path('uploads/' . $imageFolder);
             $fileName = $image->id . '.' . $extension;
             Input::file('image')->move($destinationPath, $fileName);
             echo json_encode([
