@@ -6,7 +6,12 @@
     <h1>
         {{ $imageInfo->file_name }}
         <br>
-        <small>Image has been uploaded successfully.</small>
+        <small>
+            Image has been uploaded successfully.
+            @if (! Settings::get('auto_approve'))
+            Administrator's approval required.
+            @endif
+        </small>
     </h1>
 </div>
 

@@ -52,6 +52,7 @@ class UploadController extends BaseController {
     public function success($id)
     {
         $imageInfo = Image::find($id);
+        Session::flash('showImage', $id);
         return View::make('upload.success', [
             'imageInfo' => $imageInfo,
         ]);
