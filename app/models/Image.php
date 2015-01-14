@@ -12,6 +12,8 @@ class Image extends Eloquent {
             File::delete($imageDir . '/' . $imageName);
         }
 
+        SpamReport::remove($id);
+
         $imageInfo->delete();
     }
 
