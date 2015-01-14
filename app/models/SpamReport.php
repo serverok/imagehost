@@ -9,4 +9,9 @@ class SpamReport extends Eloquent {
         $spamReport->ip = Net::getIP();
         $spamReport->save();
     }
+
+    public static function remove($imageId)
+    {
+        self::where('image_id', $imageId)->delete();
+    }
 }
