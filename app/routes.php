@@ -43,6 +43,9 @@ Route::get('/image-report/{id}', 'ImageController@report');
 ***************/
 Route::get('/admin', 'Admin\\AuthController@index');
 Route::post('/admin', ['before' => 'csrf', 'uses' => 'Admin\\AuthController@loginPost']);
+Route::get('/admin/forgot-password', 'Admin\\AuthController@forgotPassword');
+Route::post('/admin/forgot-password', ['before' => 'csrf', 'uses' => 'Admin\\AuthController@forgotPasswordPost']);
+Route::get('/admin/password-reset/{key}', 'Admin\\AuthController@resetPassword');
 
 Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/logout', 'Admin\\AuthController@logout');
