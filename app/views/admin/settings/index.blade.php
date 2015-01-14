@@ -32,6 +32,12 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('admin_email', 'Admin E-Mail Address', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::email('admin_email', Settings::get('admin_email'), ['class' => 'form-control', 'required' => 'required']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>
