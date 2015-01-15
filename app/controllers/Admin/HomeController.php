@@ -5,6 +5,7 @@ use BaseController;
 use View;
 use Image;
 use User;
+use SpamReport;
 
 class HomeController extends BaseController {
 
@@ -13,6 +14,7 @@ class HomeController extends BaseController {
         $imagesTotal = Image::count();
         $imagesActive = Image::where('status', 'active')->count();
         $imagesInactive = Image::where('status', 'inactive')->count();
+        $spamReports = SpamReport::count();
 
         $usersTotal = User::count();
         $usersActive = User::where('status', 'active')->count();
@@ -22,6 +24,7 @@ class HomeController extends BaseController {
         return View::make('admin.home.index', [
             'imagesTotal' => $imagesTotal,
             'imagesActive' => $imagesActive,
+            'spamReports' => $spamReports,
             'imagesInactive' => $imagesInactive,
             'usersTotal' => $usersTotal,
             'usersActive' => $usersActive,

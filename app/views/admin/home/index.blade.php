@@ -18,6 +18,9 @@
             <a href="/admin/images?status=inactive" class="list-group-item">
                 Inactive Images <span class="badge">{{ $imagesInactive }}</span>
             </a>
+            <a href="/admin/spam-reports" class="list-group-item">
+                Spam Reports <span class="badge">{{ $spamReports }}</span>
+            </a>
         </div>
     </div>
     <div class="col-md-6">
