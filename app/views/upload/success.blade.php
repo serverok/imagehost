@@ -15,7 +15,7 @@
     </h1>
 </div>
 
-<a href="/view/{{ $imageInfo->id }}/{{ $imageInfo->seo_name }}" class="btn btn-success">
+<a href="/view/{{ $imageInfo->uid }}" class="btn btn-success">
     <span class="glyphicon glyphicon-eye-open"></span> View Image
 </a>
 
