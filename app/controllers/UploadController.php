@@ -21,6 +21,7 @@ class UploadController extends BaseController {
             $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
 
             $image = new Image;
+            $image->uid = Image::getUid();
             $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
             $image->file_name = $originalName;
             $image->file_extn = $extension;
@@ -39,11 +40,11 @@ class UploadController extends BaseController {
             $image->save();
 
             $destinationPath = public_path('uploads/' . $imageFolder);
-            $fileName = $image->id . '.' . $extension;
+            $fileName = $image->uid . '.' . $extension;
             Input::file('image')->move($destinationPath, $fileName);
             echo json_encode([
                 'return' => 'success',
-                'imageId' => $image->id
+                'imageUid' => $image->uid
             ]);
         }
         exit();
@@ -51,7 +52,7 @@ class UploadController extends BaseController {
 
     public function success($id)
     {
-        $imageInfo = Image::find($id);
+        $imageInfo = Image::getByUid($id);
         Session::flash('showImage', $id);
         return View::make('upload.success', [
             'imageInfo' => $imageInfo,

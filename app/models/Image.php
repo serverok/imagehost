@@ -6,7 +6,7 @@ class Image extends Eloquent {
     {
         $imageInfo = self::find($id);
         $imageDir = public_path('/uploads/' . $imageInfo->folder);
-        $imageName = $imageInfo->id . '.' . $imageInfo->file_extn;
+        $imageName = $imageInfo->uid . '.' . $imageInfo->file_extn;
 
         if (File::exists($imageDir . '/' . $imageName)) {
             File::delete($imageDir . '/' . $imageName);
@@ -38,5 +38,28 @@ class Image extends Eloquent {
         $imageInfo = self::find($id);
         $imageInfo->status = 'inactive';
         $imageInfo->save();
+    }
+
+    public static function getUid()
+    {
+        return self::makeUid();
+    }
+
+    public static function makeUid()
+    {
+        $uidLength = mt_rand(6, 8);
+        $uidString = str_random($uidLength);
+        $uidExists = self::where('uid', $uidString)->count();
+
+        if ($uidExists) {
+            self::makeUid();
+        }
+
+        return $uidString;
+    }
+
+    public static function getByUid($uid)
+    {
+        return self::where('uid', $uid)->first();
     }
 }

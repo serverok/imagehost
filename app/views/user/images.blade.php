@@ -12,8 +12,8 @@
     @foreach ($images as $image)
         <?php $i++;?>
         <div class="thumbnail">
-            <a href="/view/{{ $image->id }}/{{ $image->seo_name }}">
-                <img src="/uploads/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
+            <a href="/view/{{ $image->uid }}">
+                <img src="/uploads/{{ $image->folder }}/{{ $image->uid }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
             </a>
             <div class="caption clearfix">
                 <div class="row">

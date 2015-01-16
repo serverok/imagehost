@@ -10,8 +10,8 @@
 
 <div class="row">
     <div class="col-md-8">
-        <a href="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->id }}.{{ $imageInfo->file_extn }}" data-toggle="lightbox" data-title="{{ $imageInfo->file_name }}">
-            <img src="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->id }}.{{ $imageInfo->file_extn }}" class="img-responsive">
+        <a href="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->uid }}.{{ $imageInfo->file_extn }}" data-toggle="lightbox" data-title="{{ $imageInfo->file_name }}">
+            <img src="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->uid }}.{{ $imageInfo->file_extn }}" class="img-responsive">
         </a>
     </div>
 </div>
