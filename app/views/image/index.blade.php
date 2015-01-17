@@ -15,15 +15,6 @@
         </a>
     </div>
     <div class="col-md-4">
-        <div class="row">
-            <div class="col-md-6">
-                <a href="{{ $imageUrl }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox" class="btn btn-info btn-block btn-lg">
-                    <span class="glyphicon glyphicon-fullscreen"></span> Fullscreen
-                </a>
-            </div>
-        </div>
-        <div class="clearfix"><hr></div>
-
         <ul class="list-unstyled">
             <li>
                 <h5><strong>Preview Link</strong></h5>
