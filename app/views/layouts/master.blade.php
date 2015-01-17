@@ -25,7 +25,7 @@
                             <span class="icon-bar"></span>
                             <span class="icon-bar"></span>
                         </button>
-                        <a href="/" class="navbar-brand">{{ Settings::get('site_name') }}</a>
+                        <a href="/" class="navbar-brand"><img src="/images/logo.png" alt="imagehostnow"></a>
                     </div>
 
                     <div class="navbar-collapse collapse navbar-right" id="navbar">
