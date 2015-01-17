@@ -30,7 +30,7 @@ class ImageController extends BaseController {
                 ->with('flash_error', 'Image not found.');
         }
 
-        $imageUrl = '/uploads/' . $imageInfo->folder . '/' . $imageInfo->uid . '.' . $imageInfo->file_extn;
+        $imageUrl = '/uploads/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn;
         return View::make('image.index', [
             'imageInfo' => $imageInfo,
             'imageUrl' => $imageUrl,
