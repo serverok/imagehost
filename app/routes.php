@@ -30,7 +30,7 @@ Route::get('/user/images', ['before' => 'auth', 'uses' => 'UserController@images
 Route::get('/image-delete/{id}', ['before' => 'auth', 'uses' => 'ImageController@delete']);
 Route::get('/user/change-password', ['before' => 'auth', 'uses' => 'UserController@password']);
 Route::post('/user/change-password', ['before' => 'csrf|auth', 'uses' => 'UserController@passwordPost']);
-Route::get('/gallery', 'ImageController@gallery');
+Route::get('/gallery', 'GalleryController@index');
 Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);

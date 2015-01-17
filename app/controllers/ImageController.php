@@ -55,17 +55,6 @@ class ImageController extends BaseController {
             ->with('flash_message', 'Image has been deleted.');
     }
 
-    public function gallery()
-    {
-        $images = Image::where('type', 'public')
-            ->where('status', 'active')
-            ->orderBy('id', 'desc')
-            ->paginate(16);
-        return View::make('image.gallery', [
-            'images' => $images,
-        ]);
-    }
-
     public function setType($id)
     {
         $imageInfo = Image::where('id', $id)
