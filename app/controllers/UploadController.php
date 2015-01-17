@@ -49,13 +49,4 @@ class UploadController extends BaseController {
         }
         exit();
     }
-
-    public function success($id)
-    {
-        $imageInfo = Image::getByUid($id);
-        Session::flash('showImage', $id);
-        return View::make('upload.success', [
-            'imageInfo' => $imageInfo,
-        ]);
-    }
 }
