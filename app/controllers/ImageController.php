@@ -5,7 +5,8 @@ class ImageController extends BaseController {
     public function index($uid)
     {
         $showImage = 1;
-        $imageInfo = Image::getByUid($uid);
+
+        $imageInfo = Image::find($uid);
 
         if (! $imageInfo) {
             $showImage = 0;

@@ -40,7 +40,7 @@ class Image extends Eloquent {
         $imageInfo->save();
     }
 
-    public static function getUid()
+/*    public static function getUid()
     {
         return self::makeUid();
     }
@@ -61,5 +61,5 @@ class Image extends Eloquent {
     public static function getByUid($uid)
     {
         return self::where('uid', $uid)->first();
-    }
+    }*/
 }
