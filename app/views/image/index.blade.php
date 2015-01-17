@@ -27,11 +27,11 @@
         <ul class="list-unstyled">
             <li>
                 <h5><strong>Preview Link</strong></h5>
-                <input type="text" value="{{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}" class="form-control input-lg" rel="file-links">
+                <input type="text" value="{{ url('/view/' . $imageInfo->id) }}" class="form-control input-lg" rel="file-links">
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
-                <input type="text" value="[URL={{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}]{{ url('/view/' . $imageInfo->id . '/' . $imageInfo->seo_name) }}[/URL]" class="form-control input-lg" rel="file-links">
+                <input type="text" value="[URL={{ url('/view/' . $imageInfo->id) }}]{{ url('/view/' . $imageInfo->uid) }}[/URL]" class="form-control input-lg" rel="file-links">
             </li>
         </ul>
         <div class="clearfix"><hr></div>
