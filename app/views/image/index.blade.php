@@ -22,7 +22,7 @@
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
-                <input type="text" value="[URL={{ url('/view/' . $imageInfo->id) }}]{{ url('/view/' . $imageInfo->uid) }}[/URL]" class="form-control input-lg" rel="file-links">
+                <input type="text" value="[URL={{ url('/view/' . $imageInfo->id) }}]{{ url('/view/' . $imageInfo->id) }}[/URL]" class="form-control input-lg" rel="file-links">
             </li>
         </ul>
         <div class="clearfix"><hr></div>
