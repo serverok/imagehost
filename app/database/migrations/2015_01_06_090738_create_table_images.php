@@ -20,7 +20,7 @@ class CreateTableImages extends Migration {
             $table->integer('file_size');
             $table->string('seo_name');
             $table->string('folder');
-            $table->enum('status', ['active', 'inactive', 'deleted'])->default('inactive');
+            $table->enum('status', ['active', 'inactive', 'deleted'])->default('active');
             $table->timestamps();
         });
 	}
