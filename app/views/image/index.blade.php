@@ -17,7 +17,7 @@
     <div class="col-md-4">
         <div class="row">
             <div class="col-md-6">
-                <a href="{{ asset('uploads/' . $imageInfo->id . '.' . $imageInfo->file_extn) }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox" class="btn btn-info btn-block btn-lg">
+                <a href="{{ $imageUrl }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox" class="btn btn-info btn-block btn-lg">
                     <span class="glyphicon glyphicon-fullscreen"></span> Fullscreen
                 </a>
             </div>
