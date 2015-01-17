@@ -40,7 +40,7 @@ class UploadController extends BaseController {
             $image->save();
 
             $destinationPath = public_path('uploads/' . $imageFolder);
-            $fileName = $image->uid . '.' . $extension;
+            $fileName = $image->id . '.' . $extension;
             Input::file('image')->move($destinationPath, $fileName);
             echo json_encode([
                 'return' => 'success',
