@@ -43,7 +43,7 @@ class Thumb {
             $src_img = imagecreatefrompng($oldimg);
             $dst_img = imageCreateTrueColor($dest_width, $dest_height);
             ImageCopyResampled($dst_img, $src_img, 0, 0, 0, 0, $dest_width, $dest_height, $imagewidth, $imageheight);
-            imagepng($dst_img, $newimg, 100);
+            imagepng($dst_img, $newimg, 9);
             imagedestroy($src_img);
             imagedestroy($dst_img);
         } else {
