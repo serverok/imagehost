@@ -39,6 +39,14 @@ class UploadController extends BaseController {
             $destinationPath = public_path('uploads/' . $imageFolder);
             $fileName = $image->id . '.' . $extension;
             Input::file('image')->move($destinationPath, $fileName);
+
+            $destinationPathThumb = public_path('thumb/' . $imageFolder);
+            if (! File::isDirectory($destinationPathThumb)) {
+                File::makeDirectory($destinationPathThumb, 0755, true);
+            }
+            $fileNameThumb = $image->id . '.' . $extension;
+            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, 100, 100);
+
             echo json_encode([
                 'return' => 'success',
                 'imageUid' => $image->id
