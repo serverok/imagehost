@@ -23,6 +23,8 @@ class SettingsController extends BaseController {
         Settings::put('meta_keywords', Input::get('meta_keywords'));
         Settings::put('auto_approve', Input::get('auto_approve'));
         Settings::put('admin_email', Input::get('admin_email'));
+        Settings::put('thumb_width', Input::get('thumb_width'));
+        Settings::put('thumb_height', Input::get('thumb_height'));
 
         return Redirect::to('/admin/settings')
             ->with('flash_message', 'Settings have been updated.');
