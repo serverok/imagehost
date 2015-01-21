@@ -45,7 +45,11 @@ class UploadController extends BaseController {
                 File::makeDirectory($destinationPathThumb, 0755, true);
             }
             $fileNameThumb = $image->id . '.' . $extension;
-            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, Settings::get('thumb_width'), Settings::get('thumb_height'));
+            $thumbWidth = (int) Settings::get('thumb_width');
+            $thumbWidth = ($thumbWidth < 80) ? 100 : $thumbWidth;
+            $thumbHeight = (int) Settings::get('thumb_height');
+            $thumbHeight = ($thumbHeight < 80) ? 100 : $thumbHeight;
+            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, $thumbWidth, $thumbHeight);
 
             echo json_encode([
                 'return' => 'success',
