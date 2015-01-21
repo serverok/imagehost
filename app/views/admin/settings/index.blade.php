@@ -38,6 +38,18 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('thumb_width', 'Thumbnail Width', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('thumb_width', Settings::get('thumb_width'), ['class' => 'form-control', 'required' => 'required']) }}
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('thumb_height', 'Thumbnail Height', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('thumb_height', Settings::get('thumb_height'), ['class' => 'form-control', 'required' => 'required']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>
