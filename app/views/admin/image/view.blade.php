@@ -43,7 +43,12 @@
     </tr>
     <tr>
         <th>Uploaded by</th>
-        <td>{{ User::find($imageInfo->user_id)['name'] }} (<a href="/admin/user/images/{{ $imageInfo->user_id }}">Images</a>)</td>
+        <td>
+            @if ($imageInfo->user_id) {{ User::find($imageInfo->user_id)['name'] }}
+            @else Guest
+            @endif
+            (<a href="/admin/user/images/{{ $imageInfo->user_id }}">Images</a>)
+        </td>
     </tr>
     <tr>
         <th>Uploaded on</th>
