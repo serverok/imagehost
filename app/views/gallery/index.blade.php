@@ -13,7 +13,7 @@
         <?php $i++;?>
         <div class="thumbnail">
             <a href="/v/{{ $image->id }}">
-                <img src="/uploads/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
+                <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
             </a>
         </div>
         <?php if ($i == $division):?>
