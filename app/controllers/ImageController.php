@@ -31,6 +31,9 @@ class ImageController extends BaseController {
                 ->with('flash_error', 'Image not found.');
         }
 
+        $imageInfo->views = $imageInfo->views + 1;
+        $imageInfo->save();
+
         return View::make('image.index', [
             'imageInfo' => $imageInfo,
         ]);

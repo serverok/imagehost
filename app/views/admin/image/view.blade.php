@@ -38,8 +38,8 @@
         <td class="text-capitalize">{{ $imageInfo->type }}</td>
     </tr>
     <tr>
-        <th>Status</th>
-        <td class="text-capitalize">{{ $imageInfo->status }}</td>
+        <th>Views</th>
+        <td>{{ $imageInfo->views }}</td>
     </tr>
     <tr>
         <th>Uploaded by</th>
