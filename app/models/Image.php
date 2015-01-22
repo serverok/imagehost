@@ -6,10 +6,20 @@ class Image extends Eloquent {
     {
         $imageInfo = self::find($id);
         $imageDir = public_path('/uploads/' . $imageInfo->folder);
-        $imageName = $imageInfo->uid . '.' . $imageInfo->file_extn;
-
+        $imageName = $imageInfo->id . '.' . $imageInfo->file_extn;
         if (File::exists($imageDir . '/' . $imageName)) {
             File::delete($imageDir . '/' . $imageName);
+        }
+
+        $thumbDir = public_path('/thumb/' . $imageInfo->folder);
+        $thumbName = $imageInfo->id . '.' . $imageInfo->file_extn;
+        if (File::exists($thumbDir . '/' . $thumbName)) {
+            File::delete($thumbDir . '/' . $thumbName);
+        }
+
+        $medName = $imageInfo->id . '_md.' . $imageInfo->file_extn;
+        if (File::exists($thumbDir . '/' . $medName)) {
+            File::delete($thumbDir . '/' . $medName);
         }
 
         SpamReport::remove($id);
