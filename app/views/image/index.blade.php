@@ -18,15 +18,15 @@
         <ul class="list-unstyled">
             <li>
                 <h5><strong>Preview Link</strong></h5>
-                <input type="text" value="{{ url('/view/' . $imageInfo->id) }}" class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value="{{ url('/v/' . $imageInfo->id) }}" class="form-control input-lg" rel="file-links" readonly>
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
-                <input type="text" value="[URL={{ url('/view/' . $imageInfo->id) }}][IMG]{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn) }}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value="[URL={{ url('/v/' . $imageInfo->id) }}][IMG]{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn) }}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
             </li>
             <li>
                 <h5><strong>HTML (Website / Blogs)</strong></h5>
-                <input type="text" value='<a href="{{ url("/view/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value='<a href="{{ url("/v/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
             </li>
         </ul>
         <div class="clearfix"><hr></div>
