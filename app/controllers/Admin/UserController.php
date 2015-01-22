@@ -57,9 +57,14 @@ class UserController extends BaseController {
         $images = Image::where('user_id', $id)
             ->orderBy('id', 'desc')
             ->paginate(16);
+        if ($id) {
+            $userInfo = User::find($id);
+        } else {
+            $userInfo = (object) ['name' => 'Guest'];
+        }
         return View::make('admin.user.images', [
             'images' => $images,
-            'userInfo' => User::find($id),
+            'userInfo' => $userInfo,
         ]);
     }
 }
