@@ -34,20 +34,6 @@ class ImageController extends BaseController {
         ]);
     }
 
-    public function activate($id)
-    {
-        Image::activate($id);
-        return Redirect::back()
-            ->with('flash_message', 'Image has been activated.');
-    }
-
-    public function inactivate($id)
-    {
-        Image::inactivate($id);
-        return Redirect::back()
-            ->with('flash_message', 'Image has been inactivated.');
-    }
-
     public function delete($id)
     {
         Image::remove($id);

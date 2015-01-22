@@ -55,18 +55,9 @@
         <td>{{ date('M j, Y', strtotime($imageInfo->created_at)) }}</td>
     </tr>
     <tr>
-        <td colspan="2" align="center">
-            @if ($imageInfo->status == 'inactive')
-            <a href="/admin/image/activate/{{ $imageInfo->id }}" class="btn btn-primary" title="Activate">
-                <span class="glyphicon glyphicon-ok"></span>
-            </a>
-            @elseif ($imageInfo->status == 'active')
-            <a href="/admin/image/inactivate/{{ $imageInfo->id }}" class="btn btn-warning" title="Inactivate">
-                <span class="glyphicon glyphicon-ban-circle"></span>
-            </a>
-            @endif
+        <td colspan="2">
             <a href="/admin/image/delete/{{ $imageInfo->id }}" class="btn btn-danger" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
-                <span class="glyphicon glyphicon-remove"></span>
+                <span class="glyphicon glyphicon-trash"></span> Delete
             </a>
         </td>
     </tr>
