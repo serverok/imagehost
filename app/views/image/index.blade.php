@@ -10,8 +10,8 @@
 
 <div class="row">
     <div class="col-md-8">
-        <a href="{{ $imageUrl }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox">
-            <img src="{{ $imageUrl }}" class="img-responsive">
+        <a href="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->id }}.{{ $imageInfo->file_extn }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox">
+            <img src="/thumb/{{ $imageInfo->folder }}/{{ $imageInfo->id }}_md.{{ $imageInfo->file_extn }}" class="img-responsive">
         </a>
     </div>
     <div class="col-md-4">
@@ -22,11 +22,11 @@
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
-                <input type="text" value="[URL={{ url('/v/' . $imageInfo->id) }}][IMG]{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn) }}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value="[URL={{ url('/v/' . $imageInfo->id) }}][IMG]{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '_md.' . $imageInfo->file_extn) }}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
             </li>
             <li>
                 <h5><strong>HTML (Website / Blogs)</strong></h5>
-                <input type="text" value='<a href="{{ url("/v/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value='<a href="{{ url("/v/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "_md." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
             </li>
         </ul>
         <div class="clearfix"><hr></div>
