@@ -56,8 +56,6 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/user/delete/{id}', 'Admin\\UserController@delete');
     Route::get('/user/images/{id}', 'Admin\\UserController@images');
     Route::get('/images', 'Admin\\ImageController@index');
-    Route::get('/image/activate/{id}', 'Admin\\ImageController@activate');
-    Route::get('/image/inactivate/{id}', 'Admin\\ImageController@inactivate');
     Route::get('/image/delete/{id}', 'Admin\\ImageController@delete');
     Route::get('/image/{id}', 'Admin\\ImageController@view');
     Route::get('/settings', 'Admin\\SettingsController@index');
