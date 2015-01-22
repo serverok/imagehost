@@ -51,6 +51,11 @@ class UploadController extends BaseController {
             $thumbHeight = ($thumbHeight < 80) ? 100 : $thumbHeight;
             Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, $thumbWidth, $thumbHeight);
 
+            $fileNameMed = $image->id . '_md.' . $extension;
+            $medWidth = 600;
+            $medHeight = 600;
+            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameMed, $medWidth, $medHeight);
+
             echo json_encode([
                 'return' => 'success',
                 'imageUid' => $image->id
