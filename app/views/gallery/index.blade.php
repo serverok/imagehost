@@ -12,7 +12,7 @@
     @foreach ($images as $image)
         <?php $i++;?>
         <div class="thumbnail">
-            <a href="/view/{{ $image->id }}">
+            <a href="/v/{{ $image->id }}">
                 <img src="/uploads/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
             </a>
         </div>

@@ -31,7 +31,7 @@
             },
             onSuccess:function(files, data, xhr){
                 if (data.return == 'success') {
-                    document.location = '/view/' + data.imageUid;
+                    document.location = '/v/' + data.imageUid;
                 } else {
                     $("#eventsmessage").html(data.message);
                 }
