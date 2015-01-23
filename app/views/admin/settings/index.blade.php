@@ -26,12 +26,6 @@
         </div>
     </div>
     <div class="form-group">
-        {{ Form::label('auto_approve', 'Auto Approve Images', ['class' => 'control-label col-md-3']) }}
-        <div class="col-md-4">
-            {{ Form::select('auto_approve', ['1' => 'Yes', '0' => 'No'], Settings::get('auto_approve'), ['class' => 'form-control']) }}
-        </div>
-    </div>
-    <div class="form-group">
         {{ Form::label('admin_email', 'Admin E-Mail Address', ['class' => 'control-label col-md-3']) }}
         <div class="col-md-4">
             {{ Form::email('admin_email', Settings::get('admin_email'), ['class' => 'form-control', 'required' => 'required']) }}
