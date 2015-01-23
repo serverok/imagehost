@@ -48,6 +48,7 @@
                     </a>
                     <ul class="dropdown-menu" role="menu">
                         <li><a href="/admin/images">All Images</a></li>
+                        <li><a href="/admin/search-images">Search Images</a></li>
                         <li><a href="/admin/spam-reports">Spam Reports</a></li>
                     </ul>
                 </li>

@@ -63,6 +63,7 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/change-password', 'Admin\\SettingsController@changePassword');
     Route::post('/change-password', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@changePasswordPost']);
     Route::get('/spam-reports', 'Admin\\SpamReportsController@index');
+    Route::get('/search-images', 'Admin\\SearchController@index');
 });
 
 Route::filter('adminAuth', function()
