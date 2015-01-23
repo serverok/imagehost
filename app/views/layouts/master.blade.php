@@ -65,11 +65,28 @@
 
         @yield('content')
 
-        <div class="clearfix">&nbsp;</div>
-        <div class="text-center text-muted small">
-            Copyright &copy; {{ date('Y') }} <a href="http://buyscripts.in">Buyscripts.in</a>, All rights reserved.
+
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                        <div class="col-md-8">
+                            <p> Copyright &copy; {{ date('Y') }} {{ Settings::get('site_name') }}, All Rights Reserved. <br>
+                            Powered by <a href="http://buyscripts.in/">Buyscripts Imagehosting</a>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <ul>
+                                <li><a href="/">Home</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+
+ </div>
 
     <script src="/js/bootstrap.min.js"></script>
 </body>
