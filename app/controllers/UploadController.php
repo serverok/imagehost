@@ -25,6 +25,7 @@ class UploadController extends BaseController {
             $image->file_name = $originalName;
             $image->file_extn = $extension;
             $image->file_size = $size;
+            $image->status = 'active';
             $image->type = $type;
             $image->save();
 
