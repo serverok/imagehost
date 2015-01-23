@@ -27,6 +27,7 @@ class UploadController extends BaseController {
             $image->file_size = $size;
             $image->status = 'active';
             $image->type = $type;
+            $image->ip = Net::getIP();
             $image->save();
 
             $imageFolder = floor($image->id / 1000) + 1;
