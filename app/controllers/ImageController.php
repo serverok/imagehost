@@ -72,11 +72,13 @@ class ImageController extends BaseController {
         return $newType;
     }
 
-    public function report($id)
+    public function report($imageId, $reasonId)
     {
-        $imageInfo = Image::find($id);
+        $imageInfo = Image::find($imageId);
         if ($imageInfo) {
-            SpamReport::add($id);
+            if (isset(SpamReport::$reasons[$reasonId])) {
+                SpamReport::add($imageId, $reasonId);
+            }
         }
         exit();
     }

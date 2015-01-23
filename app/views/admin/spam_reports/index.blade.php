@@ -18,6 +18,8 @@
             <div class="list-group-item">
                 <span class="text-muted">From IP </span> {{ $report->ip }}
                 <span class="text-muted">on</span> {{ date('M j, Y H:i:s', strtotime($report->created_at)) }}
+                <br>
+                <span class="text-muted">Reason</span> {{ SpamReport::$reasons[$report->reason_id] }}
             </div>
             @endforeach
         </div>
