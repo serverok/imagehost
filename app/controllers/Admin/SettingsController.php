@@ -21,7 +21,6 @@ class SettingsController extends BaseController {
         Settings::put('site_name', Input::get('site_name'));
         Settings::put('meta_description', Input::get('meta_description'));
         Settings::put('meta_keywords', Input::get('meta_keywords'));
-        Settings::put('auto_approve', Input::get('auto_approve'));
         Settings::put('admin_email', Input::get('admin_email'));
         Settings::put('thumb_width', Input::get('thumb_width'));
         Settings::put('thumb_height', Input::get('thumb_height'));
