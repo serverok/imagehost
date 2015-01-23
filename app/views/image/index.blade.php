@@ -37,19 +37,32 @@
         <div class="modal fade report-modal" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                        <h4 class="modal-title">Report Submission</h4>
-                    </div>
-                    <div class="modal-body">
-                        Are you sure you want to report this submission for spam or abuse?
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary btn-report-spam">Submit</button>
-                    </div>
+                    <form id="frm-report-spam" class="form-horizontal">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <h4 class="modal-title">Report Submission</h4>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to report this submission for spam or abuse?
+                            <br><br>
+                            <div class="form-group">
+                                {{ Form::label('flag_reason', 'Reason', ['class' => 'control-label col-md-2']) }}
+                                <div class="col-md-6">
+                                    @foreach (SpamReport::$reasons as $key => $reason)
+                                    <div class="radio">
+                                        <label>{{ Form::radio('flag_reason', $key, false, ['required' => 'required']) }} {{ $reason }}</label>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            {{ Form::submit('Submit', ['class' => 'btn btn-primary btn-report-spam']) }}
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -64,10 +77,12 @@ $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
 $("input[rel=file-links]").click(function(){
     $(this).focus().select();
 });
-$(".btn-report-spam").click(function(){
-    $(this).button('loading');
+$("#frm-report-spam").submit(function(e){
+    e.preventDefault();
+    $('.btn-report-spam').button('loading');
     var imageId = "{{ $imageInfo->id }}";
-    $.get("/image-report/" + imageId, function(msg){
+    var reasonId = $("#frm-report-spam #flag_reason:checked").val();
+    $.get("/image-report/" + imageId + "/" + reasonId, function(msg){
         $(".report-modal").modal("hide");
     });
     $(".btn-report-modal").attr("disabled", true).addClass("btn-danger");
