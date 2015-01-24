@@ -36,6 +36,7 @@ Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageCon
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
 Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
+Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
 
 
 /***************
