@@ -50,6 +50,15 @@ class Image extends Eloquent {
         $imageInfo->save();
     }
 
+    public static function getPopular($numResults = 10)
+    {
+        return self::where('status', 'active')
+            ->where('type', 'public')
+            ->orderBy('views', 'desc')
+            ->take($numResults)
+            ->get();
+    }
+
 /*    public static function getUid()
     {
         return self::makeUid();
