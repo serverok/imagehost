@@ -34,8 +34,14 @@ class ImageController extends BaseController {
         $imageInfo->views = $imageInfo->views + 1;
         $imageInfo->save();
 
+        $userLiked = false;
+        if (Auth::check()) {
+            $userLiked = Like::exists($imageInfo->id, Auth::user()->id);
+        }
+
         return View::make('image.index', [
             'imageInfo' => $imageInfo,
+            'userLiked' => $userLiked,
         ]);
     }
 
@@ -81,5 +87,34 @@ class ImageController extends BaseController {
             }
         }
         exit();
+    }
+
+    public function like($imageId, $action)
+    {
+        if (! Auth::check()) {
+            return json_encode([
+                'return' => 'error',
+                'message' => 'You must login'
+            ]);
+        }
+
+        if (! Image::find($imageId)) {
+            return json_encode([
+                'return' => 'error',
+                'message' => 'Image not found'
+            ]);
+        }
+
+        $userId = Auth::user()->id;
+        $action = ($action == 'dislike') ? 0 : 1;
+
+        if (! Like::exists($imageId, $userId)) {
+            Like::add($imageId, $userId, $action);
+        }
+
+        echo json_encode([
+            'return' => 'success',
+            'likes' => Like::getCount($imageId, $action)
+        ]);
     }
 }

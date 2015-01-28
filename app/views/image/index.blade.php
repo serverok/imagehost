@@ -31,6 +31,15 @@
         </ul>
         <div class="clearfix"><hr></div>
 
+        <div class="btn-group">
+            <a class="btn btn-default btn-lg btn-like" data-action="like" title="Like">
+                <span class="glyphicon glyphicon-thumbs-up"></span>
+            </a>
+            <a class="btn btn-default btn-lg btn-like" data-action="dislike" title="Dislike">
+                <span class="glyphicon glyphicon-thumbs-down"></span>
+            </a>
+        </div>
+
         <button class="btn btn-default btn-lg btn-report-modal" title="Report Image" data-toggle="modal" data-target=".report-modal">
             <span class="glyphicon glyphicon-flag"></span>
         </button>
@@ -77,10 +86,10 @@ $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
 $("input[rel=file-links]").click(function(){
     $(this).focus().select();
 });
+var imageId = "{{ $imageInfo->id }}";
 $("#frm-report-spam").submit(function(e){
     e.preventDefault();
     $('.btn-report-spam').button('loading');
-    var imageId = "{{ $imageInfo->id }}";
     var reasonId = $("#frm-report-spam #flag_reason:checked").val();
     $.get("/image-report/" + imageId + "/" + reasonId, function(msg){
         $(".report-modal").modal("hide");
@@ -88,5 +97,32 @@ $("#frm-report-spam").submit(function(e){
     $(".btn-report-modal").attr("disabled", true).addClass("btn-danger");
 });
 </script>
+
+@if ($userLiked)
+<script>
+$(".btn-like").attr("disabled", true);
+var action = '@if($userLiked->like == 0) dislike @else like @endif';
+action = action.trim();
+$(".btn-like[data-action=" + action + "]")
+    .append('<small>{{ Like::getCount($imageInfo->id, $userLiked->like) }} ' + action + 's</small>')
+    .addClass("btn-success");
+</script>
+@else
+<script>
+$(".btn-like").click(function(){
+    var button = $(this);
+    var action = $(button).attr('data-action');
+    $(".btn-like").attr("disabled", true);
+    $.getJSON('/image-like/' + imageId + '/' + action, function(data){
+        if (data.return == 'success') {
+            $(button).append('<small>' + data.likes + ' ' + action + 's</small>');
+            $(button).addClass("btn-success");
+        } else if (data.return == 'error') {
+            $(button).append('<small>' + data.message + '</small>');
+        }
+    });
+});
+</script>
+@endif
 
 @stop
