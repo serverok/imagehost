@@ -7,21 +7,13 @@
 </div>
 
 <div class="row">
-    <div class="col-sm-6 col-md-3">
-    <?php $i = 0; $division = ceil($images->count()/4);?>
     @foreach ($images as $image)
-        <?php $i++;?>
-        <div class="thumbnail">
-            <a href="/v/{{ $image->id }}">
-                <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
-            </a>
-        </div>
-        <?php if ($i == $division):?>
-        </div>
-        <div class="col-sm-6 col-md-3">
-        <?php $i = 0; endif;?>
-    @endforeach
+    <div class="col-sm-6 col-md-3">
+        <a href="/v/{{ $image->id }}" class="thumbnail col-thumb">
+            <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
+        </a>
     </div>
+    @endforeach
 </div>
 
 <div class="clearfix"></div>

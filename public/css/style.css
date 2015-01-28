@@ -22,3 +22,10 @@
     padding:0px 5px 0px 5px;
 }
 
+.thumbnail.col-thumb {
+    height: 179px;
+    overflow: hidden;
+}
+.thumbnail.col-thumb > img {
+    max-height: 100%;
+}
