@@ -37,6 +37,7 @@ Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserControlle
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
 Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
 Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
+Route::get('/page/{name}.html', 'PageController@index');
 
 
 /***************
@@ -65,6 +66,12 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::post('/change-password', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@changePasswordPost']);
     Route::get('/spam-reports', 'Admin\\SpamReportsController@index');
     Route::get('/search-images', 'Admin\\SearchController@index');
+    Route::get('/pages', 'Admin\\PageController@index');
+    Route::get('/page/add', 'Admin\\PageController@add');
+    Route::post('/page/add', ['before' => 'csrf', 'uses' => 'Admin\\PageController@addPost']);
+    Route::get('/page/edit/{id}', 'Admin\\PageController@edit');
+    Route::post('/page/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\PageController@editPost']);
+    Route::get('/page/delete/{id}', 'Admin\\PageController@delete');
 });
 
 Route::filter('adminAuth', function()
