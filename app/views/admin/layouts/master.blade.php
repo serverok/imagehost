@@ -61,6 +61,7 @@
                         <li><a href="/admin/change-password">Change Password</a></li>
                     </ul>
                 </li>
+                <li><a href="/admin/pages"><span class="glyphicon glyphicon-file"></span> Pages</a></li>
                 <li><a href="/admin/logout"><span class="glyphicon glyphicon-log-out"></span> Log out</a></li>
             </ul>
         </div>
