@@ -2,15 +2,16 @@
 
 @section('content')
 
-<div class="page-header">
-    <h1>Upload File</h1>
+<div class="page-header text-center">
+    <h1>The easiest way to share photos</h1>
+<p class="lead">Upload any image files and instantly receive a link to share</p>
 </div>
 
 <link href="/css/uploadfile.min.css" rel="stylesheet">
 <script src="/js/jquery.form.js"></script>
 <script src="/js/uploadfile.min.js"></script>
 
-<div class="col-md-6">
+<div class="col-md-8 col-md-offset-2">
     <div id="fileuploader">Select File</div>
     <div id="eventsmessage" class="text-danger"></div>
     <script>
