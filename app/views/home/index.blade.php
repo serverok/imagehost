@@ -51,9 +51,9 @@
 
 <div class="row">
     @foreach ($popularImages as $image)
-    <div class="col-sm-6 col-md-3">
+    <div class="col-sm-2 col-xs-4">
         <a href="/v/{{ $image->id }}" class="thumbnail col-thumb">
-            <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
+            <img class="img-rounded" src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
         </a>
     </div>
     @endforeach
