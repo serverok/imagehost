@@ -24,6 +24,7 @@ class SettingsController extends BaseController {
         Settings::put('admin_email', Input::get('admin_email'));
         Settings::put('thumb_width', Input::get('thumb_width'));
         Settings::put('thumb_height', Input::get('thumb_height'));
+        Settings::put('num_popular_images', Input::get('num_popular_images'));
 
         return Redirect::to('/admin/settings')
             ->with('flash_message', 'Settings have been updated.');

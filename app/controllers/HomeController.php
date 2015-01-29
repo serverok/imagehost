@@ -17,8 +17,11 @@ class HomeController extends BaseController {
 
     public function index()
     {
+        $numPopularImages = Settings::get('num_popular_images');
+        $numPopularImages = (! $numPopularImages) ? 12 : $numPopularImages;
+
         return View::make('home.index', [
-            'popularImages' => Image::getPopular(16),
+            'popularImages' => Image::getPopular($numPopularImages),
         ]);
     }
 
