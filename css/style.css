@@ -23,7 +23,7 @@
 }
 
 .thumbnail.col-thumb {
-    height: 150px;
+    height: 180px;
     overflow: hidden;
 }
 .thumbnail.col-thumb > img {
