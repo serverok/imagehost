@@ -8,6 +8,7 @@
     <meta name="title" content="{{ Settings::get('site_name') }}">
     <meta name="description" content="{{ Settings::get('meta_description') }}">
     <meta name="keywords" content="{{ Settings::get('meta_keywords') }}">
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
     <script src="/js/jquery.min.js"></script>

@@ -30,3 +30,30 @@
     height: 100%;
     width: 100%;
 }
+
+.feaures span{
+    font-size:14px;
+    font-weight:normal;
+}
+
+.feaures h2{
+    padding-bottom:5px;
+    margin:0px
+}
+
+.feaures h4{
+    padding-bottom:10px;
+}
+
+.feaures .icon {
+    background-color: #000;
+    border-radius: 41px;
+    color: #fff;
+    float: left;
+    font-size: 40px;
+    height: 60px;
+    line-height: 60px;
+    margin: 0 10px 0 auto;
+    text-align: center;
+    width: 60px;
+}

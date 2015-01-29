@@ -11,12 +11,13 @@
 <script src="/js/jquery.form.js"></script>
 <script src="/js/uploadfile.min.js"></script>
 
-<div class="col-md-8 col-md-offset-2">
-    <div id="fileuploader">Select File</div>
-    <div id="eventsmessage" class="text-danger"></div>
-    <script>
-    $(document).ready(function(){
-        var uploadObj = $("#fileuploader").uploadFile({
+<div class="row">
+    <div class="col-md-6">
+        <div id="fileuploader"><img src="images/select-file-btn.png" class="img-responsive" alt="Select File"></div>
+        <div id="eventsmessage" class="text-danger"></div>
+            <script>
+            $(document).ready(function(){
+            var uploadObj = $("#fileuploader").uploadFile({
             url: "/upload",
             fileName: "image",
             allowedTypes: 'jpg,png,gif,bmp,tiff',
@@ -27,24 +28,31 @@
             multiple: false,
             maxFileSize: 3145728,
             returnType: 'json',
-            uploadButtonClass:"btn btn-default btn-lg",
+            uploadButtonClass:"btn",
             afterUploadAll:function(){
             },
             onSuccess:function(files, data, xhr){
-                if (data.return == 'success') {
-                    document.location = '/v/' + data.imageUid;
-                } else {
-                    $("#eventsmessage").html(data.message);
-                }
+            if (data.return == 'success') {
+            document.location = '/v/' + data.imageUid;
+            } else {
+            $("#eventsmessage").html(data.message);
+            }
             },
             onError: function(files, status, errMsg){
-                $("#eventsmessage").html($("#eventsmessage").html()+"<br/>Error for: "+JSON.stringify(files));
+            $("#eventsmessage").html($("#eventsmessage").html()+"<br/>Error for: "+JSON.stringify(files));
             }
-        });
-    });
-    </script>
+            });
+            });
+            </script>
+    </div>
+    <div class="col-md-6 feaures">
+        <h2>Completely Free and easy to Get started</h2>
+        <h4> <i class="fa fa-upload icon"></i> Free Upload - <span>We dont ask you to SIGN UP for an account to upload. However registering gives you the option to remove the picture later, find it easier, etc. </span></h4>
+        <h4> <i class="fa fa-mail-forward icon"></i> Easy To Share - <span> We provide you with the codes for embedding and share. HTML Codes, FORUM BB CODES and easy one click to share on Facebook, by email, etc.</span></h4>
+    </div>
 </div>
-<div class="clearfix"></div>
+
+<hr>
 
 <div class="page-header">
     <h2>Popular Images</h2>
