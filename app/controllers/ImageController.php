@@ -4,29 +4,9 @@ class ImageController extends BaseController {
 
     public function index($uid)
     {
-        $showImage = 1;
-
         $imageInfo = Image::find($uid);
 
         if (! $imageInfo) {
-            $showImage = 0;
-        } else {
-            if ($imageInfo->status != 'active') {
-                $showImage = 0;
-                if (Auth::check()) {
-                    if (Auth::user()->id == $imageInfo->user_id) {
-                        $showImage = 1;
-                    }
-                }
-                if (Session::has('showImage')) {
-                    if (Session::get('showImage') == $imageInfo->id) {
-                        $showImage = 1;
-                    }
-                }
-            }
-        }
-
-        if (! $showImage) {
             return Redirect::to('/')
                 ->with('flash_error', 'Image not found.');
         }
