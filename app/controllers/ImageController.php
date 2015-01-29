@@ -11,6 +11,16 @@ class ImageController extends BaseController {
                 ->with('flash_error', 'Image not found.');
         }
 
+        if ($imageInfo->type != 'public') {
+            if (! Auth::check()) {
+                return Redirect::to('/gallery')
+                    ->with('flash_error', 'Private images are only viewable by its owner.');
+            } elseif (Auth::user()->id != $imageInfo->user_id) {
+                return Redirect::to('/gallery')
+                    ->with('flash_error', 'Private images are only viewable by its owner.');
+            }
+        }
+
         $imageInfo->views = $imageInfo->views + 1;
         $imageInfo->save();
 
