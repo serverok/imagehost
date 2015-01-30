@@ -37,7 +37,7 @@ Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserControlle
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
 Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
 Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
-Route::get('/page/{name}.html', 'PageController@index');
+Route::get('/p/{name}', 'PageController@index');
 
 
 /***************

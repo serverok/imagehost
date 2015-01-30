@@ -77,9 +77,9 @@
                         <div class="col-md-4 text-right">
                             <ul>
                                 <li><a href="/">Home</a></li>
-                                <li><a href="/page/privacy-policy.html">Privacy Policy</a></li>
-                                <li><a href="/page/terms-of-service.html">Terms of Service</a></li>
-                                <li><a href="/page/contact.html">Contact</a></li>
+                                <li><a href="/p/privacy-policy">Privacy Policy</a></li>
+                                <li><a href="/p/terms-of-service">Terms of Service</a></li>
+                                <li><a href="/p/contact">Contact</a></li>
                             </ul>
                         </div>
                     </div>
