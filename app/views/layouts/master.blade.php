@@ -72,7 +72,7 @@
                 <div class="row">
                         <div class="col-md-8">
                             <p> Copyright &copy; {{ date('Y') }} {{ Settings::get('site_name') }}, All Rights Reserved. <br>
-                            Powered by <a href="http://buyscripts.in/">Buyscripts Imagehosting</a>
+                            Powered by <a href="http://buyscripts.in/imagehost">BuyScripts ImageHost</a>
                         </div>
                         <div class="col-md-4 text-right">
                             <ul>
