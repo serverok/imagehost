@@ -10,10 +10,7 @@
 <div class="form-group">
     {{ Form::label('name', 'File Name', ['class' => 'control-label col-sm-2']) }}
     <div class="col-sm-4">
-        <div class="input-group">
-            {{ Form::text('name', null, ['class' => 'form-control']) }}
-            <span class="input-group-addon">.html</span>
-        </div>
+        {{ Form::text('name', null, ['class' => 'form-control']) }}
         <span class="help-block">File Name should be in lowercase. No special characters are allowed other than hyphen (-).</span>
         <div class="text-danger">{{ $errors->first('name') }}</div>
     </div>

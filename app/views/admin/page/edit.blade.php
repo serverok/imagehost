@@ -3,17 +3,14 @@
 @section('content')
 
 <div class="page-header">
-    <h1>Edit Page: {{ $pageInfo->name }}.html</h1>
+    <h1>Edit Page: {{ $pageInfo->name }}</h1>
 </div>
 
 {{ Form::open(['url' => 'admin/page/edit/' . $pageInfo->id, 'class' => 'form-horizontal', 'role' => 'form']) }}
 <div class="form-group">
     {{ Form::label('name', 'File Name', ['class' => 'control-label col-sm-2']) }}
     <div class="col-sm-4">
-        <div class="input-group">
-            {{ Form::text('name', $pageInfo->name, ['class' => 'form-control']) }}
-            <span class="input-group-addon">.html</span>
-        </div>
+        {{ Form::text('name', $pageInfo->name, ['class' => 'form-control']) }}
         <span class="help-block">File Name should be in lowercase. No special characters are allowed other than hyphen (-).</span>
         <div class="text-danger">{{ $errors->first('name') }}</div>
     </div>

@@ -20,7 +20,7 @@
     @foreach ($pages as $page)
     <tr>
         <td>{{ $page->id }}</td>
-        <td><a href="{{ url('page/' . $page->name) }}.html" target="_blank">{{ $page->name }}.html</a></td>
+        <td><a href="{{ url('p/' . $page->name) }}" target="_blank">{{ $page->name }}</a></td>
         <td>{{ $page->title }}</td>
         <td>
             <a href="{{ url('admin/page/edit/' . $page->id) }}" class="btn btn-sm btn-primary" title="Edit">
