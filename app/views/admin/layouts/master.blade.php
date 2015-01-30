@@ -8,11 +8,6 @@
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/admin.css" rel="stylesheet">
     <script src="/js/jquery.min.js"></script>
-    <style>
-    body {
-        padding-top: 50px;
-    }
-    </style>
 </head>
 <body>
 
