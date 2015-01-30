@@ -7,7 +7,7 @@
 </div>
 
 <div class="row">
-    <div class="col-md-8">
+    <div class="col-md-7">
         {{ Form::open(['url' => '/login', 'class' => 'form-horizontal', 'role' => 'form']) }}
         <div class="form-group form-group-lg">
             {{ Form::label('email', 'E-Mail Address', ['class' => 'control-label col-md-3 input-lg']) }}
@@ -25,20 +25,24 @@
         </div>
         <div class="form-group form-group-lg">
             <div class="col-md-offset-3 col-md-6">
-                {{ Form::submit('Sign in', ['class' => 'btn btn-default btn-lg btn-success']) }}
+                {{ Form::submit('Sign in', ['class' => 'btn btn-default btn-block btn-lg btn-success']) }}
             </div>
         </div>
         <div class="form-group form-group-lg">
             <div class="col-md-3"></div>
             <div class="col-md-9">
-                <br><br>
+
                 <a href="/forgot-password">Forgot password?</a>
             </div>
         </div>
         {{ Form::close() }}
     </div>
-    <div class="col-md-4 text-center">
-        <a href="/signup" class="btn btn-success">New user? Create an account</a>
+    <div class="col-md-5 text-center">
+            <h2>Sign up to unlock all the features</h2>
+
+  <p class="lead">Manage your images,upload private and more.</p>
+
+        <a href="/signup" class="btn btn-success btn-lg">New user? Create an account</a>
     </div>
 </div>
 
