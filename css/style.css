@@ -73,3 +73,22 @@
     text-align: center;
     width: 60px;
 }
+
+.login-box .col-md-5{
+    padding: 0px 40px 40px 40px;
+    border-right:1px solid #eee
+}
+
+.login-box h2{
+    margin-top: 0px;
+}
+
+.login-box ul {
+    padding: 0;
+}
+
+.login-box ul li{
+    list-style:none;
+    padding:5px;
+    font-size:16px
+}
