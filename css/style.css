@@ -73,3 +73,26 @@
     text-align: center;
     width: 60px;
 }
+
+.signup-box .col-md-5{
+    padding: 0px 40px 40px 40px;
+    border-right:1px solid #eee
+}
+
+.signup-box h2{
+    margin-top: 0px;
+}
+
+.signup-box ul {
+        padding:0px
+}
+
+.signup-box ul li{
+    list-style:none;
+    padding:5px;
+    font-size:16px
+}
+
+.agree{
+    color:#555
+}
