@@ -79,3 +79,16 @@ Route::filter('adminAuth', function()
     if (!Session::has('ADMIN_USERNAME') || !Session::has('ADMIN_PASSWORD'))
         return Redirect::to('admin');
 });
+
+/*--------------------
+| Script Installation Routes
++---------------------*/
+Route::get('/install', 'Install\\HomeController@index');
+Route::group(array('prefix'=> 'install'), function() {
+    Route::get('/check-permission', 'Install\\PermissionController@index');
+    Route::get('/database-info', 'Install\\DatabaseController@index');
+    Route::post('/database-info', ['before' => 'csrf', 'uses' => 'Install\\DatabaseController@post']);
+    Route::get('/import', 'Install\\ImportController@index');
+    Route::post('/import', ['before' => 'csrf', 'uses' => 'Install\\ImportController@post']);
+    Route::get('/success', 'Install\\SuccessController@index');
+});
