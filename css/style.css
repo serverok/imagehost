@@ -113,3 +113,13 @@
 .agree {
     color:#555
 }
+
+.reset-password{
+    border:1px solid #eee;
+    padding:10px
+}
+
+.reset-form-box {
+    border-left: 1px solid #e4e4e4;
+    padding: 0px 0px 10px 16px;
+}
