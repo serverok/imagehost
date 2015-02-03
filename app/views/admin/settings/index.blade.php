@@ -50,6 +50,12 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('addthis_pubid', 'Addthis.com Profile ID', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('addthis_pubid', Settings::get('addthis_pubid'), ['class' => 'form-control', 'placeholder' => 'your-value-here']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>
