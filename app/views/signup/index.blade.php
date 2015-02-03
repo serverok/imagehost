@@ -31,7 +31,7 @@
             </div>
         </div>
 
-      <p class="agree"> <i class="fa fa-check-circle"></i> I agree to the terms of use and privacy policy.</p>
+      <p class="agree"> <i class="fa fa-check-circle"></i> I agree to the  <a href="/p/terms-of-service">terms of use </a>and <a href="/p/privacy-policy">privacy policy</a></p>
 
 
         <div class="form-group form-group-lg">
