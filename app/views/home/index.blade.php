@@ -29,6 +29,7 @@
             maxFileSize: 3145728,
             returnType: 'json',
             uploadButtonClass:"btn",
+            extErrorStr: 'is not allowed. Allowed extensions: <a href="#" class="close" data-dismiss="alert"><i class="fa fa-times fa-lg"></i></a>',
             afterUploadAll:function(){
             },
             onSuccess:function(files, data, xhr){
