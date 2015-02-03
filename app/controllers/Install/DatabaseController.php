@@ -54,15 +54,15 @@ class DatabaseController extends BaseController {
             }
 
             $databaseConfig = <<<EOT
-
+<?php
 
 Config::set('database.connections.$defaultDBConnection.database', '$databaseName');
 Config::set('database.connections.$defaultDBConnection.username', '$databaseUsername');
 Config::set('database.connections.$defaultDBConnection.password', '$databasePassword');
 
 EOT;
-            $routeFilePath = app_path('routes.php');
-            File::append($routeFilePath, $databaseConfig);
+            $custConfigFilePath = app_path('config.php');
+            File::put($custConfigFilePath, $databaseConfig);
             return Redirect::to('/install/import');
         }
     }

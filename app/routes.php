@@ -92,3 +92,7 @@ Route::group(array('prefix'=> 'install'), function() {
     Route::post('/import', ['before' => 'csrf', 'uses' => 'Install\\ImportController@post']);
     Route::get('/success', 'Install\\SuccessController@index');
 });
+
+if (File::exists(__DIR__ . '/config.php')) {
+    File::getRequire(__DIR__ . '/config.php');
+}
