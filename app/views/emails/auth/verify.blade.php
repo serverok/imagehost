@@ -1,6 +1,6 @@
 Hi {{ $name }},
 
-Welcome to ImageHost, Your account has been created successfully.
+Welcome to {{ Settings::get('site_name') }}, Your account has been created successfully.
 
 Your account is currently inactive. You cannot use it until you visit the following link.
 
@@ -10,4 +10,4 @@ Please do not forget your password as it has been encrypted in our database and 
 
 Thanks,
 
-ImageHost Team.
+{{ Settings::get('site_name') }} Team.
