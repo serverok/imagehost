@@ -75,6 +75,18 @@
                 </div>
             </div>
         </div>
+        <!-- Go to www.addthis.com/dashboard to customize your tools -->
+        <script type="text/javascript">
+        var addthis_config = {
+             pubid: "ra-523fe3f378137c01"
+        }
+        </script>
+        <a href="http://www.addthis.com/bookmark.php?v=250" class="addthis_button">
+            <button class="btn btn-lg btn-default" title="Share">
+                <span class="glyphicon glyphicon-share"></span>
+            </button>
+        </a>
+        <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-523fe3f378137c01" async="async"></script>
     </div>
 </div>
 <script src="/js/ekko-lightbox.min.js"></script>

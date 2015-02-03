@@ -12,6 +12,10 @@
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
     <script src="/js/jquery.min.js"></script>
+    <meta property="og:title" content="{{{ isset($htmlTitle) ? $htmlTitle: ''}}}"/>
+    <meta property="og:description" content="{{ Settings::get('meta_description') }}"/>
+    <meta property="og:site_name" content="{{ Settings::get('site_name') }}"/>
+    <meta property="og:image" content="{{{ isset($imageUrl) ? $imageUrl : ''}}}"/>
 </head>
 <body>
 
