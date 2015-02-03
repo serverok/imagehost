@@ -75,7 +75,7 @@
             <div class="container">
                 <div class="row">
                         <div class="col-md-8">
-                            <p> Copyright &copy; {{ date('Y') }} {{ Settings::get('site_name') }}, All Rights Reserved. <br>
+                            <p> Copyright &copy; {{ date('Y') }} {{ Settings::get('site_name') }}, All Rights Reserved.
                             Powered by <a href="http://buyscripts.in/imagehost">BuyScripts ImageHost</a>
                         </div>
                         <div class="col-md-4 text-right">
