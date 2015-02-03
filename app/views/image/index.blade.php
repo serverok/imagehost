@@ -29,8 +29,8 @@
                 <input type="text" value='<a href="{{ url("/v/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "_md." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
             </li>
         </ul>
-        <div class="clearfix"><hr></div>
-
+        <p><a class="btn btn-primary btn-lg btn-block" href="/"><i class="fa fa-upload icon"></i> <b>Upload More Pictures</b></a></p>
+ <hr>
         <div class="btn-group">
             <a class="btn btn-default btn-lg btn-like" data-action="like" title="Like">
                 <span class="glyphicon glyphicon-thumbs-up"></span>
