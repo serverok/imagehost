@@ -41,8 +41,23 @@
             },
             onError: function(files, status, errMsg){
             $("#eventsmessage").html($("#eventsmessage").html()+"<br/>Error for: "+JSON.stringify(files));
+            },
+            dynamicFormData: function(){
+                var data = { adult: $("input[name=adult]:checked").val()}
+                return data;
             }
             });
+                var contentTypeHtml = '<div class="form-horizontal">';
+                contentTypeHtml += '<div class="form-group form-group-sm">';
+                contentTypeHtml += '<label class="control-label col-md-5"><small>Image Content:</small></label>';
+                contentTypeHtml += '<div class="checkbox">';
+                contentTypeHtml += '<label><input type="radio" name="adult" value="1">&nbsp;<small>Adult</small></label>';
+                contentTypeHtml += '&nbsp;&nbsp;&nbsp;';
+                contentTypeHtml += '<label><input type="radio" name="adult" value="0" checked>&nbsp;<small>Family Safe</small></label>';
+                contentTypeHtml += '</div>';
+                contentTypeHtml += '</div>';
+                contentTypeHtml += '</div>';
+                $(".ajax-upload-dragdrop").prepend(contentTypeHtml);
             });
             </script>
     </div>

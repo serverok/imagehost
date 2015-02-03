@@ -19,6 +19,8 @@ class UploadController extends BaseController {
             $extension = Input::file('image')->getClientOriginalExtension();
             $size = Input::file('image')->getSize();
             $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
+            $adult = Input::has('adult') ? Input::get('adult') : 0;
+            $adult = ($adult != 1) ? 0 : 1;
 
             $image = new Image;
             $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
@@ -27,6 +29,7 @@ class UploadController extends BaseController {
             $image->file_size = $size;
             $image->status = 'active';
             $image->type = $type;
+            $image->adult = $adult;
             $image->ip = Net::getIP();
             $image->save();
 
