@@ -54,6 +54,7 @@ class Image extends Eloquent {
     {
         return self::where('status', 'active')
             ->where('type', 'public')
+            ->where('adult', 0)
             ->orderBy('views', 'desc')
             ->take($numResults)
             ->get();
