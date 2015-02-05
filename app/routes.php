@@ -35,6 +35,7 @@ Route::get('/gallery', 'GalleryController@index');
 Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
+Route::get('/user/account', ['before' => 'auth', 'uses' => 'UserController@account']);
 Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
 Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
 Route::get('/p/{name}', 'PageController@index');
