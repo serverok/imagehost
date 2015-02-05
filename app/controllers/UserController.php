@@ -55,4 +55,12 @@ class UserController extends BaseController {
         return Redirect::back()
             ->with('flash_message', 'Image settings have been saved.');
     }
+
+    public function account()
+    {
+        $userInfo = Auth::user();
+        return View::make('user.account', [
+            'userInfo' => $userInfo,
+        ]);
+    }
 }
