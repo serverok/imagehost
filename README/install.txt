@@ -1,1 +1,19 @@
+=======================
+Installation
+=======================
+
+Extract imagehost_1.0.zip file. Upload everything to public_html folder in your web server using FTP.
+
+Create a MySQL database through Cpanel Control panel.
+
+Then go to the script installer at,
+
+http://yourimagehostsite.com/install
+
+and follow the steps.
+
+After installation, You must delete or rename folder 'Install' in 'app/controllers'.
+
 chmod 777 public/uploads
+chmod 777 public/thumb
+chmod 777 app/storage
