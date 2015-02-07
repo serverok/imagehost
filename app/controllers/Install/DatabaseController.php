@@ -53,12 +53,17 @@ class DatabaseController extends BaseController {
                     ->with('flash_error', 'Connect Error: ' . $e->getMessage());
             }
 
+            $hostName = $_SERVER['HTTP_HOST'];
+
             $databaseConfig = <<<EOT
 <?php
 
 Config::set('database.connections.$defaultDBConnection.database', '$databaseName');
 Config::set('database.connections.$defaultDBConnection.username', '$databaseUsername');
 Config::set('database.connections.$defaultDBConnection.password', '$databasePassword');
+
+Config::set('mail.driver', 'mail');
+Config::set('mail.from.address', 'info@$hostName');
 
 EOT;
             $custConfigFilePath = app_path('config.php');
