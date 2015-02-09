@@ -1,7 +1,20 @@
 ===========================================
-IMAGEHOST INSTALLATION
+IMAGE HOST INSTALLATION
 ===========================================
 
 You can find ImageHost Installation Instructions at
 
 http://buyscripts.in/docs/imagehost/1.0/installation
+
+===========================================
+IMAGE HOST SERVER REQUIREMENTS
+===========================================
+
+Script need following
+
+PHP 5.4 or latest.
+MySQL
+
+You can find more requirements at
+
+http://buyscripts.in/docs/imagehost/1.0/requirements
