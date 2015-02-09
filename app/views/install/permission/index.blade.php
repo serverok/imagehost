@@ -14,12 +14,6 @@
     <small>Set permission for folder <strong>app/storage</strong> to 777.</small>
 </h3>
 
-<br>
-
-<a href="/install/check-permission" class="btn btn-default btn-lg">
-    <span class="glyphicon glyphicon-refresh"></span> Check Again
-</a>
-
 @else
 
 <h3 class="text-success">
@@ -27,12 +21,69 @@
     <strong>Success!</strong> Folder <strong>app/storage</strong> is writeable.
 </h3>
 
+@endif
+
+@if (! $configFileWritable)
+<h3 class="text-danger">
+    <span class="glyphicon glyphicon-remove"></span>
+    <strong>Failed!</strong> File <strong>app/config.php</strong> must be writeable.
+    <br>
+    <small>Set permission for File <strong>app/config.php</strong>(if file not found, create it) to 777.</small>
+</h3>
+
+@else
+
+<h3 class="text-success">
+    <span class="glyphicon glyphicon-ok"></span>
+    <strong>Success!</strong> File <strong>app/config.php</strong> is writeable.
+</h3>
+
+@endif
+
+@if (! $uploadsFolderWritable)
+<h3 class="text-danger">
+    <span class="glyphicon glyphicon-remove"></span>
+    <strong>Failed!</strong> Folder <strong>uploads</strong> must be writeable.
+    <br>
+    <small>Set permission for Folder <strong>uploads</strong>(if folder not found, create it) to 777.</small>
+</h3>
+
+@else
+
+<h3 class="text-success">
+    <span class="glyphicon glyphicon-ok"></span>
+    <strong>Success!</strong> Folder <strong>uploads</strong> is writeable.
+</h3>
+
+@endif
+
+@if (! $thumbFolderWritable)
+<h3 class="text-danger">
+    <span class="glyphicon glyphicon-remove"></span>
+    <strong>Failed!</strong> Folder <strong>thumb</strong> must be writeable.
+    <br>
+    <small>Set permission for Folder <strong>thumb</strong>(if folder not found, create it) to 777.</small>
+</h3>
+
+@else
+
+<h3 class="text-success">
+    <span class="glyphicon glyphicon-ok"></span>
+    <strong>Success!</strong> Folder <strong>thumb</strong> is writeable.
+</h3>
+
+@endif
+
 <br>
 
+@if ($storageFolderWriteable && $configFileWritable && $thumbFolderWritable && $uploadsFolderWritable)
 <a href="/install/database-info" class="btn btn-default btn-lg">
     Continue &raquo;
 </a>
-
+@else
+<a href="/install/check-permission" class="btn btn-default btn-lg">
+    <span class="glyphicon glyphicon-refresh"></span> Check Again
+</a>
 @endif
 
 @stop
