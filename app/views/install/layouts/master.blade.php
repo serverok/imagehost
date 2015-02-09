@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ImageHost Script Installation</title>
+    <title>Image Hosting Script Installation</title>
     <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <script src="/js/jquery.min.js"></script>
 </head>
 <body>
     <div class="container">
-        <h1>ImageHost {{ Config::get('app.version') }} Script Installation</h1>
+        <h1>Image Host Script Installation v{{ Config::get('app.version') }}</h1>
         <hr>
 
         <div class="row">
