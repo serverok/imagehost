@@ -17,13 +17,6 @@ class HomeController extends BaseController {
 
     public function index()
     {
-        if (! App::environment('local')) {
-            if (! File::exists(app_path('config.php')) || File::size(app_path('config.php')) < 100) {
-                return Redirect::to('install')
-                    ->with('flash_error', 'Script not installed.');
-            }
-        }
-
         $numPopularImages = Settings::get('num_popular_images');
         $numPopularImages = (! $numPopularImages) ? 12 : $numPopularImages;
 

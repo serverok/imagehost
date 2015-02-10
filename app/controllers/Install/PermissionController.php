@@ -13,16 +13,18 @@ class PermissionController extends BaseController {
         Session::put('step', 2);
 
         $storageFolderWriteable = File::isWritable(storage_path());
-        $configFileWritable = File::isWritable(app_path('config.php'));
         $uploadsFolderWritable = File::isWritable(base_path('uploads'));
         $thumbFolderWritable = File::isWritable(base_path('thumb'));
+        $databaseConfigWritable = File::isWritable(app_path('config/database.php'));
+        $mailConfigWritable = File::isWritable(app_path('config/mail.php'));
 
         return View::make('install.permission.index', [
             'activePage' => 'permissions',
             'storageFolderWriteable' => $storageFolderWriteable,
-            'configFileWritable' => $configFileWritable,
             'uploadsFolderWritable' => $uploadsFolderWritable,
             'thumbFolderWritable' => $thumbFolderWritable,
+            'databaseConfigWritable' => $databaseConfigWritable,
+            'mailConfigWritable' => $mailConfigWritable,
         ]);
     }
 }
