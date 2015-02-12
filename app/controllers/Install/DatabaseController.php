@@ -53,21 +53,19 @@ class DatabaseController extends BaseController {
                     ->with('flash_error', 'Connect Error: ' . $e->getMessage());
             }
 
+            $databaseConfigData = File::get(app_path('config/database.php'));
+            $databaseConfigData = str_replace("'database'  => 'forge',", "'database'  => '$databaseName',", $databaseConfigData);
+            $databaseConfigData = str_replace("'username'  => 'forge',", "'username'  => '$databaseUsername',", $databaseConfigData);
+            $databaseConfigData = str_replace("'password'  => '',", "'password'  => '$databasePassword',", $databaseConfigData);
+            File::put(app_path('config/database.php'), $databaseConfigData);
+
             $hostName = $_SERVER['HTTP_HOST'];
 
-            $databaseConfig = <<<EOT
-<?php
+            $mailConfigData = File::get(app_path('config/mail.php'));
+            $mailConfigData = str_replace("'driver' => 'smtp',", "'driver' => 'mail',", $mailConfigData);
+            $mailConfigData = str_replace("'from' => array('address' => null, 'name' => null),", "'from' => array('address' => 'info@$hostName', 'name' => '$hostName'),", $mailConfigData);
+            File::put(app_path('config/mail.php'), $mailConfigData);
 
-Config::set('database.connections.$defaultDBConnection.database', '$databaseName');
-Config::set('database.connections.$defaultDBConnection.username', '$databaseUsername');
-Config::set('database.connections.$defaultDBConnection.password', '$databasePassword');
-
-Config::set('mail.driver', 'mail');
-Config::set('mail.from.address', 'info@$hostName');
-
-EOT;
-            $custConfigFilePath = app_path('config.php');
-            File::put($custConfigFilePath, $databaseConfig);
             return Redirect::to('/install/import');
         }
     }
