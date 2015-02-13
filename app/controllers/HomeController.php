@@ -17,7 +17,7 @@ class HomeController extends BaseController {
 
     public function index()
     {
-        if (File::size(app_path('config/database.php')) < (1024 * 2)) {
+        if (File::size(app_path('config/database.php')) < 2048) {
             return Redirect::to('install');
         }
 
