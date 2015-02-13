@@ -17,6 +17,10 @@ class HomeController extends BaseController {
 
     public function index()
     {
+        if (File::size(app_path('config/database.php')) < (1024 * 2)) {
+            return Redirect::to('install');
+        }
+
         $numPopularImages = Settings::get('num_popular_images');
         $numPopularImages = (! $numPopularImages) ? 12 : $numPopularImages;
 
