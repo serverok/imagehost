@@ -44,16 +44,25 @@ class DatabaseController extends BaseController {
             $databasePassword = Input::get('database_password');
 
             try {
-                if (! mysqli_connect(Config::get('database.host'), $databaseUsername, $databasePassword, $databaseName)) {
+                if (! $link = mysqli_connect(Config::get('database.host'), $databaseUsername, $databasePassword, $databaseName)) {
                     throw new Exception(mysqli_connect_error(), 1);
+                } else {
+                    $result = mysqli_query($link, 'SHOW TABLES');
+                    $tables = [];
+                    while ($table = mysqli_fetch_assoc($result)) {
+                        $tables[] = $table;
+                    }
+                    if (! empty($tables)) {
+                        throw new Exception("Database not empty. If you are doing fresh install, make sure the database is empty.", 1);
+                    }
                 }
             } catch(Exception $e) {
                 return Redirect::back()
                     ->withInput()
-                    ->with('flash_error', 'Connect Error: ' . $e->getMessage());
+                    ->with('flash_error', $e->getMessage());
             }
 
-            $databaseConfigData = File::get(app_path('config/database.php'));
+            $databaseConfigData = File::get(app_path('config/database.php.sample'));
             $databaseConfigData = str_replace("'database'  => 'forge',", "'database'  => '$databaseName',", $databaseConfigData);
             $databaseConfigData = str_replace("'username'  => 'forge',", "'username'  => '$databaseUsername',", $databaseConfigData);
             $databaseConfigData = str_replace("'password'  => '',", "'password'  => '$databasePassword',", $databaseConfigData);
