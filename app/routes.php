@@ -25,6 +25,7 @@ Route::post('/forgot-password', ['before' => 'csrf', 'uses' => 'LoginController@
 Route::get('/reset-password/{key}', 'LoginController@reset');
 Route::post('/reset-password/{key}', 'LoginController@resetPost');
 Route::post('/upload', ['before' => '', 'uses' => 'UploadController@index']);
+Route::get('/upload/success', 'UploadController@success');
 Route::get('/v/{id}', 'ImageController@index');
 Route::get('/view/{uid}', 'ImageController@index');
 Route::get('/user/images', ['before' => 'auth', 'uses' => 'UserController@images']);

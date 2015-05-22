@@ -17,6 +17,7 @@
         <div id="eventsmessage" class="text-danger"></div>
             <script>
             $(document).ready(function(){
+                var imageIds = new Array();
             var uploadObj = $("#fileuploader").uploadFile({
             url: "/upload",
             fileName: "image",
@@ -25,16 +26,18 @@
             dragDrop: true,
             showDelete: false,
             showDone: false,
-            multiple: false,
+            multiple: true,
             maxFileSize: 3145728,
             returnType: 'json',
             uploadButtonClass:"btn",
             extErrorStr: 'is not allowed. Allowed extensions: <a href="#" class="close" data-dismiss="alert"><i class="fa fa-times fa-lg"></i></a>',
             afterUploadAll:function(){
+                imageIds = imageIds.toString();
+                document.location = encodeURI("/upload/success?id=" + imageIds);
             },
             onSuccess:function(files, data, xhr){
             if (data.return == 'success') {
-            document.location = '/v/' + data.imageUid;
+                imageIds.push(data.imageUid);
             } else {
             $("#eventsmessage").html(data.message);
             }
