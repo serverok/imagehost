@@ -68,4 +68,28 @@ class UploadController extends BaseController {
         }
         exit();
     }
+
+    public function success()
+    {
+        if (! Input::has('id')) {
+            return Redirect::to('/');
+        }
+
+        $imageIdArr = explode(',', Input::get('id'));
+        $imageIdArr = array_where($imageIdArr, function($key, $value)
+        {
+            return is_numeric($value);
+        });
+        $imageIdArr = array_unique($imageIdArr);
+
+        if (empty($imageIdArr)) {
+            return Redirect::to('/');
+        }
+
+        $imagesInfo = Image::whereIn('id', $imageIdArr)->get();
+
+        return View::make('upload.success', [
+            'imagesInfo' => $imagesInfo,
+        ]);
+    }
 }
