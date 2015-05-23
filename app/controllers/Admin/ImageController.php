@@ -16,7 +16,11 @@ class ImageController extends BaseController {
         $status = 'all';
 
         if (Input::has('status')) {
-            $images = $images->where('status', Input::get('status'));
+            if (Input::get('status') == 'adult') {
+                $images = $images->where('adult', 1);
+            } else {
+                $images = $images->where('status', Input::get('status'));
+            }
             $status = Input::get('status');
         }
         $images = $images->orderBy('id', 'desc')
