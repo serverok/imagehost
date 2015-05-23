@@ -62,6 +62,8 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/user/images/{id}', 'Admin\\UserController@images');
     Route::get('/images', 'Admin\\ImageController@index');
     Route::get('/image/delete/{id}', 'Admin\\ImageController@delete');
+    Route::get('/image/edit/{id}', 'Admin\\ImageController@edit');
+    Route::post('/image/edit/{id}', ['before' =>'csrf', 'uses' => 'Admin\\ImageController@editPost']);
     Route::get('/image/{id}', 'Admin\\ImageController@view');
     Route::get('/settings', 'Admin\\SettingsController@index');
     Route::post('/settings', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@settingsPost']);
