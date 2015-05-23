@@ -30,6 +30,9 @@
             <td class="text-capitalize">{{ $image->status }}</td>
             <td>{{ date('M j, Y', strtotime($image->created_at)) }}</td>
             <td>
+                <a href="/admin/image/edit/{{ $image->id }}" class="btn btn-primary btn-sm" title="Edit">
+                    <span class="glyphicon glyphicon-edit"></span>
+                </a>
                 <a href="/admin/image/delete/{{ $image->id }}?status={{ $image->status }}" class="btn btn-danger btn-sm" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
                     <span class="glyphicon glyphicon-remove"></span>
                 </a>

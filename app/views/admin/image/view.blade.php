@@ -38,6 +38,14 @@
         <td class="text-capitalize">{{ $imageInfo->type }}</td>
     </tr>
     <tr>
+        <th>Status</th>
+        <td class="text-capitalize">{{ $imageInfo->status }}</td>
+    </tr>
+    <tr>
+        <th>Adult</th>
+        <td>@if ($imageInfo->adult == 1) Yes @else No @endif</td>
+    </tr>
+    <tr>
         <th>Views</th>
         <td>{{ $imageInfo->views }}</td>
     </tr>
@@ -56,6 +64,9 @@
     </tr>
     <tr>
         <td colspan="2">
+            <a href="/admin/image/edit/{{ $imageInfo->id }}" class="btn btn-primary" title="Edit">
+                <span class="glyphicon glyphicon-edit"></span> Edit
+            </a>
             <a href="/admin/image/delete/{{ $imageInfo->id }}" class="btn btn-danger" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
                 <span class="glyphicon glyphicon-trash"></span> Delete
             </a>

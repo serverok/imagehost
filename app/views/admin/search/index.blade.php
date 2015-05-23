@@ -62,6 +62,9 @@
             <td>{{ $image->views }}</td>
             <td>{{ date('M j, Y', strtotime($image->created_at)) }}</td>
             <td>
+                <a href="/admin/image/edit/{{ $image->id }}" class="btn btn-primary btn-sm" title="Edit">
+                    <span class="glyphicon glyphicon-edit"></span> Edit
+                </a>
                 <a href="/admin/image/delete/{{ $image->id }}?status=search" class="btn btn-danger btn-sm" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
                     <span class="glyphicon glyphicon-trash"></span> Delete
                 </a>

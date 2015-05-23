@@ -53,4 +53,23 @@ class ImageController extends BaseController {
             'imageInfo' => $imageInfo,
         ]);
     }
+
+    public function edit($id)
+    {
+        $imageInfo = Image::find($id);
+        return View::make('admin.image.edit', [
+            'imageInfo' => $imageInfo,
+        ]);
+    }
+
+    public function editPost($id)
+    {
+        $imageInfo = Image::find($id);
+        $imageInfo->status = Input::get('status');
+        $imageInfo->type = Input::get('type');
+        $imageInfo->adult = (int) Input::get('adult');
+        $imageInfo->save();
+        return Redirect::to('admin/image/' . $id)
+            ->with('flash_message', 'Changes has been saved.');
+    }
 }
