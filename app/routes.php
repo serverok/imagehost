@@ -41,6 +41,7 @@ Route::get('/user/account', ['before' => 'auth', 'uses' => 'UserController@accou
 Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
 Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
 Route::get('/p/{name}', 'PageController@index');
+Route::get('/image-nextprev/{id}', 'ImageController@nextPrev');
 
 
 /***************
