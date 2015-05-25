@@ -109,4 +109,44 @@ class ImageController extends BaseController {
             'likes' => Like::getCount($imageId, $action)
         ]);
     }
+
+    public function nextPrev($id)
+    {
+        $imageInfo = Image::find($id);
+        $nextImagesTmp = Image::where('status', 'active')
+            ->where('type', 'public')
+            ->where('adult', 0)
+            ->where('id', '>', $imageInfo->id)
+            ->limit(2)
+            ->get();
+
+        $nextImagesCount = count($nextImagesTmp);
+        $nextImages = [];
+        if ($nextImagesCount > 0) {
+            $i = 1;
+            foreach ($nextImagesTmp as $img) {
+                $nextImages[$i] = $img;
+                $i--;
+            }
+            ksort($nextImages);
+        }
+
+        $prevImages = Image::where('status', 'active')
+            ->where('type', 'public')
+            ->where('adult', 0)
+            ->where('id', '<', $imageInfo->id)
+            ->orderBy('id', 'desc')
+            ->limit(2)
+            ->get();
+
+        $offsetNeeded = ($nextImagesCount == 2) ? 0 : 2 - $nextImagesCount;
+        $offsetNeeded += $offsetNeeded;
+
+        return View::make('image.nextprev', [
+            'imageInfo' => $imageInfo,
+            'nextImages' => $nextImages,
+            'prevImages' => $prevImages,
+            'offsetNeeded' => $offsetNeeded,
+        ]);
+    }
 }

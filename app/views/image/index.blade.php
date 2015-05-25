@@ -13,6 +13,8 @@
         <a href="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->id }}.{{ $imageInfo->file_extn }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox">
             <img src="/thumb/{{ $imageInfo->folder }}/{{ $imageInfo->id }}_md.{{ $imageInfo->file_extn }}" class="img-responsive">
         </a>
+        <div class="clearfix">&nbsp;</div>
+        <div class="next-prev-img-container"></div>
     </div>
     <div class="col-md-4">
         <ul class="list-unstyled">
@@ -109,6 +111,9 @@ $("#frm-report-spam").submit(function(e){
         $(".report-modal").modal("hide");
     });
     $(".btn-report-modal").attr("disabled", true).addClass("btn-danger");
+});
+$.get("/image-nextprev/" + imageId, function(msg){
+    $(".next-prev-img-container").html(msg);
 });
 </script>
 
