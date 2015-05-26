@@ -3,6 +3,15 @@
 @section('content')
 
 <div class="page-header">
+    <div class="dropdown pull-right">
+        <button class="btn btn-default btn-sm dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+            Most {{ ucfirst($sort) }} <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="?sort=recent">Most Recent</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="?sort=viewed">Most Viewed</a></li>
+        </ul>
+    </div>
     <h1>Gallery <small>({{ $images->getFrom() }} - {{ $images->getTo() }} / {{ $images->getTotal() }})</small></h1>
 </div>
 
@@ -17,6 +26,6 @@
 </div>
 
 <div class="clearfix"></div>
-{{ $images->links() }}
+{{ $images->appends($paginationParams)->links() }}
 
 @stop
