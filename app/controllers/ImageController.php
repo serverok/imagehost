@@ -149,4 +149,54 @@ class ImageController extends BaseController {
             'offsetNeeded' => $offsetNeeded,
         ]);
     }
+
+    public function crop($id)
+    {
+        $userInfo = Auth::user();
+        $imageInfo = Image::find($id);
+
+        if ($userInfo->id != $imageInfo->user_id) {
+            return Redirect::to('user/images');
+        }
+
+        $file = public_path('uploads/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn);
+        $imageResized = public_path('uploads/crop_' . $id . '.' . $imageInfo->file_extn);
+
+        if (Input::has('crop')) {
+            $crop_x = Input::get('x');
+            $crop_y = Input::get('y');
+            $crop_w = Input::get('w');
+            $crop_h = Input::get('h');
+
+            $originalWidth = $crop_w;
+            $originalHeight = $crop_h;
+
+            $imageOriginal = public_path('uploads/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn);
+            Thumb::saveCropedImage($imageResized, $imageOriginal, $originalWidth, $originalHeight, $crop_x, $crop_y, $crop_w, $crop_h);
+
+            $imageThumb = public_path('thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn);
+            $imageThumbWidth = (int) Settings::get('thumb_width');
+            $imageThumbWidth = ($imageThumbWidth < 80) ? 100 : $imageThumbWidth;
+            $imageThumbHeight = (int) Settings::get('thumb_height');
+            $imageThumbHeight = ($imageThumbHeight < 80) ? 100 : $imageThumbHeight;
+            Thumb::create($imageOriginal, $imageThumb, $imageThumbWidth, $imageThumbHeight);
+
+            $imageMedium = public_path('thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '_md.' . $imageInfo->file_extn);
+            $imageMedWidth = 600;
+            $imageMedHeight = 500;
+            Thumb::create($imageOriginal, $imageMedium, $imageMedWidth, $imageMedHeight);
+
+            File::delete($imageResized);
+
+            return Redirect::to('user/images');
+        }
+
+        if (File::exists($imageResized)) File::delete($imageResized);
+
+        File::copy($file, $imageResized);
+
+        return View::make('image.crop', [
+            'imageInfo' => $imageInfo,
+        ]);
+    }
 }

@@ -42,7 +42,8 @@ Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
 Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
 Route::get('/p/{name}', 'PageController@index');
 Route::get('/image-nextprev/{id}', 'ImageController@nextPrev');
-
+Route::get('/crop/{id}', ['before' => 'auth', 'uses' => 'ImageController@crop']);
+Route::post('/crop/{id}', ['before' => 'csrf|auth', 'uses' => 'ImageController@crop']);
 
 /***************
 * Admin Routes
