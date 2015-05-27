@@ -16,8 +16,8 @@
                 <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
             </a>
             <div class="caption clearfix">
-                <div class="row">
-                    <div class="col-md-4 col-sm-4 col-xs-4">
+                <div class="btn-group">
+                    <div class="btn-group" role="group">
                         <div class="dropdown">
                             <button id="{{ $image->id }}" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-primary btn-sm">
                                 <span class="text-capitalize">{{ $image->type }}</span> <span class="caret"></span>
@@ -28,9 +28,8 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="col-md-4 col-sm-4 col-xs-4">
-                        <a href="/image-delete/{{ $image->id }}?page={{ Input::get('page') }}" class="btn btn-danger btn-sm" role="button" onclick="javascript:return confirm('Are you sure, you want to delete?');">Delete</a>
-                    </div>
+                    <a href="/crop/{{ $image->id }}" class="btn btn-info btn-sm">Crop</a>
+                    <a href="/image-delete/{{ $image->id }}?page={{ Input::get('page') }}" class="btn btn-danger btn-sm" role="button" onclick="javascript:return confirm('Are you sure, you want to delete?');">Delete</a>
                 </div>
             </div>
         </div>

@@ -55,4 +55,36 @@ class Thumb {
             imagedestroy($dst_img);
         }
     }
+
+    public static function saveCropedImage($src_image, $save_image, $save_width, $save_height, $crop_x, $crop_y, $crop_w, $crop_h)
+    {
+        $imagedata = GetImageSize($src_image);
+        $imagetype = $imagedata[2];
+
+        if ($imagetype == 2) {
+            $image_original = imagecreatefromjpeg($src_image);
+            $new_image_canvas = ImageCreateTrueColor($crop_w, $crop_h);
+            imagecopyresampled($new_image_canvas, $image_original, 0, 0, $crop_x, $crop_y, $crop_w, $crop_h, $crop_w, $crop_h);
+            $save_image_canvas = ImageCreateTrueColor($save_width, $save_height);
+            imagecopyresized($save_image_canvas, $new_image_canvas, 0, 0, 0, 0, $save_width, $save_height, $crop_w, $crop_h);
+            imageinterlace($save_image_canvas, true);
+            imagejpeg($save_image_canvas, $save_image, 90);
+        } else if ($imagetype == 3) {
+            $image_original = imagecreatefrompng($src_image);
+            $new_image_canvas = ImageCreateTrueColor($crop_w, $crop_h);
+            imagecopyresampled($new_image_canvas, $image_original, 0, 0, $crop_x, $crop_y, $crop_w, $crop_h, $crop_w, $crop_h);
+            $save_image_canvas = ImageCreateTrueColor($save_width, $save_height);
+            imagecopyresized($save_image_canvas, $new_image_canvas, 0, 0, 0, 0, $save_width, $save_height, $crop_w, $crop_h);
+            imageinterlace($save_image_canvas, true);
+            imagepng($save_image_canvas, $save_image, 9);
+        } else {
+            $image_original = imagecreatefromgif($src_image);
+            $new_image_canvas = ImageCreateTrueColor($crop_w, $crop_h);
+            imagecopyresampled($new_image_canvas, $image_original, 0, 0, $crop_x, $crop_y, $crop_w, $crop_h, $crop_w, $crop_h);
+            $save_image_canvas = ImageCreateTrueColor($save_width, $save_height);
+            imagecopyresized($save_image_canvas, $new_image_canvas, 0, 0, 0, 0, $save_width, $save_height, $crop_w, $crop_h);
+            imageinterlace($save_image_canvas, true);
+            imagejpeg($save_image_canvas, $save_image, 90);
+        }
+    }
 }
