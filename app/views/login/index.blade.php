@@ -35,11 +35,14 @@
 
         <br>
 
+        @if ($facebookLoginUrl)
         <h3>You can also Signup/Login with...</h3>
         <hr>
+        @endif
 
+        @if ($facebookLoginUrl)
         <a href="{{ $facebookLoginUrl }}" title="Facebook"><i class="fa fa-facebook-square fa-3x"></i></a>
-
+        @endif
     </div>
 <div class="col-md-7">
     <h2>Sign up to unlock all the features</h2>

@@ -13,6 +13,11 @@ class FacebookAuth {
     {
         $appId = Settings::get('facebook_app_id');
         $appSecret = Settings::get('facebook_app_secret');
+
+        if (! $appId || ! $appSecret) {
+            return false;
+        }
+
         $callbackUrl = url('/social/facebook');
         FacebookSession::setDefaultApplication($appId, $appSecret);
         $helper = new FacebookRedirectLoginHelper($callbackUrl);
