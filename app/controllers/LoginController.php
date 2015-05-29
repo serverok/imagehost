@@ -4,7 +4,10 @@ class LoginController extends BaseController {
 
     public function index()
     {
-        return View::make('login.index');
+        $facebookLoginUrl = FacebookAuth::getLoginUrl();
+        return View::make('login.index', [
+            'facebookLoginUrl' => $facebookLoginUrl,
+        ]);
     }
 
     public function post()
@@ -41,6 +44,17 @@ class LoginController extends BaseController {
 
     public function logout()
     {
+        $userInfo = Auth::user();
+
+        if ($userInfo->auth_by == 'facebook') {
+            $logoutUrl = FacebookAuth::getLogoutUrl();
+            if ($logoutUrl) {
+                $userInfo->auth_by = '';
+                $userInfo->save();
+                return Redirect::to($logoutUrl);
+            }
+        }
+
         User::logout();
         return Redirect::to('/');
     }

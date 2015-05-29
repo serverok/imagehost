@@ -56,6 +56,19 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('facebook_app_id', 'Facebook App ID', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('facebook_app_id', Settings::get('facebook_app_id'), ['class' => 'form-control', 'placeholder' => 'your-value-here']) }}
+            <div class="help-block">Create app at <a href="https://developers.facebook.com/apps/" target="_blank">https://developers.facebook.com/apps/</a></div>
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('facebook_app_secret', 'Facebook App Secret', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('facebook_app_secret', Settings::get('facebook_app_secret'), ['class' => 'form-control', 'placeholder' => 'your-value-here']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>

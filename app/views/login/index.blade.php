@@ -32,6 +32,14 @@
             </div>
         </div>
         {{ Form::close() }}
+
+        <br>
+
+        <h3>You can also Signup/Login with...</h3>
+        <hr>
+
+        <a href="{{ $facebookLoginUrl }}" title="Facebook"><i class="fa fa-facebook-square fa-3x"></i></a>
+
     </div>
 <div class="col-md-7">
     <h2>Sign up to unlock all the features</h2>
