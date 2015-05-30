@@ -69,6 +69,19 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('google_client_id', 'Google Client ID', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('google_client_id', Settings::get('google_client_id'), ['class' => 'form-control', 'placeholder' => 'your-value-here']) }}
+            <div class="help-block">Create project at <a href="https://console.developers.google.com/project" target="_blank">https://console.developers.google.com/project</a></div>
+        </div>
+    </div>
+    <div class="form-group">
+        {{ Form::label('google_client_secret', 'Google Client Secret', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('google_client_secret', Settings::get('google_client_secret'), ['class' => 'form-control', 'placeholder' => 'your-value-here']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>

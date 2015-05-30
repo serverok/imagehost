@@ -28,6 +28,8 @@ class SettingsController extends BaseController {
         Settings::put('addthis_pubid', Input::get('addthis_pubid'));
         Settings::put('facebook_app_id', Input::get('facebook_app_id'));
         Settings::put('facebook_app_secret', Input::get('facebook_app_secret'));
+        Settings::put('google_client_id', Input::get('google_client_id'));
+        Settings::put('google_client_secret', Input::get('google_client_secret'));
 
         return Redirect::to('/admin/settings')
             ->with('flash_message', 'Settings have been updated.');
