@@ -5,8 +5,10 @@ class SignupController extends BaseController {
     public function index()
     {
         $facebookLoginUrl = FacebookAuth::getLoginUrl();
+        $googleLoginUrl = GoogleAuth::getLoginUrl();
         return View::make('signup.index', [
             'facebookLoginUrl' => $facebookLoginUrl,
+            'googleLoginUrl' => $googleLoginUrl,
         ]);
     }
 

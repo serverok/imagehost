@@ -5,8 +5,10 @@ class LoginController extends BaseController {
     public function index()
     {
         $facebookLoginUrl = FacebookAuth::getLoginUrl();
+        $googleLoginUrl = GoogleAuth::getLoginUrl();
         return View::make('login.index', [
             'facebookLoginUrl' => $facebookLoginUrl,
+            'googleLoginUrl' => $googleLoginUrl,
         ]);
     }
 
@@ -53,6 +55,11 @@ class LoginController extends BaseController {
                 $userInfo->save();
                 return Redirect::to($logoutUrl);
             }
+        } else if ($userInfo->auth_by == 'google') {
+            $logoutUrl = GoogleAuth::getLogoutUrl();
+            $userInfo->auth_by = '';
+            $userInfo->save();
+            return Redirect::to($logoutUrl);
         }
 
         User::logout();
