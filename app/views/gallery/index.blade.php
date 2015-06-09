@@ -17,7 +17,7 @@
 
 <div class="row">
     @foreach ($images as $image)
-    <div class="col-sm-6 col-md-3">
+    <div class="col-sm-6 col-md-3 col-xs-ls-50">
         <a href="/v/{{ $image->id }}" class="thumbnail col-thumb">
             <img src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
         </a>
