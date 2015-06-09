@@ -82,6 +82,13 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('disqus_shortname', 'Disqus Short Name', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::text('disqus_shortname', Settings::get('disqus_shortname'), ['class' => 'form-control', 'placeholder' => '']) }}
+            <div class="help-block">Create short name at <a href="https://disqus.com/admin/create/" target="_blank">https://disqus.com/admin/create/</a></div>
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>
