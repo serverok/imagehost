@@ -44,6 +44,7 @@
                             previewWidth: "30%",
                             sequential: true,
                             sequentialCount: 1,
+                            acceptFiles: 'image/*',
                             returnType: 'json',
                             uploadButtonClass:"btn",
                             extErrorStr: 'is not allowed. Allowed extensions: <a href="#" class="close" data-dismiss="alert"><i class="fa fa-times fa-lg"></i></a>',
