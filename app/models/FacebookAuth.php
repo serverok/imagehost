@@ -44,7 +44,7 @@ class FacebookAuth {
         if (isset($session)) {
             try {
                 $user_profile = (new FacebookRequest(
-                    $session, 'GET', '/me'
+                    $session, 'GET', '/me?fields=id,email,name'
                 ))->execute()->getGraphObject(GraphUser::className());
 
                 $userInfo = [];
