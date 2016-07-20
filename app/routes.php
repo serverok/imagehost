@@ -11,6 +11,17 @@
 |
 */
 
+App::before(function($request)
+{
+    Config::set('mail.driver', Settings::get('mail_driver', 'mail'));
+    Config::set('mail.host', Settings::get('smtp_host'));
+    Config::set('mail.port', Settings::get('smtp_port', 587));
+    Config::set('mail.username', Settings::get('smtp_username'));
+    Config::set('mail.password', Settings::get('smtp_password'));
+    Config::set('mail.from.name', Settings::get('site_name'));
+    Config::set('mail.from.address', Settings::get('admin_email'));
+});
+
 Route::get('/', 'HomeController@index');
 Route::get('/signup', 'SignupController@index');
 Route::post('/signup', ['before' => 'csrf', 'uses' => 'SignupController@post']);
@@ -71,6 +82,8 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/image/{id}', 'Admin\\ImageController@view');
     Route::get('/settings', 'Admin\\SettingsController@index');
     Route::post('/settings', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@settingsPost']);
+    Route::get('/mail-settings', 'Admin\\SettingsController@mail');
+    Route::post('/mail-settings',['before' => 'csrf', 'uses' => 'Admin\\SettingsController@mailPost']);
     Route::get('/change-password', 'Admin\\SettingsController@changePassword');
     Route::post('/change-password', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@changePasswordPost']);
     Route::get('/spam-reports', 'Admin\\SpamReportsController@index');

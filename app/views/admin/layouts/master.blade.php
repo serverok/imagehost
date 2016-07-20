@@ -57,6 +57,7 @@
                     </a>
                     <ul class="dropdown-menu" role="menu">
                         <li><a href="/admin/settings">Site Settings</a></li>
+                        <li><a href="/admin/mail-settings">Mail Settings</a></li>
                         <li><a href="/admin/change-password">Change Password</a></li>
                     </ul>
                 </li>
