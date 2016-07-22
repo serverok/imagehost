@@ -116,6 +116,7 @@ return array(
       `status` enum('active','inactive','suspended') COLLATE utf8_unicode_ci NOT NULL DEFAULT 'inactive',
       `default_image_privacy` enum('public','private') COLLATE utf8_unicode_ci NOT NULL DEFAULT 'public',
       `remember_token` varchar(100) COLLATE utf8_unicode_ci DEFAULT NULL,
+      `auth_by` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
       `created_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
       `updated_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
       PRIMARY KEY (`id`)
