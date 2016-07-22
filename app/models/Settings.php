@@ -2,12 +2,12 @@
 
 class Settings extends Eloquent {
 
-    public static function get($settingName)
+    public static function get($settingName, $default = false)
     {
         $setting = self::where('name', $settingName)->first();
 
         if (! $setting) {
-            return false;
+            return $default;
         } else {
             return $setting->value;
         }

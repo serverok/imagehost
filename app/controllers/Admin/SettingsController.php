@@ -63,4 +63,29 @@ class SettingsController extends BaseController {
             }
         }
     }
+
+    public function mail()
+    {
+        $mailDrivers = [
+            'smtp' => 'SMTP',
+            'mail' => 'Mail',
+            'sendmail' => 'Sendmail',
+            'mailgun' => 'Mailgun',
+            'mandrill' => 'Mandrill',
+            'log' => 'Log (for local development, don\'t use it in live sites)',
+        ];
+        return View::make('admin.settings.mail', [
+            'mailDrivers' => $mailDrivers,
+        ]);
+    }
+
+    public function mailPost()
+    {
+        Settings::put('mail_driver', Input::get('mail_driver'));
+        Settings::put('smtp_host', Input::get('smtp_host'));
+        Settings::put('smtp_port', Input::get('smtp_port'));
+        Settings::put('smtp_username', Input::get('smtp_username'));
+        Settings::put('smtp_password', Input::get('smtp_password'));
+        return Redirect::to('admin/mail-settings')->with('flash_message', 'Mail settings updated.');
+    }
 }
