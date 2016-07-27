@@ -21,13 +21,14 @@ class UploadController extends BaseController {
             $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
             $adult = Input::has('adult') ? Input::get('adult') : 0;
             $adult = ($adult != 1) ? 0 : 1;
+            $status = (Settings::get('auto_approve_images') == 1) ? 'active' : 'pending';
 
             $image = new Image;
             $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
             $image->file_name = $originalName;
             $image->file_extn = $extension;
             $image->file_size = $size;
-            $image->status = 'active';
+            $image->status = $status;
             $image->type = $type;
             $image->adult = $adult;
             $image->ip = Net::getIP();

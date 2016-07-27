@@ -23,6 +23,9 @@
             <a href="/admin/images?status=active" class="list-group-item">
                 Active Images <span class="badge">{{ $imagesActive }}</span>
             </a>
+            <a href="/admin/images?status=pending" class="list-group-item">
+                Approve Images <span class="badge">{{ $imagesPending }}</span>
+            </a>
             <a href="/admin/images?status=inactive" class="list-group-item">
                 Inactive Images <span class="badge">{{ $imagesInactive }}</span>
             </a>

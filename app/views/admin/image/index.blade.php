@@ -28,6 +28,11 @@
             <td>{{ $image->views }}</td>
             <td>{{ date('M j, Y', strtotime($image->created_at)) }}</td>
             <td>
+                @if ($image->status == 'pending')
+                <a href="/admin/image/approve/{{ $image->id }}" class="btn btn-info btn-sm" title="Approve">
+                    <span class="glyphicon glyphicon-ok"></span> Approve
+                </a>
+                @endif
                 <a href="/admin/image/edit/{{ $image->id }}" class="btn btn-primary btn-sm" title="Edit">
                     <span class="glyphicon glyphicon-edit"></span> Edit
                 </a>
