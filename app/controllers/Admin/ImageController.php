@@ -76,4 +76,17 @@ class ImageController extends BaseController {
         return Redirect::to('admin/image/' . $id)
             ->with('flash_message', 'Changes has been saved.');
     }
+
+    public function approve($id)
+    {
+        $image = Image::find($id);
+
+        if (! $image) {
+            return Redirect::back()->with('flash_message', 'Image not found');
+        }
+
+        Image::activate($id);
+
+        return Redirect::back()->with('flash_message', 'Image has been approved.');
+    }
 }

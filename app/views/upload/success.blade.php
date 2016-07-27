@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="alert alert-success">Files are uploaded successfully.</div>
+<div class="alert alert-success">Files are uploaded successfully.@if (Settings::get('auto_approve_images') == 0) Waiting for approval.@endif</div>
 
 <div class="page-header">
     <h1>Upload Completed</h1>

@@ -31,6 +31,7 @@ class SettingsController extends BaseController {
         Settings::put('google_client_id', Input::get('google_client_id'));
         Settings::put('google_client_secret', Input::get('google_client_secret'));
         Settings::put('disqus_shortname', Input::get('disqus_shortname'));
+        Settings::put('auto_approve_images', Input::get('auto_approve_images'));
 
         return Redirect::to('/admin/settings')
             ->with('flash_message', 'Settings have been updated.');

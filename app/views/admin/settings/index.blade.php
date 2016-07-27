@@ -32,6 +32,12 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('auto_approve_images', 'Auto Approve Images', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::select('auto_approve_images', [1 => 'Enabled', '0' => 'Disabled'], Settings::get('auto_approve_images'), ['class' => 'form-control']) }}
+        </div>
+    </div>
+    <div class="form-group">
         {{ Form::label('thumb_width', 'Thumbnail Width', ['class' => 'control-label col-md-3']) }}
         <div class="col-md-4">
             {{ Form::text('thumb_width', Settings::get('thumb_width'), ['class' => 'form-control', 'required' => 'required']) }}

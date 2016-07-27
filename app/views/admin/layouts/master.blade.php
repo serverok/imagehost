@@ -43,6 +43,7 @@
                     </a>
                     <ul class="dropdown-menu" role="menu">
                         <li><a href="/admin/images">All Images</a></li>
+                        <li><a href="/admin/images?status=pending">Approve Images</a></li>
                         <li><a href="/admin/images?status=active">Active Images</a></li>
                         <li><a href="/admin/images?status=inactive">Inactive Images</a></li>
                         <li><a href="/admin/images?status=deleted">Deleted Images</a></li>

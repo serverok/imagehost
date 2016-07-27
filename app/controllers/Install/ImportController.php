@@ -29,6 +29,13 @@ class ImportController extends BaseController {
             DB::statement($sql);
         }
 
+        $sqlFilePath = base_path('sql/imagehost_1.1.php');
+        $sqlFileArr = File::getRequire($sqlFilePath);
+
+        foreach ($sqlFileArr as $sql) {
+            DB::statement($sql);
+        }
+
         return Redirect::to('/install/success')
             ->with('flash_message', 'ImageHost ' . Config::get('app.version') . ' script installed successfully.');
     }

@@ -14,6 +14,7 @@ class HomeController extends BaseController {
         $imagesTotal = Image::count();
         $imagesActive = Image::where('status', 'active')->count();
         $imagesInactive = Image::where('status', 'inactive')->count();
+        $imagesPending = Image::where('status', 'pending')->count();
         $spamReports = SpamReport::count();
 
         $usersTotal = User::count();
@@ -26,6 +27,7 @@ class HomeController extends BaseController {
             'imagesActive' => $imagesActive,
             'spamReports' => $spamReports,
             'imagesInactive' => $imagesInactive,
+            'imagesPending' => $imagesPending,
             'usersTotal' => $usersTotal,
             'usersActive' => $usersActive,
             'usersInctive' => $usersInctive,
