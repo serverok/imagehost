@@ -22,14 +22,14 @@ class ImportController extends BaseController {
 
     public function post()
     {
-        $sqlFilePath = base_path('sql/imagehost_1.0.php');
+        $sqlFilePath = base_path('sql/1.php');
         $sqlFileArr = File::getRequire($sqlFilePath);
 
         foreach ($sqlFileArr as $sql) {
             DB::statement($sql);
         }
 
-        $sqlFilePath = base_path('sql/imagehost_1.1.php');
+        $sqlFilePath = base_path('sql/2.php');
         $sqlFileArr = File::getRequire($sqlFilePath);
 
         foreach ($sqlFileArr as $sql) {
