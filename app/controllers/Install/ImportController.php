@@ -8,6 +8,7 @@ use DB;
 use Redirect;
 use Config;
 use Session;
+use DbVersion;
 
 class ImportController extends BaseController {
 
@@ -22,18 +23,32 @@ class ImportController extends BaseController {
 
     public function post()
     {
-        $sqlFilePath = base_path('sql/1.php');
-        $sqlFileArr = File::getRequire($sqlFilePath);
+        $dbVersion = 0;
 
-        foreach ($sqlFileArr as $sql) {
-            DB::statement($sql);
+        while (true) {
+            $dbVersion++;
+
+            $sqlFile = $dbVersion . '.php';
+            $sqlFilePath = base_path('sql/' . $sqlFile);
+
+            if (! File::exists($sqlFilePath)) {
+                $dbVersion--;
+                break;
+            }
+
+            $sqlFileArr = File::getRequire($sqlFilePath);
+
+            if (is_array($sqlFileArr)) {
+                foreach ($sqlFileArr as $sql) {
+                    DB::statement($sql);
+                }
+            } else {
+                exit('Invalid SQL data: ' . $sqlFilePath);
+            }
         }
 
-        $sqlFilePath = base_path('sql/2.php');
-        $sqlFileArr = File::getRequire($sqlFilePath);
-
-        foreach ($sqlFileArr as $sql) {
-            DB::statement($sql);
+        for ($i = 1;$i <= $dbVersion;$i++) {
+            DbVersion::add($i);
         }
 
         return Redirect::to('/install/success')
