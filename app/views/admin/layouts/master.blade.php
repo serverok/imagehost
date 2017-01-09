@@ -60,6 +60,7 @@
                         <li><a href="/admin/settings">Site Settings</a></li>
                         <li><a href="/admin/mail-settings">Mail Settings</a></li>
                         <li><a href="/admin/change-password">Change Password</a></li>
+                        <li><a href="/admin/ads">Advertisements</a></li>
                     </ul>
                 </li>
                 <li><a href="/admin/pages"><span class="glyphicon glyphicon-file"></span> Pages</a></li>

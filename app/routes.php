@@ -113,6 +113,9 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/page/edit/{id}', 'Admin\\PageController@edit');
     Route::post('/page/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\PageController@editPost']);
     Route::get('/page/delete/{id}', 'Admin\\PageController@delete');
+    Route::get('/ads', 'Admin\\AdController@index');
+    Route::get('/ad/edit/{id}', 'Admin\\AdController@edit');
+    Route::post('/ad/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\AdController@editPost']);
 });
 
 Route::filter('adminAuth', function()
