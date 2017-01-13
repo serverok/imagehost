@@ -60,6 +60,9 @@
                 </div>
             </nav>
         </div>
+
+        <div>{{ Ad::show('banner_top') }}</div>
+
         @if (Session::has('flash_message'))
         <div class="clearfix">&nbsp;</div>
         <div class="alert alert-success">{{ Session::get('flash_message') }}</div>
@@ -71,6 +74,7 @@
 
         @yield('content')
 
+        <div>{{ Ad::show('banner_bottom') }}</div>
 
         <div class="footer">
             <div class="container">

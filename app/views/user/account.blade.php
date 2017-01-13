@@ -43,6 +43,8 @@
         <i class="fa fa-upload icon"></i> <b>Upload Images</b>
     </a>
 </div>
-<div class="clearfix">&nbsp;</div>
+
+<div class="clearfix"></div>
+<br>
 
 @stop
