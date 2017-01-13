@@ -15,6 +15,6 @@ return array(
     "INSERT INTO `ads` (`id`, `name`, `text`, `status`, `created_at`, `updated_at`) VALUES
     (NULL, 'banner_top', '<p class=\"text-center\"><img src=\"/images/placeholder-horizontal.png\" width=\"728px\" height=\"90px\" style=\"max-width: 100%;\"></p>', 'active', '2017-01-09 05:01:08', '2017-01-09 05:01:08'),
     (NULL, 'banner_bottom', '<p class=\"text-center\"><img src=\"/images/placeholder-horizontal.png\" width=\"728px\" height=\"90px\" style=\"max-width: 100%;\"></p>', 'active', '2017-01-09 05:01:08', '2017-01-09 05:01:08'),
-    (NULL, 'right_box', '<p class=\"text-center\"><img src=\"/images/placeholder-vertical.png\" width=\"300px\" height=\"250px\" style=\"max-width: 100%;\"></p>', 'active', '2017-01-09 05:01:08', '2017-01-09 05:01:08')";
+    (NULL, 'right_box', '<p class=\"text-center\"><img src=\"/images/placeholder-vertical.png\" width=\"300px\" height=\"250px\" style=\"max-width: 100%;\"></p>', 'active', '2017-01-09 05:01:08', '2017-01-09 05:01:08');",
 
 );
