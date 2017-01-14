@@ -8,4 +8,7 @@
 
 {{ $pageInfo->content }}
 
+<br>
+<br>
+
 @stop

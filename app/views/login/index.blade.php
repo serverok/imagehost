@@ -61,10 +61,5 @@
 </div>
 
 <br>
-<br>
-
-<div class="row">
-
-</div>
 
 @stop

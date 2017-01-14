@@ -33,6 +33,8 @@
         @endif
     </div>
     <div class="col-md-4">
+        <div>{{ Ad::show('right_box') }}</div>
+
         <ul class="list-unstyled">
             <li>
                 <h5><strong>Preview Link</strong></h5>
