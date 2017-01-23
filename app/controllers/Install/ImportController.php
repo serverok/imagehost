@@ -51,6 +51,9 @@ class ImportController extends BaseController {
             DbVersion::add($i);
         }
 
+        $mailConfigData = File::get(app_path('mail_env.php.sample'));
+        File::put(app_path('mail_env.php'), $mailConfigData);
+
         return Redirect::to('/install/success')
             ->with('flash_message', 'ImageHost ' . Config::get('app.version') . ' script installed successfully.');
     }
