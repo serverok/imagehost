@@ -63,6 +63,7 @@
                         <li><a href="/admin/ads">Advertisements</a></li>
                     </ul>
                 </li>
+                <li><a href="/admin/servers"><span class="glyphicon glyphicon-hdd"></span> Servers</a></li>
                 <li><a href="/admin/pages"><span class="glyphicon glyphicon-file"></span> Pages</a></li>
                 <li><a href="/admin/logout"><span class="glyphicon glyphicon-log-out"></span> Log out</a></li>
             </ul>
