@@ -42,6 +42,9 @@
                 <a href="" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#editModal" data-id="{{ $server->id }}">
                     <span class="glyphicon glyphicon-edit"></span>
                 </a>
+                <a href="" class="btn btn-sm btn-warning btn-server-test" data-server-id="{{ $server->id }}" data-toggle="modal" data-target="#serverTestModal">
+                    <span class="glyphicon glyphicon-transfer"></span> Test
+                </a>
             </td>
         </tr>
         @endforeach
@@ -171,6 +174,21 @@
     </div>
 </div>
 
+<!-- Server test modal  -->
+<div class="modal fade" tabindex="-1" role="dialog" id="serverTestModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">Test FTP Server Connection</h4>
+            </div>
+            <div class="modal-body"><p>Connecting... Please wait!</p></div>
+        </div>
+    </div>
+</div>
+
 <script>
 $('#editModal').on('show.bs.modal', function(event){
     var button = $(event.relatedTarget);
@@ -190,6 +208,19 @@ $('#editModal').on('show.bs.modal', function(event){
     modal.find('.input-password').val(password);
     modal.find('.input-folder').val(folder);
     modal.find('.input-type').val(type);
+});
+$('#serverTestModal').on('shown.bs.modal', function(event){
+    var button = $(event.relatedTarget);
+    var id = button.data('server-id');
+    var modal = $(this);
+
+    $.get("/admin/server/test/" + id, function(data){
+        modal.find(".modal-body").html(data);
+    });
+});
+$('#serverTestModal').on('hidden.bs.modal', function(event){
+    var modal = $(this);
+    modal.find('.modal-body').html("<p>Connecting... Please wait!</p>");
 });
 </script>
 
