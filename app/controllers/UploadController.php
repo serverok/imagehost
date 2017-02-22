@@ -62,6 +62,8 @@ class UploadController extends BaseController {
             $medHeight = 600;
             Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameMed, $medWidth, $medHeight);
 
+            Server::upload($image->id);
+
             echo json_encode([
                 'return' => 'success',
                 'imageUid' => $image->id
@@ -132,6 +134,8 @@ class UploadController extends BaseController {
             $medWidth = 600;
             $medHeight = 600;
             Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameMed, $medWidth, $medHeight);
+
+            Server::upload($image->id);
 
             return Redirect::to('/upload/success?id=' . $image->id);
         }
