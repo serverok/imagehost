@@ -6,6 +6,7 @@ use View;
 use Input;
 use Server;
 use Redirect;
+use Ftp;
 
 class ServerController extends BaseController {
 
@@ -65,5 +66,43 @@ class ServerController extends BaseController {
         $server->save();
 
         return Redirect::to('admin/servers')->with('flash_message', 'Server info updated.');
+    }
+
+    public function test($id)
+    {
+        $server = Server::find($id);
+
+        if (! $server) {
+            echo 'Server not found.';
+            exit();
+        }
+
+        $serverInfo = array();
+        $serverInfo['id'] = $server->id;
+        $serverInfo['url'] = $server->url;
+        $serverInfo['ip'] = $server->ip;
+        $serverInfo['user_name'] = $server->username;
+        $serverInfo['password'] = $server->password;
+        $serverInfo['folder'] = $server->folder;
+        $serverInfo['status'] = $server->status;
+
+        echo '<p>Start Connecting: ' . $server->url . ' (' . $server->ip . ').</p>';
+
+        $debug = 1;
+
+        $ftp = new Ftp();
+        $ftp->serverInfo = $serverInfo;
+        $ftp->fileId = 0;
+        $ftp->debug = $debug;
+
+        if (! $ftp->connect()) {
+            echo '<p class="text-danger"><b>Connection failed.</b></p>';
+        } else {
+            echo '<p>Connected</p>';
+            echo '<p class="text-success"><b>Connection Success.</b></p>';
+        }
+
+        $ftp->close();
+        exit();
     }
 }

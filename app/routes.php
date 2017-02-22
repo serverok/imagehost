@@ -120,6 +120,7 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::post('/servers', ['before' => 'csrf', 'uses' => 'Admin\\ServerController@add']);
     Route::get('/server/status-change/{id}', 'Admin\\ServerController@status');
     Route::post('/server/edit', ['before' => 'csrf', 'uses' => 'Admin\\ServerController@edit']);
+    Route::get('/server/test/{id}', 'Admin\\ServerController@test');
 });
 
 Route::filter('adminAuth', function()

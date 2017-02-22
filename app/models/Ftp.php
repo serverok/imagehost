@@ -174,6 +174,10 @@ class Ftp {
 
     public function log($msg)
     {
-        write_log($msg, $this->logFile, $this->debug);
+        Log::debug($msg);
+
+        if ($this->debug == 1) {
+            echo "<p>$msg</p>";
+        }
     }
 }
