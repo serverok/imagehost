@@ -18,6 +18,7 @@ class Server extends Eloquent {
 
         $source = public_path('uploads/' . $image->folder . '/' . $filename);
         $sourceThumb = public_path('thumb/' . $image->folder . '/' . $filename);
+        $sourceThumbMd = public_path('thumb/' . $image->folder . '/' . $image->id . '_md.' . $image->file_extn);
 
         $server = self::where('status', 'enabled')->first();
 
@@ -60,6 +61,15 @@ class Server extends Eloquent {
                 }
 
                 $ftp->upload($filename, $sourceThumb, $ftpFolder);
+            }
+
+            if (file_exists($sourceThumbMd)) {
+                if ($server->type == 'apache') {
+                    $ftpFolder = $ftpFolderServer . $image->folder . '/thumb';
+                }
+
+                $filename = basename($sourceThumbMd);
+                $ftp->upload($filename, $sourceThumbMd, $ftpFolder);
             }
 
             $image->server_id = $server->id;
