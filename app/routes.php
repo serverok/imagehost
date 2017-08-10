@@ -24,20 +24,12 @@ Route::group(array('prefix'=> 'install'), function() {
     Route::get('/success', 'Install\\SuccessController@index');
 });
 
-if (! Schema::hasTable('settings')) return;
-
 Route::get('/upgrade', 'Upgrade\\IndexController@index');
 Route::post('/upgrade', ['before' => 'csrf', 'uses' => 'Upgrade\\IndexController@upgrade']);
 
 App::before(function($request)
 {
-    Config::set('mail.driver', Settings::get('mail_driver', 'mail'));
-    Config::set('mail.host', Settings::get('smtp_host'));
-    Config::set('mail.port', Settings::get('smtp_port', 587));
-    Config::set('mail.username', Settings::get('smtp_username'));
-    Config::set('mail.password', Settings::get('smtp_password'));
-    Config::set('mail.from.name', Settings::get('site_name'));
-    Config::set('mail.from.address', Settings::get('admin_email'));
+    require 'mail_env.php';
 });
 
 Route::get('/', 'HomeController@index');
