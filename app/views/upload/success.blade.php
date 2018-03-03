@@ -72,9 +72,41 @@
 
 <p class="clearfix">&nbsp;</p>
 
+@if (Session::has('ANONYMOUS_USER'))
+
+<div class="modal fade" id="anon-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form method="post" action="">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Keep your images forever! Add an email address</h4>
+                </div>
+                <div class="modal-body">
+                    <label class="control-label">E-Mail Address</label>
+                    <input type="email" name="email" class="form-control" required>
+                    @if ($errors->has('email'))
+                    <p class="text-danger">{{ $errors->first('email') }}</p>
+                    @endif
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+@endif
+
 <script>
 $("input[rel=file-links],textarea[rel=file-links]").click(function(){
     $(this).focus().select();
+});
+$(function(){
+    $("#anon-modal").modal("show");
 });
 </script>
 
