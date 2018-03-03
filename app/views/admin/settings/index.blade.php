@@ -95,6 +95,12 @@
         </div>
     </div>
     <div class="form-group">
+        {{ Form::label('upload_make_anonymous_user', 'Create Anonymous User on Upload', ['class' => 'control-label col-md-3']) }}
+        <div class="col-md-4">
+            {{ Form::select('upload_make_anonymous_user', [1 => 'Yes', 0 => 'No'], Settings::get('upload_make_anonymous_user', 0), ['class' => 'form-control', 'placeholder' => '']) }}
+        </div>
+    </div>
+    <div class="form-group">
         <div class="col-md-offset-3 col-md-3">
             {{ Form::submit('Save', ['class' => 'btn btn-default']) }}
         </div>

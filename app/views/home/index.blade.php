@@ -50,7 +50,7 @@
                             extErrorStr: 'is not allowed. Allowed extensions: <a href="#" class="close" data-dismiss="alert"><i class="fa fa-times fa-lg"></i></a>',
                             afterUploadAll:function(){
                                 imageIds = imageIds.toString();
-                                document.location = encodeURI("/upload/success?id=" + imageIds);
+                                document.location = encodeURI("/upload/pre-success?id=" + imageIds);
                             },
                             onSuccess:function(files, data, xhr){
                                 if (data.return == 'success') {

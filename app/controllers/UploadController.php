@@ -64,6 +64,15 @@ class UploadController extends BaseController {
 
             Server::upload($image->id);
 
+            if (Settings::get('upload_make_anonymous_user')) {
+                if ($image->user_id == 0) {
+                    $userId = User::createAnonymous();
+
+                    $image->user_id = $userId;
+                    $image->save();
+                }
+            }
+
             echo json_encode([
                 'return' => 'success',
                 'imageUid' => $image->id
@@ -137,8 +146,39 @@ class UploadController extends BaseController {
 
             Server::upload($image->id);
 
-            return Redirect::to('/upload/success?id=' . $image->id);
+            if (Settings::get('upload_make_anonymous_user')) {
+                if ($image->user_id == 0) {
+                    $userId = User::createAnonymous();
+
+                    $image->user_id = $userId;
+                    $image->save();
+                }
+            }
+
+            return Redirect::to('/upload/pre-success?id=' . $image->id);
         }
+    }
+
+    public function preSuccess()
+    {
+        if (Settings::get('upload_make_anonymous_user')) {
+            if (Auth::guest()) {
+                $imageIdArr = explode(',', Input::get('id'));
+                $imageIdArr = array_where($imageIdArr, function($key, $value)
+                {
+                    return is_numeric($value);
+                });
+                $imageId = $imageIdArr[0];
+
+                $image = Image::find($imageId);
+
+                Auth::loginUsingId($image->user_id);
+
+                Session::flash('ANONYMOUS_USER', 1);
+            }
+        }
+
+        return Redirect::to('/upload/success?id=' . Input::get('id'));
     }
 
     public function success()
@@ -163,5 +203,25 @@ class UploadController extends BaseController {
         return View::make('upload.success', [
             'imagesInfo' => $imagesInfo,
         ]);
+    }
+
+    public function updateEmail()
+    {
+        $validator = Validator::make(Input::all(), [
+            'email' => 'required|email|unique:users',
+        ]);
+
+        if ($validator->fails()) {
+            Session::flash('ANONYMOUS_USER', 1);
+            return Redirect::back()->withErrors($validator);
+        }
+
+        $user = Auth::user();
+        $user->email = Input::get('email');
+        $user->save();
+
+        Session::forget('ANONYMOUS_USER');
+
+        return Redirect::back();
     }
 }

@@ -66,4 +66,35 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
         $userInfo->delete();
     }
 
+    public static function createAnonymous()
+    {
+        $name = 'anon_' . self::makeRandomName();
+
+        while (true) {
+            $user = self::where('name', $name)->first();
+
+            if (! $user) break;
+
+            $name = 'anon_' . self::makeRandomName();
+        }
+
+        $email = $name . '@imgoat.com';
+        $userPassword = Str::random(10);
+        $userPasswordHashed = Hash::make($userPassword);
+
+        $user = new User;
+        $user->name = $name;
+        $user->email = $email;
+        $user->password = $userPasswordHashed;
+        $user->status = 'active';
+        $user->auto = 1;
+        $user->save();
+
+        return $user->id;
+    }
+
+    public static function makeRandomName($length = 5)
+    {
+        return Str::random($length);
+    }
 }
