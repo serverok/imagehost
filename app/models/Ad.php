@@ -7,7 +7,12 @@ class Ad extends Eloquent {
         $name = trim($name);
 
         if (! empty($name)) {
-            $ad = self::where('name', $name)->where('status', 'active')->first();
+            try {
+                $ad = self::where('name', $name)->where('status', 'active')->first();
+            } catch (Illuminate\Database\QueryException $e) {
+                // The table does not exist until an older site has been upgraded.
+                return '';
+            }
 
             if ($ad) return $ad->text;
         }

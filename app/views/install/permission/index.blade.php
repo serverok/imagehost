@@ -11,7 +11,7 @@
     <span class="glyphicon glyphicon-remove"></span>
     <strong>Failed!</strong> Folder <strong>app/storage</strong> must be writeable.
     <br>
-    <small>Set permission for folder <strong>app/storage</strong> to 777.</small>
+    <small>Make folder <strong>app/storage</strong> writable by the web server user.</small>
 </h3>
 
 @else
@@ -28,7 +28,7 @@
     <span class="glyphicon glyphicon-remove"></span>
     <strong>Failed!</strong> Folder <strong>uploads</strong> must be writeable.
     <br>
-    <small>Set permission for Folder <strong>uploads</strong>(if folder not found, create it) to 777.</small>
+    <small>Make Folder <strong>uploads</strong>(if folder not found, create it) writable by the web server user.</small>
 </h3>
 
 @else
@@ -45,7 +45,7 @@
     <span class="glyphicon glyphicon-remove"></span>
     <strong>Failed!</strong> Folder <strong>thumb</strong> must be writeable.
     <br>
-    <small>Set permission for Folder <strong>thumb</strong>(if folder not found, create it) to 777.</small>
+    <small>Make Folder <strong>thumb</strong>(if folder not found, create it) writable by the web server user.</small>
 </h3>
 
 @else
@@ -62,7 +62,7 @@
     <span class="glyphicon glyphicon-remove"></span>
     <strong>Failed!</strong> File <strong>app/config/database.php</strong> must be writeable.
     <br>
-    <small>Set permission for File <strong>app/config/database.php</strong> to 777.</small>
+    <small>Make File <strong>app/config/database.php</strong> writable by the web server user.</small>
 </h3>
 
 @else
@@ -79,7 +79,7 @@
     <span class="glyphicon glyphicon-remove"></span>
     <strong>Failed!</strong> File <strong>app/config/mail.php</strong> must be writeable.
     <br>
-    <small>Set permission for File <strong>app/config/mail.php</strong> to 777.</small>
+    <small>Make File <strong>app/config/mail.php</strong> writable by the web server user.</small>
 </h3>
 
 @else

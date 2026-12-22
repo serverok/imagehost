@@ -5,13 +5,13 @@
 <link href="/css/ekko-lightbox.min.css" rel="stylesheet">
 
 <div class="page-header">
-    <h1>{{ $imageInfo->file_name }}</h1>
+    <h1>{{{ $imageInfo->file_name }}}</h1>
 </div>
 
 <div class="row">
     <div class="col-md-8">
-        <a href="/uploads/{{ $imageInfo->folder }}/{{ $imageInfo->id }}.{{ $imageInfo->file_extn }}" data-title="{{ $imageInfo->file_name }}" data-toggle="lightbox">
-            <img src="/thumb/{{ $imageInfo->folder }}/{{ $imageInfo->id }}_md.{{ $imageInfo->file_extn }}" class="img-responsive">
+        <a href="/uploads/{{{ $imageInfo->folder }}}/{{{ $imageInfo->id }}}.{{{ $imageInfo->file_extn }}}" data-title="{{{ $imageInfo->file_name }}}" data-toggle="lightbox">
+            <img src="/thumb/{{{ $imageInfo->folder }}}/{{{ $imageInfo->id }}}_md.{{{ $imageInfo->file_extn }}}" class="img-responsive">
         </a>
         <div class="clearfix">&nbsp;</div>
         <div class="next-prev-img-container"></div>
@@ -20,7 +20,7 @@
         <div id="disqus_thread"></div>
         <script type="text/javascript">
             /* * * CONFIGURATION VARIABLES * * */
-            var disqus_shortname = '{{ Settings::get("disqus_shortname") }}';
+            var disqus_shortname = {{ json_encode(Settings::get('disqus_shortname'), JSON_HEX_TAG) }};
 
             /* * * DON'T EDIT BELOW THIS LINE * * */
             (function() {
@@ -38,15 +38,15 @@
         <ul class="list-unstyled">
             <li>
                 <h5><strong>Preview Link</strong></h5>
-                <input type="text" value="{{ url('/v/' . $imageInfo->id) }}" class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value="{{{ url('/v/' . $imageInfo->id) }}}" class="form-control input-lg" rel="file-links" readonly>
             </li>
             <li>
                 <h5><strong>BBCode Link (Forums)</strong></h5>
-                <input type="text" value="[URL={{ url('/v/' . $imageInfo->id) }}][IMG]{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '_md.' . $imageInfo->file_extn) }}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value="[URL={{{ url('/v/' . $imageInfo->id) }}}][IMG]{{{ asset('/thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '_md.' . $imageInfo->file_extn) }}}[/IMG][/URL]" class="form-control input-lg" rel="file-links" readonly>
             </li>
             <li>
                 <h5><strong>HTML (Website / Blogs)</strong></h5>
-                <input type="text" value='<a href="{{ url("/v/" . $imageInfo->id) }}"><img src="{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "_md." . $imageInfo->file_extn) }}"></a>' class="form-control input-lg" rel="file-links" readonly>
+                <input type="text" value='<a href="{{{ url("/v/" . $imageInfo->id) }}}"><img src="{{{ asset("thumb/" . $imageInfo->folder . "/" . $imageInfo->id . "_md." . $imageInfo->file_extn) }}}"></a>' class="form-control input-lg" rel="file-links" readonly>
             </li>
         </ul>
         <p><a class="btn btn-primary btn-lg btn-block" href="/"><i class="fa fa-upload icon"></i> <b>Upload More Pictures</b></a></p>
@@ -81,7 +81,7 @@
                                 <div class="col-md-6">
                                     @foreach (SpamReport::$reasons as $key => $reason)
                                     <div class="radio">
-                                        <label>{{ Form::radio('flag_reason', $key, false, ['required' => 'required']) }} {{ $reason }}</label>
+                                        <label>{{ Form::radio('flag_reason', $key, false, ['required' => 'required']) }} {{{ $reason }}}</label>
                                     </div>
                                     @endforeach
                                 </div>
@@ -99,7 +99,7 @@
         <!-- Go to www.addthis.com/dashboard to customize your tools -->
         <script type="text/javascript">
         var addthis_config = {
-             pubid: "{{ Settings::get('addthis_pubid') }}"
+             pubid: {{ json_encode(Settings::get('addthis_pubid'), JSON_HEX_TAG) }}
         }
         </script>
         <a href="http://www.addthis.com/bookmark.php?v=250" class="addthis_button">
@@ -120,12 +120,12 @@ $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
 $("input[rel=file-links]").click(function(){
     $(this).focus().select();
 });
-var imageId = "{{ $imageInfo->id }}";
+var imageId = "{{{ $imageInfo->id }}}";
 $("#frm-report-spam").submit(function(e){
     e.preventDefault();
     $('.btn-report-spam').button('loading');
     var reasonId = $("#frm-report-spam #flag_reason:checked").val();
-    $.get("/image-report/" + imageId + "/" + reasonId, function(msg){
+    $.post("/image-report/" + imageId + "/" + reasonId, {_token: $('meta[name=csrf-token]').attr('content')}, function(msg){
         $(".report-modal").modal("hide");
     });
     $(".btn-report-modal").attr("disabled", true).addClass("btn-danger");
@@ -150,14 +150,14 @@ $(".btn-like").click(function(){
     var button = $(this);
     var action = $(button).attr('data-action');
     $(".btn-like").attr("disabled", true);
-    $.getJSON('/image-like/' + imageId + '/' + action, function(data){
+    $.post('/image-like/' + imageId + '/' + action, {_token: $('meta[name=csrf-token]').attr('content')}, function(data){
         if (data.return == 'success') {
             $(button).append('<small>' + data.likes + ' ' + action + 's</small>');
             $(button).addClass("btn-success");
         } else if (data.return == 'error') {
             $(button).append('<small>' + data.message + '</small>');
         }
-    });
+    }, 'json');
 });
 </script>
 @endif

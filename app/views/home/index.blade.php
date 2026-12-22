@@ -32,7 +32,7 @@
                         var uploadObj = $("#fileuploader").uploadFile({
                             url: "/upload",
                             fileName: "image",
-                            allowedTypes: 'jpg,png,gif,bmp,tiff',
+                            allowedTypes: 'jpg,jpeg,png,gif',
                             autoSubmit: true,
                             dragDrop: true,
                             showDelete: false,
@@ -56,14 +56,14 @@
                                 if (data.return == 'success') {
                                     imageIds.push(data.imageUid);
                                 } else {
-                                    $("#eventsmessage").html(data.message);
+                                    $("#eventsmessage").text(data.message);
                                 }
                             },
                             onError: function(files, status, errMsg){
-                                $("#eventsmessage").html($("#eventsmessage").html()+"<br/>Error for: "+JSON.stringify(files));
+                                $("#eventsmessage").append("<br>").append(document.createTextNode("Error for: " + JSON.stringify(files)));
                             },
                             dynamicFormData: function(){
-                                var data = { adult: $("input[name=adult]:checked").val()}
+                                var data = { _token: $('meta[name=csrf-token]').attr('content'), adult: $("input[name=adult]:checked").val()}
                                 return data;
                             }
                         });
@@ -125,8 +125,8 @@
 <div class="row">
     @foreach ($popularImages as $image)
     <div class="col-sm-2 col-xs-4">
-        <a href="/v/{{ $image->id }}" class="thumbnail col-thumb">
-            <img class="img-rounded" src="/thumb/{{ $image->folder }}/{{ $image->id }}.{{ $image->file_extn }}" alt="{{ $image->file_name }}">
+        <a href="/v/{{{ $image->id }}}" class="thumbnail col-thumb">
+            <img class="img-rounded" src="/thumb/{{{ $image->folder }}}/{{{ $image->id }}}.{{{ $image->file_extn }}}" alt="{{{ $image->file_name }}}">
         </a>
     </div>
     @endforeach

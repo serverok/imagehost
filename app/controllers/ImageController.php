@@ -6,7 +6,7 @@ class ImageController extends BaseController {
     {
         $imageInfo = Image::find($uid);
 
-        if (! $imageInfo) {
+        if (! $imageInfo || in_array($imageInfo->status, ['inactive', 'deleted'])) {
             return Redirect::to('/')
                 ->with('flash_error', 'Image not found.');
         }
@@ -78,7 +78,7 @@ class ImageController extends BaseController {
                 SpamReport::add($imageId, $reasonId);
             }
         }
-        exit();
+        return '';
     }
 
     public function like($imageId, $action)
@@ -104,7 +104,7 @@ class ImageController extends BaseController {
             Like::add($imageId, $userId, $action);
         }
 
-        echo json_encode([
+        return json_encode([
             'return' => 'success',
             'likes' => Like::getCount($imageId, $action)
         ]);
@@ -113,6 +113,11 @@ class ImageController extends BaseController {
     public function nextPrev($id)
     {
         $imageInfo = Image::find($id);
+
+        if (! $imageInfo || ! $imageInfo->canBeViewed()) {
+            App::abort(404);
+        }
+
         $nextImagesTmp = Image::where('status', 'active')
             ->where('type', 'public')
             ->where('adult', 0)
@@ -155,7 +160,7 @@ class ImageController extends BaseController {
         $userInfo = Auth::user();
         $imageInfo = Image::find($id);
 
-        if ($userInfo->id != $imageInfo->user_id) {
+        if (! $imageInfo || ! $imageInfo->isOwner()) {
             return Redirect::to('user/images');
         }
 
@@ -163,10 +168,11 @@ class ImageController extends BaseController {
         $imageResized = public_path('uploads/crop_' . $id . '.' . $imageInfo->file_extn);
 
         if (Input::has('crop')) {
-            $crop_x = Input::get('x');
-            $crop_y = Input::get('y');
-            $crop_w = Input::get('w');
-            $crop_h = Input::get('h');
+            $size = getimagesize($file);
+            $crop_x = max(0, min((int) Input::get('x'), $size[0] - 1));
+            $crop_y = max(0, min((int) Input::get('y'), $size[1] - 1));
+            $crop_w = max(1, min((int) Input::get('w'), $size[0] - $crop_x));
+            $crop_h = max(1, min((int) Input::get('h'), $size[1] - $crop_y));
 
             $originalWidth = $crop_w;
             $originalHeight = $crop_h;

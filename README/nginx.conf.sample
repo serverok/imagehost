@@ -1,0 +1,17 @@
+# Nginx does not read .htaccess files. Put these rules in the server block,
+# above the "location ~ \.php$" block, or the application files, logs and
+# uploaded files are not protected.
+
+location ~ /\.(?!well-known) { return 404; }
+location ~* ^/(app|bootstrap|vendor|sql|README|packages)(/|$) { return 404; }
+location ~* (^/(artisan|composer\.(json|lock)|phpunit\.xml|server\.php)$|\.(sql|log|gz|zip|bak|sample|sqlite)$) { return 404; }
+
+location ~* ^/(uploads|thumb)/ {
+    location ~* \.(jpe?g|png|gif|bmp)$ {
+        add_header X-Content-Type-Options nosniff;
+        expires max;
+    }
+    return 404;
+}
+
+location / { try_files $uri $uri/ /index.php?$args; }

@@ -18,3 +18,5 @@ MySQL
 You can find more requirements at
 
 http://buyscripts.in/docs/imagehost/1.0/requirements
+
+See SECURITY.TXT before you put the site online or upgrade.

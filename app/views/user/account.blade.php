@@ -11,15 +11,15 @@
         <tbody>
             <tr>
                 <th>Name</th>
-                <th>{{ $userInfo->name }}</th>
+                <th>{{{ $userInfo->name }}}</th>
             </tr>
             <tr>
                 <th>E-Mail Address</th>
-                <th>{{ $userInfo->email }}</th>
+                <th>{{{ $userInfo->email }}}</th>
             </tr>
             <tr>
                 <th>Images Uploaded</th>
-                <th><a href="/user/images">{{ User::imageCount($userInfo->id) }}</a></th>
+                <th><a href="/user/images">{{{ User::imageCount($userInfo->id) }}}</a></th>
             </tr>
             <tr>
                 <th>Account Created on</th>

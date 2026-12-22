@@ -4,81 +4,26 @@ class UploadController extends BaseController {
 
     public function index()
     {
+        $maxKb = (int) (Config::get('security.max_upload_bytes') / 1024);
         $validator = Validator::make(Input::all(), [
-            'image' => 'required|image|max:' . (1024 * 3),
+            'image' => 'required|image|max:' . $maxKb,
         ]);
 
         if ($validator->fails()) {
-            $messages = $validator->messages();
-            echo json_encode([
-                'return' => 'error',
-                'message' => $messages->first('image')
-            ]);
-        } else {
-            $originalName = Input::file('image')->getClientOriginalName();
-            $extension = Input::file('image')->getClientOriginalExtension();
-            $size = Input::file('image')->getSize();
-            $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
-            $adult = Input::has('adult') ? Input::get('adult') : 0;
-            $adult = ($adult != 1) ? 0 : 1;
-            $status = (Settings::get('auto_approve_images') == 1) ? 'active' : 'pending';
-
-            $image = new Image;
-            $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
-            $image->file_name = $originalName;
-            $image->file_extn = $extension;
-            $image->file_size = $size;
-            $image->status = $status;
-            $image->type = $type;
-            $image->adult = $adult;
-            $image->ip = Net::getIP();
-            $image->save();
-
-            $imageFolder = floor($image->id / 1000) + 1;
-            $imageFolder = md5($imageFolder);
-            $imageFolder = substr($imageFolder, 1, 10);
-            $imageFolder = trim($imageFolder);
-
-            $image->folder = $imageFolder;
-            $image->save();
-
-            $destinationPath = public_path('uploads/' . $imageFolder);
-            $fileName = $image->id . '.' . $extension;
-            Input::file('image')->move($destinationPath, $fileName);
-
-            $destinationPathThumb = public_path('thumb/' . $imageFolder);
-            if (! File::isDirectory($destinationPathThumb)) {
-                File::makeDirectory($destinationPathThumb, 0755, true);
-            }
-            $fileNameThumb = $image->id . '.' . $extension;
-            $thumbWidth = (int) Settings::get('thumb_width');
-            $thumbWidth = ($thumbWidth < 80) ? 100 : $thumbWidth;
-            $thumbHeight = (int) Settings::get('thumb_height');
-            $thumbHeight = ($thumbHeight < 80) ? 100 : $thumbHeight;
-            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, $thumbWidth, $thumbHeight);
-
-            $fileNameMed = $image->id . '_md.' . $extension;
-            $medWidth = 600;
-            $medHeight = 600;
-            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameMed, $medWidth, $medHeight);
-
-            Server::upload($image->id);
-
-            if (Settings::get('upload_make_anonymous_user')) {
-                if ($image->user_id == 0) {
-                    $userId = User::createAnonymous();
-
-                    $image->user_id = $userId;
-                    $image->save();
-                }
-            }
-
-            echo json_encode([
-                'return' => 'success',
-                'imageUid' => $image->id
-            ]);
+            return $this->jsonError($validator->messages()->first('image'));
         }
-        exit();
+
+        $file = Input::file('image');
+        $image = $this->saveImage($file->getRealPath(), $file->getClientOriginalName());
+
+        if (! $image) {
+            return $this->jsonError('Only valid JPG, PNG and GIF images are allowed.');
+        }
+
+        return Response::json([
+            'return' => 'success',
+            'imageUid' => $image->id,
+        ]);
     }
 
     public function link()
@@ -89,116 +34,62 @@ class UploadController extends BaseController {
 
         if ($validator->fails()) {
             return Redirect::back()->withErrors($validator);
-        } else {
-            $originalName = basename(Input::get('url'));
-            $nameSplit = explode('.', $originalName);
-            $extension = $nameSplit[count($nameSplit) - 1];
-
-            if (! in_array($extension, ['jpeg', 'jpg', 'png', 'bmp', 'gif'])) {
-                return Redirect::back()->withErrors($validator);
-            }
-
-            $type = (Auth::check()) ? Auth::user()->default_image_privacy : 'public';
-            $adult = Input::has('adult') ? Input::get('adult') : 0;
-            $adult = ($adult != 1) ? 0 : 1;
-
-            $image = new Image;
-            $image->user_id = (Auth::check()) ? Auth::user()->id : 0;
-            $image->file_name = $originalName;
-            $image->file_extn = $extension;
-            $image->status = 'active';
-            $image->type = $type;
-            $image->adult = $adult;
-            $image->ip = Net::getIP();
-            $image->save();
-
-            $imageFolder = floor($image->id / 1000) + 1;
-            $imageFolder = md5($imageFolder);
-            $imageFolder = substr($imageFolder, 1, 10);
-            $imageFolder = trim($imageFolder);
-
-            $image->folder = $imageFolder;
-            $image->save();
-
-            $destinationPath = public_path('uploads/' . $imageFolder);
-            $fileName = $image->id . '.' . $extension;
-            File::copy(Input::get('url'), $destinationPath . '/' . $fileName);
-
-            $size = File::size($destinationPath . '/' . $fileName);
-            $image->file_size = $size;
-            $image->save();
-
-            $destinationPathThumb = public_path('thumb/' . $imageFolder);
-            if (! File::isDirectory($destinationPathThumb)) {
-                File::makeDirectory($destinationPathThumb, 0755, true);
-            }
-            $fileNameThumb = $image->id . '.' . $extension;
-            $thumbWidth = (int) Settings::get('thumb_width');
-            $thumbWidth = ($thumbWidth < 80) ? 100 : $thumbWidth;
-            $thumbHeight = (int) Settings::get('thumb_height');
-            $thumbHeight = ($thumbHeight < 80) ? 100 : $thumbHeight;
-            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameThumb, $thumbWidth, $thumbHeight);
-
-            $fileNameMed = $image->id . '_md.' . $extension;
-            $medWidth = 600;
-            $medHeight = 600;
-            Thumb::create($destinationPath . '/' . $fileName, $destinationPathThumb . '/' . $fileNameMed, $medWidth, $medHeight);
-
-            Server::upload($image->id);
-
-            if (Settings::get('upload_make_anonymous_user')) {
-                if ($image->user_id == 0) {
-                    $userId = User::createAnonymous();
-
-                    $image->user_id = $userId;
-                    $image->save();
-                }
-            }
-
-            return Redirect::to('/upload/pre-success?id=' . $image->id);
         }
+
+        $url = Input::get('url');
+        $tempFile = RemoteImage::download($url);
+
+        if (! $tempFile) {
+            return Redirect::to('/')->with('flash_error', 'Unable to download an image from this URL.');
+        }
+
+        $image = $this->saveImage($tempFile, rawurldecode((string) parse_url($url, PHP_URL_PATH)));
+        File::delete($tempFile);
+
+        if (! $image) {
+            return Redirect::to('/')->with('flash_error', 'Only valid JPG, PNG and GIF images are allowed.');
+        }
+
+        return Redirect::to('/upload/pre-success?id=' . $image->id);
     }
 
     public function preSuccess()
     {
-        if (Settings::get('upload_make_anonymous_user')) {
-            if (Auth::guest()) {
-                $imageIdArr = explode(',', Input::get('id'));
-                $imageIdArr = array_where($imageIdArr, function($key, $value)
-                {
-                    return is_numeric($value);
-                });
-                $imageId = $imageIdArr[0];
+        $imageIds = $this->requestedIds();
 
-                $image = Image::find($imageId);
+        if (empty($imageIds)) {
+            return Redirect::to('/');
+        }
 
-                Auth::loginUsingId($image->user_id);
+        // Only log in to the anonymous account made for an upload in this very session.
+        if (Settings::get('upload_make_anonymous_user') && Auth::guest()) {
+            $userId = Session::get('anonymous_user_id');
+            $user = $userId ? User::find($userId) : null;
 
+            if ($user && $user->auto == 1 && $user->status == 'active') {
+                User::login($user->id);
                 Session::flash('ANONYMOUS_USER', 1);
             }
         }
 
-        return Redirect::to('/upload/success?id=' . Input::get('id'));
+        return Redirect::to('/upload/success?id=' . implode(',', $imageIds));
     }
 
     public function success()
     {
-        if (! Input::has('id')) {
+        $imageIds = $this->requestedIds();
+
+        if (empty($imageIds)) {
             return Redirect::to('/');
         }
 
-        $imageIdArr = explode(',', Input::get('id'));
-        $imageIdArr = array_where($imageIdArr, function($key, $value)
-        {
-            return is_numeric($value);
+        $imagesInfo = Image::whereIn('id', $imageIds)->get()->filter(function($image) {
+            return $image->canBeViewed();
         });
-        $imageIdArr = array_unique($imageIdArr);
 
-        if (empty($imageIdArr)) {
+        if ($imagesInfo->isEmpty()) {
             return Redirect::to('/');
         }
-
-        $imagesInfo = Image::whereIn('id', $imageIdArr)->get();
 
         return View::make('upload.success', [
             'imagesInfo' => $imagesInfo,
@@ -207,8 +98,15 @@ class UploadController extends BaseController {
 
     public function updateEmail()
     {
+        $user = Auth::user();
+
+        // This form skips the password check, so it is only for anonymous accounts.
+        if ($user->auto != 1) {
+            return Redirect::to('/user/account');
+        }
+
         $validator = Validator::make(Input::all(), [
-            'email' => 'required|email|unique:users',
+            'email' => 'required|email|max:50|unique:users',
         ]);
 
         if ($validator->fails()) {
@@ -216,12 +114,96 @@ class UploadController extends BaseController {
             return Redirect::back()->withErrors($validator);
         }
 
-        $user = Auth::user();
         $user->email = Input::get('email');
+        $user->auto = 0;
         $user->save();
 
         Session::forget('ANONYMOUS_USER');
+        Session::forget('anonymous_user_id');
 
         return Redirect::back();
+    }
+
+    private function jsonError($message)
+    {
+        return Response::json([
+            'return' => 'error',
+            'message' => $message,
+        ]);
+    }
+
+    private function requestedIds()
+    {
+        $ids = array_filter(explode(',', (string) Input::get('id')), 'ctype_digit');
+
+        return array_slice(array_values(array_unique($ids)), 0, 200);
+    }
+
+    /**
+     * Store an image file with its thumbnails.
+     *
+     * @return Image|false
+     */
+    private function saveImage($source, $originalName)
+    {
+        $extension = ImageFile::detectExtension($source);
+
+        if (! $extension) {
+            return false;
+        }
+
+        $image = new Image;
+        $image->user_id = Auth::check() ? Auth::user()->id : $this->anonymousUserId();
+        $image->file_name = ImageFile::displayName($originalName);
+        $image->file_extn = $extension;
+        $image->file_size = filesize($source);
+        $image->status = (Settings::get('auto_approve_images') == 1) ? 'active' : 'pending';
+        $image->type = Auth::check() ? Auth::user()->default_image_privacy : 'public';
+        $image->adult = (Input::get('adult') == 1) ? 1 : 0;
+        $image->ip = Net::getIP();
+        $image->save();
+
+        $image->folder = substr(md5(floor($image->id / 1000) + 1), 1, 10);
+        $image->save();
+
+        $uploadDir = public_path('uploads/' . $image->folder);
+        $thumbDir = public_path('thumb/' . $image->folder);
+
+        foreach ([$uploadDir, $thumbDir] as $dir) {
+            if (! File::isDirectory($dir)) {
+                File::makeDirectory($dir, 0755, true);
+            }
+        }
+
+        $file = $uploadDir . '/' . $image->id . '.' . $extension;
+        File::copy($source, $file);
+        chmod($file, 0644);
+
+        $thumbWidth = (int) Settings::get('thumb_width');
+        $thumbWidth = ($thumbWidth < 80) ? 100 : $thumbWidth;
+        $thumbHeight = (int) Settings::get('thumb_height');
+        $thumbHeight = ($thumbHeight < 80) ? 100 : $thumbHeight;
+        Thumb::create($file, $thumbDir . '/' . $image->id . '.' . $extension, $thumbWidth, $thumbHeight);
+        Thumb::create($file, $thumbDir . '/' . $image->id . '_md.' . $extension, 600, 600);
+
+        Server::upload($image->id);
+
+        return $image;
+    }
+
+    /**
+     * One anonymous account per visitor session, 0 when the option is off.
+     */
+    private function anonymousUserId()
+    {
+        if (! Settings::get('upload_make_anonymous_user')) {
+            return 0;
+        }
+
+        if (! Session::has('anonymous_user_id')) {
+            Session::put('anonymous_user_id', User::createAnonymous());
+        }
+
+        return Session::get('anonymous_user_id');
     }
 }

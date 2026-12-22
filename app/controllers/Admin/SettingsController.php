@@ -8,6 +8,7 @@ use Settings;
 use Redirect;
 use Validator;
 use Hash;
+use Session;
 
 class SettingsController extends BaseController {
 
@@ -47,7 +48,7 @@ class SettingsController extends BaseController {
     {
         $validator = Validator::make(Input::all(), [
             'password_current' => 'required',
-            'password_new' => 'required|min:6',
+            'password_new' => 'required|min:8|not_in:buyscripts',
             'password_new_confirm' => 'required|same:password_new',
         ]);
 
@@ -60,6 +61,8 @@ class SettingsController extends BaseController {
                     ->with('flash_error', 'Current password is invalid.');
             } else {
                 Settings::put('admin_pass', Hash::make(Input::get('password_new')));
+                Session::put('ADMIN_PASSWORD', Settings::get('admin_pass'));
+                Session::forget('ADMIN_MUST_CHANGE_PASSWORD');
                 return Redirect::to('/admin/settings')
                     ->with('flash_message', 'New password has been saved.');
             }

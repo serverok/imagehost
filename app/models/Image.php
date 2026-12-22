@@ -2,9 +2,31 @@
 
 class Image extends Eloquent {
 
+    public function isOwner()
+    {
+        return Auth::check() && $this->user_id && Auth::user()->id == $this->user_id;
+    }
+
+    /**
+     * Private images are for the owner, removed images for nobody.
+     */
+    public function canBeViewed()
+    {
+        if (in_array($this->status, ['inactive', 'deleted'])) {
+            return false;
+        }
+
+        return $this->type == 'public' || $this->isOwner();
+    }
+
     public static function remove($id)
     {
         $imageInfo = self::find($id);
+
+        if (! $imageInfo) {
+            return;
+        }
+
         $imageDir = public_path('/uploads/' . $imageInfo->folder);
         $imageName = $imageInfo->id . '.' . $imageInfo->file_extn;
         if (File::exists($imageDir . '/' . $imageName)) {

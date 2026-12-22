@@ -11,6 +11,7 @@ use File;
 use DB;
 use Exception;
 use Session;
+use Installer;
 
 class DatabaseController extends BaseController {
 
@@ -59,16 +60,15 @@ class DatabaseController extends BaseController {
             } catch(Exception $e) {
                 return Redirect::back()
                     ->withInput()
-                    ->with('flash_error', $e->getMessage());
+                    ->with('flash_error', e($e->getMessage()));
             }
 
             $databaseConfigData = File::get(app_path('config/database.php.sample'));
-            $databaseConfigData = str_replace("'database'  => 'forge',", "'database'  => '$databaseName',", $databaseConfigData);
-            $databaseConfigData = str_replace("'username'  => 'forge',", "'username'  => '$databaseUsername',", $databaseConfigData);
-            $databaseConfigData = str_replace("'password'  => '',", "'password'  => '$databasePassword',", $databaseConfigData);
+            $databaseConfigData = Installer::databaseConfig($databaseConfigData, $databaseName, $databaseUsername, $databasePassword);
             File::put(app_path('config/database.php'), $databaseConfigData);
 
-            $hostName = $_SERVER['HTTP_HOST'];
+            $hostName = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
+            $hostName = preg_match('/^[a-z0-9.-]+$/i', $hostName) ? $hostName : 'localhost';
 
             $mailConfigData = File::get(app_path('config/mail.php'));
             $mailConfigData = str_replace("'driver' => 'smtp',", "'driver' => 'mail',", $mailConfigData);

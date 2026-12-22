@@ -4,17 +4,19 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ Settings::get('site_name') }}</title>
-    <meta name="title" content="{{ Settings::get('site_name') }}">
-    <meta name="description" content="{{ Settings::get('meta_description') }}">
-    <meta name="keywords" content="{{ Settings::get('meta_keywords') }}">
+    <title>{{{ Settings::get('site_name') }}}</title>
+    <meta name="title" content="{{{ Settings::get('site_name') }}}">
+    <meta name="description" content="{{{ Settings::get('meta_description') }}}">
+    <meta name="keywords" content="{{{ Settings::get('meta_keywords') }}}">
     <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{{ csrf_token() }}}">
     <script src="/js/jquery.min.js"></script>
+    <script src="/js/post-links.js"></script>
     <meta property="og:title" content="{{{ isset($htmlTitle) ? $htmlTitle: ''}}}"/>
-    <meta property="og:description" content="{{ Settings::get('meta_description') }}"/>
-    <meta property="og:site_name" content="{{ Settings::get('site_name') }}"/>
+    <meta property="og:description" content="{{{ Settings::get('meta_description') }}}"/>
+    <meta property="og:site_name" content="{{{ Settings::get('site_name') }}}"/>
     <meta property="og:image" content="{{{ isset($imageUrl) ? $imageUrl : ''}}}"/>
 </head>
 <body>
@@ -45,7 +47,7 @@
                             @else
                             <li class="drop-down">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-                                    {{ Auth::user()->name }} <span class="caret"></span>
+                                    {{{ Auth::user()->name }}} <span class="caret"></span>
                                 </a>
                                 <ul class="dropdown-menu" role="menu">
                                     <li><a href="/user/account">Account</a></li>
@@ -80,7 +82,7 @@
             <div class="container">
                 <div class="row">
                         <div class="col-md-8">
-                            <p> Copyright &copy; {{ date('Y') }} {{ Settings::get('site_name') }}, All Rights Reserved.
+                            <p> Copyright &copy; {{ date('Y') }} {{{ Settings::get('site_name') }}}, All Rights Reserved.
                             Powered by <a href="http://buyscripts.in/imagehost">BuyScripts ImageHost</a>
                         </div>
                         <div class="col-md-4 text-right">

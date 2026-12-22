@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="page-header">
-    <h1>Edit User: {{ $userInfo->name }}</h1>
+    <h1>Edit User: {{{ $userInfo->name }}}</h1>
 </div>
 
 {{ Form::open(['url' => '/admin/user/edit/' . $userInfo->id, 'class' => 'form-horizontal', 'role' => 'form']) }}

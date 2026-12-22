@@ -9,7 +9,7 @@
         </div>
 
         <div class="col-md-6">
-            <p>Enter the registered email address that you used when you signed up for your {{ Settings::get('site_name') }} account.</p>
+            <p>Enter the registered email address that you used when you signed up for your {{{ Settings::get('site_name') }}} account.</p>
             <p>We will send you an email that will allow you to reset your password.</p>
         </div>
 

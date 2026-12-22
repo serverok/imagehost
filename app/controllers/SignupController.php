@@ -16,7 +16,7 @@ class SignupController extends BaseController {
     {
         $validator = Validator::make(Input::all(), [
             'name' => 'required|between:5,50',
-            'email' => 'required|email|unique:users,email',
+            'email' => 'required|email|max:50|unique:users,email',
             'password' => 'required|min:8',
         ], [
             'name.required' => 'Enter your name.',
@@ -30,7 +30,7 @@ class SignupController extends BaseController {
 
         if ($validator->fails()) {
             return Redirect::back()
-                ->withInput()->withErrors($validator);
+                ->withInput(Input::except('password'))->withErrors($validator);
         } else {
             $userPassword = Input::get('password');
             $userPasswordHashed = Hash::make($userPassword);
@@ -50,9 +50,9 @@ class SignupController extends BaseController {
 
     public function verify($key)
     {
-        $userInfo = User::where('remember_token', $key)->first();
+        $userInfo = UserToken::find(UserToken::ACTIVATE, $key);
 
-        if (! $userInfo) {
+        if (! $userInfo || $userInfo->status != 'inactive') {
             return Redirect::to('/')
                 ->with('flash_error', 'Invalid activation key. Click <a href="/signup/resend-activation">here</a> to resend activation mail.');
         } else {
@@ -84,7 +84,7 @@ class SignupController extends BaseController {
 
         $userInfo = User::where('email', Session::get('inactive_user_email'))
                 ->first();
-        if (! $userInfo) {
+        if (! $userInfo || $userInfo->status != 'inactive') {
             return Redirect::to('/login');
         }
 

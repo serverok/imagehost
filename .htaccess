@@ -1,9 +1,21 @@
+Options -Indexes
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews
     </IfModule>
 
     RewriteEngine On
+
+    # Never serve application files, dumps or hidden files
+    RewriteRule ^(app|bootstrap|vendor|sql|README|packages)(/|$) - [F,L,NC]
+    RewriteRule ^(artisan|composer\.(json|lock)|phpunit\.xml|server\.php)$ - [F,L,NC]
+    RewriteRule \.(sql|log|gz|zip|bak|sample|sqlite)$ - [F,L,NC]
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+    # Upload folders contain images only
+    RewriteCond %{REQUEST_URI} !\.(jpe?g|png|gif|bmp)$ [NC]
+    RewriteRule ^(uploads|thumb)/. - [F,L,NC]
 
     # Redirect Trailing Slashes...
     RewriteRule ^(.*)/$ /$1 [L,R=301]

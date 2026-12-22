@@ -15,19 +15,27 @@ class LoginController extends BaseController {
     public function post()
     {
         $validator = Validator::make(Input::all(), [
-            'email' => 'required|email|exists:users',
+            'email' => 'required|email',
         ], [
             'email.required' => 'Please enter an email address.',
             'email.email' => 'Please enter a valid email address.',
-            'email.exists' => 'Email address not found.',
         ]);
         if ($validator->fails()) {
             return Redirect::back()
-                ->withInput()->withErrors($validator);
+                ->withInput(Input::except('password'))->withErrors($validator);
         } else {
-            $userInfo = User::where('email', Input::get('email'))->first();
+            $email = Input::get('email');
 
-            if (! Hash::check(Input::get('password'), $userInfo->password)) {
+            if (Throttle::tooMany('login', Net::getIP()) || Throttle::tooMany('login', $email)) {
+                return Redirect::back()
+                    ->with('flash_error', 'Too many failed logins. Please try again later.');
+            }
+
+            $userInfo = User::where('email', $email)->first();
+
+            if (! $userInfo || ! Hash::check((string) Input::get('password'), $userInfo->password)) {
+                Throttle::hit('login', Net::getIP());
+                Throttle::hit('login', $email);
                 return Redirect::back()
                     ->with('flash_error', 'Invalid E-Mail address or Password provided.');
             } elseif ($userInfo->status == 'inactive') {
@@ -38,6 +46,7 @@ class LoginController extends BaseController {
                 return Redirect::back()
                     ->with('flash_error', 'Your account has been suspended by Administrator.');
             } else {
+                Throttle::clear('login', $email);
                 User::login($userInfo->id);
                 return Redirect::to('/');
             }
@@ -47,6 +56,10 @@ class LoginController extends BaseController {
     public function logout()
     {
         $userInfo = Auth::user();
+
+        if (! $userInfo) {
+            return Redirect::to('/');
+        }
 
         if ($userInfo->auth_by == 'facebook') {
             $logoutUrl = FacebookAuth::getLogoutUrl();
@@ -74,49 +87,52 @@ class LoginController extends BaseController {
     public function recoverPost()
     {
         $validator = Validator::make(Input::all(), [
-            'email' => 'required|email|exists:users,email',
+            'email' => 'required|email',
         ]);
 
         if ($validator->fails()) {
             return Redirect::back()
                 ->withInput()->withErrors($validator);
+        } elseif (Throttle::tooMany('recover', Net::getIP())) {
+            return Redirect::back()
+                ->with('flash_error', 'Too many requests. Please try again later.');
         } else {
+            Throttle::hit('recover', Net::getIP());
             $userInfo = User::where('email', Input::get('email'))->first();
 
-            $verifyKey = str_random(30);
-            $verifyUrl = url('/reset-password/' . $verifyKey);
+            // Inactive accounts must use the activation mail, suspended ones get nothing.
+            if ($userInfo && $userInfo->status == 'active') {
+                $verifyUrl = url('/reset-password/' . UserToken::create($userInfo, UserToken::RESET));
 
-            $userInfo->remember_token = $verifyKey;
-            $userInfo->save();
-
-            Mail::send(['text' => 'emails.auth.recover'], [
-                'name' => $userInfo->name,
-                'verifyUrl' => $verifyUrl,
-            ], function($message) use($userInfo) {
-                $message->to($userInfo->email, $userInfo->name)
-                    ->subject('[ImageHost] Recover Password');
-            });
+                Mail::send(['text' => 'emails.auth.recover'], [
+                    'name' => $userInfo->name,
+                    'verifyUrl' => $verifyUrl,
+                ], function($message) use($userInfo) {
+                    $message->to($userInfo->email, $userInfo->name)
+                        ->subject('[ImageHost] Recover Password');
+                });
+            }
 
             return Redirect::to('/login')
-                ->with('flash_message', 'We have sent a mail to the address you provided with password reset link. Please check your mail.');
+                ->with('flash_message', 'If this address has an account, we have sent a mail with password reset link. Please check your mail.');
         }
     }
 
     public function reset($key)
     {
-        $userInfo = User::where('remember_token', $key)->first();
+        $userInfo = UserToken::find(UserToken::RESET, $key);
         if (! $userInfo) {
             return Redirect::to('/login')
                 ->with('flash_error', 'Invalid verification key.');
         }
         return View::make('login.reset', [
-            'userInfo' => $userInfo,
+            'key' => $key,
         ]);
     }
 
     public function resetPost($key)
     {
-        $userInfo = User::where('remember_token', $key)->first();
+        $userInfo = UserToken::find(UserToken::RESET, $key);
         if (! $userInfo) {
             return Redirect::to('/login')
                 ->with('flash_error', 'Invalid verification key.');
@@ -129,7 +145,7 @@ class LoginController extends BaseController {
 
         if ($validator->fails()) {
             return Redirect::back()
-                ->withInput()->withErrors($validator);
+                ->withErrors($validator);
         } else {
             $passwordHashed = Hash::make(Input::get('password'));
 

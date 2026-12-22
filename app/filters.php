@@ -13,13 +13,24 @@
 
 App::before(function($request)
 {
-	//
+	// Redirect::back() fails for browsers that do not send a referer.
+	if (! $request->headers->get('referer'))
+	{
+		$request->headers->set('referer', $request->root() . '/');
+	}
 });
 
 
 App::after(function($request, $response)
 {
-	//
+	$response->headers->set('X-Content-Type-Options', 'nosniff');
+	$response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+	$response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+});
+
+App::error(function(Illuminate\Session\TokenMismatchException $exception)
+{
+	return Response::make('This page has expired. Please go back, reload it and try again.', 403);
 });
 
 App::missing(function($exception)
@@ -52,6 +63,12 @@ Route::filter('auth', function()
 		{
 			return Redirect::guest('login');
 		}
+	}
+
+	if (Auth::user()->status != 'active')
+	{
+		Auth::logout();
+		return Redirect::to('login')->with('flash_error', 'Your account is not active.');
 	}
 });
 
@@ -90,7 +107,9 @@ Route::filter('guest', function()
 
 Route::filter('csrf', function()
 {
-	if (Session::token() !== Input::get('_token'))
+	$token = Input::get('_token');
+
+	if (! is_string($token) || $token === '' || Session::token() !== $token)
 	{
 		throw new Illuminate\Session\TokenMismatchException;
 	}

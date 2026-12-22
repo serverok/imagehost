@@ -17,10 +17,10 @@
     <tbody>
         @foreach ($ads as $ad)
         <tr>
-            <td>{{ $ad->name }}</td>
-            <td class="text-capitalize">{{ $ad->status }}</td>
+            <td>{{{ $ad->name }}}</td>
+            <td class="text-capitalize">{{{ $ad->status }}}</td>
             <td>
-                <a href="{{ url('/admin/ad/edit/' . $ad->id) }}" class="btn btn-sm btn-primary">
+                <a href="{{{ url('/admin/ad/edit/' . $ad->id) }}}" class="btn btn-sm btn-primary">
                     <span class="glyphicon glyphicon-edit"></span>
                 </a>
             </td>

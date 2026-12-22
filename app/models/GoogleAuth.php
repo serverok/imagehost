@@ -7,7 +7,13 @@ class GoogleAuth {
         if (! Config::get('google-oauth-laravel4.consumers.Google.client_id') || ! Config::get('google-oauth-laravel4.consumers.Google.client_secret')) {
             return false;
         }
-        return GoogleOAuth::getAuthorizationUri();
+        if (! Session::has('google_oauth_state')) {
+            Session::put('google_oauth_state', str_random(40));
+        }
+
+        $url = (string) GoogleOAuth::getAuthorizationUri();
+
+        return $url . (strpos($url, '?') === false ? '?' : '&') . 'state=' . Session::get('google_oauth_state');
     }
 
     public static function getUserInfo($code)

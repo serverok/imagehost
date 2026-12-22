@@ -7,7 +7,9 @@
     <title>Admin - ImageHost</title>
     <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/admin.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{{ csrf_token() }}}">
     <script src="/js/jquery.min.js"></script>
+    <script src="/js/post-links.js"></script>
 </head>
 <body>
 
@@ -20,7 +22,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a href="/" class="navbar-brand">{{ Settings::get('site_name') }}</a>
+            <a href="/" class="navbar-brand">{{{ Settings::get('site_name') }}}</a>
         </div>
 
         <div class="navbar-collapse collapse navbar-right" id="navbar">

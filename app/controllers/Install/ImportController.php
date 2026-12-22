@@ -9,6 +9,9 @@ use Redirect;
 use Config;
 use Session;
 use DbVersion;
+use Settings;
+use Hash;
+use Installer;
 
 class ImportController extends BaseController {
 
@@ -54,7 +57,12 @@ class ImportController extends BaseController {
         $mailConfigData = File::get(app_path('mail_env.php.sample'));
         File::put(app_path('mail_env.php'), $mailConfigData);
 
+        $adminPassword = str_random(16);
+        Settings::put('admin_pass', Hash::make($adminPassword));
+        Installer::lock();
+
         return Redirect::to('/install/success')
+            ->with('admin_password', $adminPassword)
             ->with('flash_message', 'ImageHost ' . Config::get('app.version') . ' script installed successfully.');
     }
 }

@@ -24,12 +24,8 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
 	protected $hidden = array('password', 'remember_token');
 
     public static function sendActivationMail($userId) {
-        $verifyKey = str_random(30);
-        $verifyUrl = url('/signup/verify/' . $verifyKey);
-
         $user = self::find($userId);
-        $user->remember_token = $verifyKey;
-        $user->save();
+        $verifyUrl = url('/signup/verify/' . UserToken::create($user, UserToken::ACTIVATE));
 
         Mail::send(['text' => 'emails.auth.verify'], [
             'name' => $user->name,
@@ -63,7 +59,10 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
         }
 
         $userInfo = User::find($id);
-        $userInfo->delete();
+
+        if ($userInfo) {
+            $userInfo->delete();
+        }
     }
 
     public static function createAnonymous()
@@ -78,7 +77,7 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
             $name = 'anon_' . self::makeRandomName();
         }
 
-        $email = $name . '@imgoat.com';
+        $email = $name . '@anonymous.invalid';
         $userPassword = Str::random(10);
         $userPasswordHashed = Hash::make($userPassword);
 
@@ -93,7 +92,7 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
         return $user->id;
     }
 
-    public static function makeRandomName($length = 5)
+    public static function makeRandomName($length = 12)
     {
         return Str::random($length);
     }

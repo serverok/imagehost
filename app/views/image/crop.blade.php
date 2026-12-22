@@ -7,7 +7,7 @@
 </div>
 
 <div style="margin:2em auto 3em auto">
-    <img src="{{ asset('uploads/crop_' . $imageInfo->id . '.' . $imageInfo->file_extn) }}" id="cropbox">
+    <img src="{{{ asset('uploads/crop_' . $imageInfo->id . '.' . $imageInfo->file_extn) }}}" id="cropbox">
 </div>
 
 <form action="" method="post" onsubmit="return checkCoords();">
@@ -19,8 +19,8 @@
     {{ Form::token() }}
 </form>
 
-<script src="{{ asset('js/jquery.Jcrop.js') }}"></script>
-<script src="{{ asset('js/jquery.Jcrop_custom.js') }}"></script>
-<link rel="stylesheet" href="{{ asset('css/jquery.Jcrop.css') }}">
+<script src="{{{ asset('js/jquery.Jcrop.js') }}}"></script>
+<script src="{{{ asset('js/jquery.Jcrop_custom.js') }}}"></script>
+<link rel="stylesheet" href="{{{ asset('css/jquery.Jcrop.css') }}}">
 
 @stop

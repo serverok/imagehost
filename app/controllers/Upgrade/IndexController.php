@@ -46,6 +46,6 @@ class IndexController extends BaseController {
             DbVersion::add($i);
         }
 
-        return Redirect::to('/')->with('flash_message', 'Upgrade finished.');
+        return Redirect::to('/admin/home')->with('flash_message', 'Upgrade finished.');
     }
 }

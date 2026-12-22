@@ -11,7 +11,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>Image Host Script Installation v{{ Config::get('app.version') }}</h1>
+        <h1>Image Host Script Installation v{{{ Config::get('app.version') }}}</h1>
         <hr>
 
         <div class="row">

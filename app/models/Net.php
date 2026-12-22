@@ -2,28 +2,31 @@
 
 class Net
 {
+    /**
+     * Visitor IP. Forwarded headers are used only when the request comes from
+     * a proxy listed in app/config/security.php, because anyone can send them.
+     */
     public static function getIP()
     {
-        if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-            if (strpos($_SERVER['HTTP_X_FORWARDED_FOR'], ',') === false) {
-                return $_SERVER['HTTP_X_FORWARDED_FOR'];
-            } else {
-                // Opera Turbo sent IPs separated by comma.
-                $ipAll = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-                return $ipAll[0];
-            }
-        } else if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) {
-            return $_SERVER['HTTP_CF_CONNECTING_IP'];
-        } else if (isset($_SERVER['HTTP_CLIENT_IP'])) {
-            return $_SERVER['HTTP_CLIENT_IP'];
-        } else if (isset($_SERVER['HTTP_X_FORWARDED'])) {
-            return $_SERVER['HTTP_X_FORWARDED'];
-        } else if (isset($_SERVER['HTTP_FORWARDED_FOR'])) {
-            return $_SERVER['HTTP_FORWARDED_FOR'];
-        } else if (isset($_SERVER['HTTP_FORWARDED'])) {
-            return $_SERVER['HTTP_FORWARDED'];
-        } else {
-            return $_SERVER['REMOTE_ADDR'];
+        $ip = $_SERVER['REMOTE_ADDR'];
+        $proxies = Config::get('security.trusted_proxies', array());
+
+        if (! $proxies || ! \Symfony\Component\HttpFoundation\IpUtils::checkIp($ip, $proxies)) {
+            return $ip;
         }
+
+        if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+            $forwarded = $_SERVER['HTTP_CF_CONNECTING_IP'];
+        } elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            // The last address is the one our own proxy added.
+            $all = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
+            $forwarded = end($all);
+        } else {
+            return $ip;
+        }
+
+        $forwarded = trim($forwarded);
+
+        return filter_var($forwarded, FILTER_VALIDATE_IP) ? $forwarded : $ip;
     }
 }

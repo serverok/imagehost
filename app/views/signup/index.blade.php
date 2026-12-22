@@ -50,11 +50,11 @@
         @endif
 
         @if ($facebookLoginUrl)
-        <a href="{{ $facebookLoginUrl }}" title="Facebook"><i class="fa fa-facebook-square fa-3x"></i></a>
+        <a href="{{{ $facebookLoginUrl }}}" title="Facebook"><i class="fa fa-facebook-square fa-3x"></i></a>
         @endif
         @if ($googleLoginUrl)
         &nbsp;
-        <a href="{{ $googleLoginUrl }}" title="Google"><i class="fa fa-google-plus-square fa-3x"></i></a>
+        <a href="{{{ $googleLoginUrl }}}" title="Google"><i class="fa fa-google-plus-square fa-3x"></i></a>
         @endif
     </div>
 

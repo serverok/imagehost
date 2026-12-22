@@ -23,26 +23,26 @@
     </thead>
     <tbody>
         @foreach ($servers as $server)
-        <tr id="{{ $server->id }}">
-            <td id="id">{{ $server->id }}</td>
-            <td id="url">{{ $server->url }}</td>
-            <td id="ip">{{ $server->ip }}</td>
-            <td id="username">{{ $server->username }}</td>
-            <td id="password">{{ $server->password }}</td>
-            <td id="folder">{{ $server->folder }}</td>
-            <td id="type" class="text-uppercase">{{ $server->type }}</td>
+        <tr id="{{{ $server->id }}}">
+            <td id="id">{{{ $server->id }}}</td>
+            <td id="url">{{{ $server->url }}}</td>
+            <td id="ip">{{{ $server->ip }}}</td>
+            <td id="username">{{{ $server->username }}}</td>
+            <td id="password">{{{ $server->password }}}</td>
+            <td id="folder">{{{ $server->folder }}}</td>
+            <td id="type" class="text-uppercase">{{{ $server->type }}}</td>
             <td>
                 @if ($server->status == 'disabled')
-                <a href="/admin/server/status-change/{{ $server->id }}" class="btn btn-sm btn-danger text-capitalize">{{ $server->status }}</a>
+                <a href="/admin/server/status-change/{{{ $server->id }}}" data-method="post" class="btn btn-sm btn-danger text-capitalize">{{{ $server->status }}}</a>
                 @else
-                <a href="/admin/server/status-change/{{ $server->id }}" class="btn btn-sm btn-success text-capitalize">{{ $server->status }}</a>
+                <a href="/admin/server/status-change/{{{ $server->id }}}" data-method="post" class="btn btn-sm btn-success text-capitalize">{{{ $server->status }}}</a>
                 @endif
             </td>
             <td>
-                <a href="" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#editModal" data-id="{{ $server->id }}">
+                <a href="" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#editModal" data-id="{{{ $server->id }}}">
                     <span class="glyphicon glyphicon-edit"></span>
                 </a>
-                <a href="" class="btn btn-sm btn-warning btn-server-test" data-server-id="{{ $server->id }}" data-toggle="modal" data-target="#serverTestModal">
+                <a href="" class="btn btn-sm btn-warning btn-server-test" data-server-id="{{{ $server->id }}}" data-toggle="modal" data-target="#serverTestModal">
                     <span class="glyphicon glyphicon-transfer"></span> Test
                 </a>
             </td>
@@ -98,7 +98,7 @@
                         <select name="server_type" class="form-control" required>
                             <option value="">-- Select --</option>
                             @foreach (Server::$types as $i => $type)
-                            <option value="{{ $i }}">{{ $type }}</option>
+                            <option value="{{{ $i }}}">{{{ $type }}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -160,7 +160,7 @@
                         <select name="server_type" class="form-control input-type" required>
                             <option value="">-- Select --</option>
                             @foreach (Server::$types as $i => $type)
-                            <option value="{{ $i }}">{{ $type }}</option>
+                            <option value="{{{ $i }}}">{{{ $type }}}</option>
                             @endforeach
                         </select>
                     </div>

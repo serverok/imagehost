@@ -4,7 +4,7 @@
 
 <div class="page-header">
     <h1>
-        User Images: {{ $userInfo->name }} <small>({{ $images->count() }})</small>
+        User Images: {{{ $userInfo->name }}} <small>({{{ $images->count() }}})</small>
     </h1>
 </div>
 
@@ -23,17 +23,17 @@
     <tbody>
         @foreach ($images as $image)
         <tr>
-            <td>{{ $image->id }}</td>
-            <td><a href="/admin/image/{{ $image->id }}">{{ $image->file_name }}</a></td>
+            <td>{{{ $image->id }}}</td>
+            <td><a href="/admin/image/{{{ $image->id }}}">{{{ $image->file_name }}}</a></td>
             <td>{{ Image::sizeReadable($image->file_size) }}</td>
-            <td>{{ $image->type }}</td>
-            <td class="text-capitalize">{{ $image->status }}</td>
+            <td>{{{ $image->type }}}</td>
+            <td class="text-capitalize">{{{ $image->status }}}</td>
             <td>{{ date('M j, Y', strtotime($image->created_at)) }}</td>
             <td>
-                <a href="/admin/image/edit/{{ $image->id }}" class="btn btn-primary btn-sm" title="Edit">
+                <a href="/admin/image/edit/{{{ $image->id }}}" class="btn btn-primary btn-sm" title="Edit">
                     <span class="glyphicon glyphicon-edit"></span>
                 </a>
-                <a href="/admin/image/delete/{{ $image->id }}?status={{ $image->status }}" class="btn btn-danger btn-sm" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
+                <a href="/admin/image/delete/{{{ $image->id }}}?status={{{ $image->status }}}" class="btn btn-danger btn-sm" title="Delete" data-method="post" data-confirm="Are you sure you want to delete?">
                     <span class="glyphicon glyphicon-remove"></span>
                 </a>
             </td>

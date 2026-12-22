@@ -11,27 +11,29 @@ use Validator;
 use Redirect;
 use Mail;
 use Net;
+use Config;
+use Throttle;
 
 class AuthController extends BaseController {
 
+    /**
+     * The session holds the current password hash, so changing the password
+     * logs out every other admin session.
+     */
+    public static function isLoggedIn()
+    {
+        $name = Settings::get('admin_name');
+        $pass = Settings::get('admin_pass');
+
+        return $name && $pass
+            && Session::get('ADMIN_USERNAME') === $name
+            && Session::get('ADMIN_PASSWORD') === $pass;
+    }
+
     public function index()
     {
-        $adminName = Settings::get('admin_name');
-        $adminPass = Settings::get('admin_pass');
-
-        if (!$adminName || !$adminPass) {
-            $adminName = 'admin';
-            $adminPass = Hash::make('buyscripts');
-            Settings::put('admin_name', $adminName);
-            Settings::put('admin_pass', $adminPass);
-        }
-
-        if (Session::has('ADMIN_USERNAME') && Session::has('ADMIN_PASSWORD')) {
-            if ($adminName == Session::get('ADMIN_USERNAME')) {
-                if ($adminPass == Session::get('ADMIN_PASSWORD')) {
-                    return Redirect::to('admin/home');
-                }
-            }
+        if (self::isLoggedIn()) {
+            return Redirect::to('admin/home');
         }
 
         return View::make('admin.auth.login');
@@ -47,17 +49,35 @@ class AuthController extends BaseController {
         if ($validator->fails()) {
             return Redirect::back()
                 ->with('flash_error', 'You must enter Username and Password.');
-        } else {
-            if (Settings::get('admin_name') == Input::get('username')) {
-                if (Hash::check(Input::get('password'), Settings::get('admin_pass'))) {
-                    Session::put('ADMIN_USERNAME', Settings::get('admin_name'));
-                    Session::put('ADMIN_PASSWORD', Settings::get('admin_pass'));
-                    return Redirect::to('admin/home');
-                }
-            }
-            return Redirect::back()
-                ->with('flash_error', 'Invalid login details.');
         }
+
+        if (Throttle::tooMany('admin', Net::getIP())) {
+            return Redirect::back()
+                ->with('flash_error', 'Too many failed logins. Please try again later.');
+        }
+
+        $adminName = Settings::get('admin_name');
+        $adminPass = Settings::get('admin_pass');
+        $password = (string) Input::get('password');
+
+        if ($adminPass && $adminName === Input::get('username') && Hash::check($password, $adminPass)) {
+            Throttle::clear('admin', Net::getIP());
+            Session::regenerate();
+            Session::put('ADMIN_USERNAME', $adminName);
+            Session::put('ADMIN_PASSWORD', $adminPass);
+
+            // Older versions were installed with this well known password.
+            if ($password === 'buyscripts') {
+                Session::put('ADMIN_MUST_CHANGE_PASSWORD', 1);
+            }
+
+            return Redirect::to('admin/home');
+        }
+
+        Throttle::hit('admin', Net::getIP());
+
+        return Redirect::back()
+            ->with('flash_error', 'Invalid login details.');
     }
 
     public function logout()
@@ -74,12 +94,19 @@ class AuthController extends BaseController {
 
     public function forgotPasswordPost()
     {
-        $verifyKey = str_random(30);
+        if (Throttle::tooMany('admin_recover', Net::getIP())) {
+            return Redirect::to('/admin/forgot-password')
+                ->with('flash_error', 'Too many requests. Please try again later.');
+        }
+
+        Throttle::hit('admin_recover', Net::getIP());
+
+        $verifyKey = time() . '-' . bin2hex(openssl_random_pseudo_bytes(20));
         $verifyUrl = url('/admin/password-reset/' . $verifyKey);
 
-        $newAdminPassword = str_random(8);
+        $newAdminPassword = str_random(16);
 
-        Settings::put('password_reset_key', $verifyKey . '|' .  $newAdminPassword);
+        Settings::put('password_reset_key', hash('sha256', $verifyKey) . '|' . Hash::make($newAdminPassword));
 
         Mail::send(['text' => 'admin.emails.reset_password'], [
             'adminName' => 'admin',
@@ -101,9 +128,11 @@ class AuthController extends BaseController {
         $resetKeyPassword = Settings::get('password_reset_key');
         $resetKeyPasswordArr = explode('|', $resetKeyPassword);
 
-        if (isset($resetKeyPasswordArr[0]) && isset($resetKeyPasswordArr[1])) {
-            if ($resetKeyPasswordArr[0] == $key) {
-                Settings::put('admin_pass', Hash::make($resetKeyPasswordArr[1]));
+        $expires = (int) $key + 60 * Config::get('security.token_lifetime_minutes', 1440);
+
+        if (count($resetKeyPasswordArr) == 2 && $expires > time()) {
+            if ($resetKeyPasswordArr[0] === hash('sha256', $key)) {
+                Settings::put('admin_pass', $resetKeyPasswordArr[1]);
                 Settings::put('password_reset_key', '');
                 return Redirect::to('/admin/forgot-password')
                     ->with('flash_message', 'New Admin password has been activated. You can now <a href="/admin/">login</a>.<br>You can change password by going to Admin -> Settings -> Change Password.');

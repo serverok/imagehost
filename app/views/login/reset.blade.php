@@ -6,7 +6,7 @@
     <h1>Reset Password</h1>
 </div>
 
-{{ Form::open(['url' => '/reset-password/' . $userInfo->remember_token, 'class' => 'form-horizontal', 'role' => 'form']) }}
+{{ Form::open(['url' => '/reset-password/' . $key, 'class' => 'form-horizontal', 'role' => 'form']) }}
     <div class="form-group form-group-lg">
         {{ Form::label('passoword', 'New Password', ['class' => 'control-label input-lg col-md-2']) }}
         <div class="col-md-4">

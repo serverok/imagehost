@@ -30,12 +30,12 @@
 
 <div class="page-header">
     <h2>
-        Search Results ({{ $images->getTotal() }})
+        Search Results ({{{ $images->getTotal() }}})
         @if (! empty(Input::get('name')))
-        <small>Name: {{ Input::get('name') }}</small>,
+        <small>Name: {{{ Input::get('name') }}}</small>,
         @endif
         @if (! empty(Input::get('ip')))
-        <small>IP: {{ Input::get('ip') }}</small>
+        <small>IP: {{{ Input::get('ip') }}}</small>
         @endif
     </h2>
 </div>
@@ -55,17 +55,17 @@
     <tbody>
         @foreach ($images as $image)
         <tr>
-            <td>{{ $image->id }}</td>
-            <td><a href="/admin/image/{{ $image->id }}">{{ $image->file_name }}</a></td>
+            <td>{{{ $image->id }}}</td>
+            <td><a href="/admin/image/{{{ $image->id }}}">{{{ $image->file_name }}}</a></td>
             <td>{{ Image::sizeReadable($image->file_size) }}</td>
-            <td class="text-capitalize">{{ $image->type }}</td>
-            <td>{{ $image->views }}</td>
+            <td class="text-capitalize">{{{ $image->type }}}</td>
+            <td>{{{ $image->views }}}</td>
             <td>{{ date('M j, Y', strtotime($image->created_at)) }}</td>
             <td>
-                <a href="/admin/image/edit/{{ $image->id }}" class="btn btn-primary btn-sm" title="Edit">
+                <a href="/admin/image/edit/{{{ $image->id }}}" class="btn btn-primary btn-sm" title="Edit">
                     <span class="glyphicon glyphicon-edit"></span> Edit
                 </a>
-                <a href="/admin/image/delete/{{ $image->id }}?status=search" class="btn btn-danger btn-sm" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
+                <a href="/admin/image/delete/{{{ $image->id }}}?status=search" class="btn btn-danger btn-sm" title="Delete" data-method="post" data-confirm="Are you sure you want to delete?">
                     <span class="glyphicon glyphicon-trash"></span> Delete
                 </a>
             </td>

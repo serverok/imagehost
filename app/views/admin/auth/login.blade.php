@@ -54,7 +54,7 @@ body {
                         {{ Form::submit('Sign in', ['class' => 'btn btn-primary btn-lg', 'name' => 'login']) }}
                     </div>
                     <div class="col-md-12 text-right">
-                        <a href="{{ url('admin/forgot-password') }}" title="Forgot password">Forgot password?</a>
+                        <a href="{{{ url('admin/forgot-password') }}}" title="Forgot password">Forgot password?</a>
                     </div>
                 </div>
             {{ Form::close() }}

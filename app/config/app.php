@@ -78,7 +78,7 @@ return array(
 	|
 	*/
 
-	'key' => 'PUT_32_RANDOM_CHARACTERS_HERE',
+	'key' => require __DIR__.'/../key.php',
 
 	'cipher' => MCRYPT_RIJNDAEL_128,
 
@@ -199,6 +199,6 @@ return array(
     |---------------------------------------
     */
 
-    'version' => '1.1',
+    'version' => '1.2',
 
 );

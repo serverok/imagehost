@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="page-header">
-    <a href="{{ url('admin/page/add') }}" class="btn btn-success pull-right">Create Page</a>
+    <a href="{{{ url('admin/page/add') }}}" class="btn btn-success pull-right">Create Page</a>
     <h1>Pages</h1>
 </div>
 
@@ -19,14 +19,14 @@
     </thead>
     @foreach ($pages as $page)
     <tr>
-        <td>{{ $page->id }}</td>
-        <td><a href="{{ url('p/' . $page->name) }}" target="_blank">{{ $page->name }}</a></td>
-        <td>{{ $page->title }}</td>
+        <td>{{{ $page->id }}}</td>
+        <td><a href="{{{ url('p/' . $page->name) }}}" target="_blank">{{{ $page->name }}}</a></td>
+        <td>{{{ $page->title }}}</td>
         <td>
-            <a href="{{ url('admin/page/edit/' . $page->id) }}" class="btn btn-sm btn-primary" title="Edit">
+            <a href="{{{ url('admin/page/edit/' . $page->id) }}}" class="btn btn-sm btn-primary" title="Edit">
                 <span class="glyphicon glyphicon-edit"></span>
             </a>
-            <a href="{{ url('admin/page/delete/' . $page->id) }}" class="btn btn-sm btn-danger" title="Delete" onclick="javascript:return confirm('Are you sure you want to delete?');">
+            <a href="{{{ url('admin/page/delete/' . $page->id) }}}" class="btn btn-sm btn-danger" title="Delete" data-method="post" data-confirm="Are you sure you want to delete?">
                 <span class="glyphicon glyphicon-trash"></span>
             </a>
         </td>

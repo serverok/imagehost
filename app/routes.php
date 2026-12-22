@@ -14,18 +14,18 @@
 /*--------------------
 | Script Installation Routes
 +---------------------*/
-Route::get('/install', 'Install\\HomeController@index');
-Route::group(array('prefix'=> 'install'), function() {
+Route::get('/install', ['before' => 'notInstalled', 'uses' => 'Install\\HomeController@index']);
+Route::get('/install/success', 'Install\\SuccessController@index');
+Route::group(array('prefix'=> 'install', 'before' => 'notInstalled'), function() {
     Route::get('/check-permission', 'Install\\PermissionController@index');
     Route::get('/database-info', 'Install\\DatabaseController@index');
     Route::post('/database-info', ['before' => 'csrf', 'uses' => 'Install\\DatabaseController@post']);
     Route::get('/import', 'Install\\ImportController@index');
     Route::post('/import', ['before' => 'csrf', 'uses' => 'Install\\ImportController@post']);
-    Route::get('/success', 'Install\\SuccessController@index');
 });
 
-Route::get('/upgrade', 'Upgrade\\IndexController@index');
-Route::post('/upgrade', ['before' => 'csrf', 'uses' => 'Upgrade\\IndexController@upgrade']);
+Route::get('/upgrade', ['before' => 'adminAuth', 'uses' => 'Upgrade\\IndexController@index']);
+Route::post('/upgrade', ['before' => 'adminAuth|csrf', 'uses' => 'Upgrade\\IndexController@upgrade']);
 
 App::before(function($request)
 {
@@ -44,25 +44,25 @@ Route::get('/logout', 'LoginController@logout');
 Route::get('/forgot-password', 'LoginController@recover');
 Route::post('/forgot-password', ['before' => 'csrf', 'uses' => 'LoginController@recoverPost']);
 Route::get('/reset-password/{key}', 'LoginController@reset');
-Route::post('/reset-password/{key}', 'LoginController@resetPost');
-Route::post('/upload', ['before' => '', 'uses' => 'UploadController@index']);
+Route::post('/reset-password/{key}', ['before' => 'csrf', 'uses' => 'LoginController@resetPost']);
+Route::post('/upload', ['before' => 'csrf', 'uses' => 'UploadController@index']);
 Route::post('/upload/link', ['before' => 'csrf', 'uses' => 'UploadController@link']);
 Route::get('/upload/pre-success', 'UploadController@preSuccess');
 Route::get('/upload/success', 'UploadController@success');
-Route::post('/upload/success', ['before' => 'csrf', 'uses' => 'UploadController@updateEmail']);
+Route::post('/upload/success', ['before' => 'csrf|auth', 'uses' => 'UploadController@updateEmail']);
 Route::get('/v/{id}', 'ImageController@index');
 Route::get('/view/{uid}', 'ImageController@index');
 Route::get('/user/images', ['before' => 'auth', 'uses' => 'UserController@images']);
-Route::get('/image-delete/{id}', ['before' => 'auth', 'uses' => 'ImageController@delete']);
+Route::post('/image-delete/{id}', ['before' => 'csrf|auth', 'uses' => 'ImageController@delete']);
 Route::get('/user/change-password', ['before' => 'auth', 'uses' => 'UserController@password']);
 Route::post('/user/change-password', ['before' => 'csrf|auth', 'uses' => 'UserController@passwordPost']);
 Route::get('/gallery', 'GalleryController@index');
-Route::get('/user/set-image-type/{id}', ['before' => 'auth', 'uses' => 'ImageController@setType']);
+Route::post('/user/set-image-type/{id}', ['before' => 'csrf|auth', 'uses' => 'ImageController@setType']);
 Route::get('/user/image-settings', ['before' => 'auth', 'uses' => 'UserController@imageSettings']);
 Route::post('/user/image-settings', ['before' => 'csrf|auth', 'uses' => 'UserController@imageSettingsPost']);
 Route::get('/user/account', ['before' => 'auth', 'uses' => 'UserController@account']);
-Route::get('/image-report/{imageId}/{reasonId}', 'ImageController@report');
-Route::get('/image-like/{imageId}/{action}', 'ImageController@like');
+Route::post('/image-report/{imageId}/{reasonId}', ['before' => 'csrf', 'uses' => 'ImageController@report']);
+Route::post('/image-like/{imageId}/{action}', ['before' => 'csrf', 'uses' => 'ImageController@like']);
 Route::get('/p/{name}', 'PageController@index');
 Route::get('/image-nextprev/{id}', 'ImageController@nextPrev');
 Route::get('/crop/{id}', ['before' => 'auth', 'uses' => 'ImageController@crop']);
@@ -85,13 +85,13 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::get('/users', 'Admin\\UserController@index');
     Route::get('/user/edit/{id}', 'Admin\\UserController@edit');
     Route::post('/user/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\UserController@editPost']);
-    Route::get('/user/delete/{id}', 'Admin\\UserController@delete');
+    Route::post('/user/delete/{id}', ['before' => 'csrf', 'uses' => 'Admin\\UserController@delete']);
     Route::get('/user/images/{id}', 'Admin\\UserController@images');
     Route::get('/images', 'Admin\\ImageController@index');
-    Route::get('/image/delete/{id}', 'Admin\\ImageController@delete');
+    Route::post('/image/delete/{id}', ['before' => 'csrf', 'uses' => 'Admin\\ImageController@delete']);
     Route::get('/image/edit/{id}', 'Admin\\ImageController@edit');
     Route::post('/image/edit/{id}', ['before' =>'csrf', 'uses' => 'Admin\\ImageController@editPost']);
-    Route::get('/image/approve/{id}', 'Admin\\ImageController@approve');
+    Route::post('/image/approve/{id}', ['before' => 'csrf', 'uses' => 'Admin\\ImageController@approve']);
     Route::get('/image/{id}', 'Admin\\ImageController@view');
     Route::get('/settings', 'Admin\\SettingsController@index');
     Route::post('/settings', ['before' => 'csrf', 'uses' => 'Admin\\SettingsController@settingsPost']);
@@ -106,19 +106,32 @@ Route::group(array('prefix'=> 'admin', 'before' => 'adminAuth'), function() {
     Route::post('/page/add', ['before' => 'csrf', 'uses' => 'Admin\\PageController@addPost']);
     Route::get('/page/edit/{id}', 'Admin\\PageController@edit');
     Route::post('/page/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\PageController@editPost']);
-    Route::get('/page/delete/{id}', 'Admin\\PageController@delete');
+    Route::post('/page/delete/{id}', ['before' => 'csrf', 'uses' => 'Admin\\PageController@delete']);
     Route::get('/ads', 'Admin\\AdController@index');
     Route::get('/ad/edit/{id}', 'Admin\\AdController@edit');
     Route::post('/ad/edit/{id}', ['before' => 'csrf', 'uses' => 'Admin\\AdController@editPost']);
     Route::get('/servers', 'Admin\\ServerController@index');
     Route::post('/servers', ['before' => 'csrf', 'uses' => 'Admin\\ServerController@add']);
-    Route::get('/server/status-change/{id}', 'Admin\\ServerController@status');
+    Route::post('/server/status-change/{id}', ['before' => 'csrf', 'uses' => 'Admin\\ServerController@status']);
     Route::post('/server/edit', ['before' => 'csrf', 'uses' => 'Admin\\ServerController@edit']);
     Route::get('/server/test/{id}', 'Admin\\ServerController@test');
 });
 
 Route::filter('adminAuth', function()
 {
-    if (!Session::has('ADMIN_USERNAME') || !Session::has('ADMIN_PASSWORD'))
+    if (! Admin\AuthController::isLoggedIn()) {
         return Redirect::to('admin');
+    }
+
+    if (Session::has('ADMIN_MUST_CHANGE_PASSWORD') && ! Request::is('admin/change-password', 'admin/logout')) {
+        return Redirect::to('admin/change-password')
+            ->with('flash_error', 'You are using the default password. Please change it to continue.');
+    }
+});
+
+Route::filter('notInstalled', function()
+{
+    if (Installer::isInstalled()) {
+        App::abort(404);
+    }
 });

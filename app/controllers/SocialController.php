@@ -10,7 +10,15 @@ class SocialController extends BaseController {
             $email = $facebookUserInfo['email'];
             $name = $facebookUserInfo['name'];
 
+            if (empty($email)) {
+                return Redirect::to('/login')->with('flash_error', 'Your account has no verified email address.');
+            }
+
             $userInfo = User::where('email', $email)->first();
+
+            if ($userInfo && $userInfo->status == 'suspended') {
+                return Redirect::to('/login')->with('flash_error', 'Your account has been suspended by Administrator.');
+            }
 
             if ($userInfo) {
                 $userInfo->auth_by = 'facebook';
@@ -33,17 +41,28 @@ class SocialController extends BaseController {
 
     public function google()
     {
-        if(! Input::has('code')){
+        $state = Session::pull('google_oauth_state');
+
+        // The state proves that this visitor started the login.
+        if (! Input::has('code') || ! $state || $state !== Input::get('state')) {
             return Redirect::to('/');
         }
 
         $googleUserInfo = GoogleAuth::getUserInfo(Input::get('code'));
 
         if ($googleUserInfo) {
-            $email = $googleUserInfo['email'];
+            $email = empty($googleUserInfo['verified_email']) ? '' : $googleUserInfo['email'];
             $name = $googleUserInfo['name'];
 
+            if (empty($email)) {
+                return Redirect::to('/login')->with('flash_error', 'Your account has no verified email address.');
+            }
+
             $userInfo = User::where('email', $email)->first();
+
+            if ($userInfo && $userInfo->status == 'suspended') {
+                return Redirect::to('/login')->with('flash_error', 'Your account has been suspended by Administrator.');
+            }
 
             if ($userInfo) {
                 $userInfo->auth_by = 'google';

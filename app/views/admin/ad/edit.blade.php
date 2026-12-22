@@ -3,14 +3,14 @@
 @section('content')
 
 <div class="page-header">
-    <h1>Edit Advertisement: {{ $ad->name }}</h1>
+    <h1>Edit Advertisement: {{{ $ad->name }}}</h1>
 </div>
 
 <form method="post" action="" class="form-horizontal">
     {{ Form::token() }}
     <div class="form-group">
         <div class="col-md-8">
-            <textarea name="text" cols="10" class="form-control">{{ $ad->text }}</textarea>
+            <textarea name="text" cols="10" class="form-control">{{{ $ad->text }}}</textarea>
         </div>
     </div>
     <div class="form-group">

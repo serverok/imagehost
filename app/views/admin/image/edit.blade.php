@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="page-header">
-    <h1>Edit Image: {{ $imageInfo->file_name }}</h1>
+    <h1>Edit Image: {{{ $imageInfo->file_name }}}</h1>
 </div>
 
 <form method="post" action="" class="form-horizontal" role="form">

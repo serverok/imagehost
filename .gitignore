@@ -7,5 +7,11 @@ composer.lock
 .DS_Store
 Thumbs.db
 .idea
-uploads/
-thumb/
+uploads/*
+!uploads/.htaccess
+thumb/*
+!thumb/.htaccess
+.project
+.buildpath
+.settings
+1.php
