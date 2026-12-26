@@ -8,8 +8,8 @@ Options -Indexes
     RewriteEngine On
 
     # Never serve application files, dumps or hidden files
-    RewriteRule ^(app|bootstrap|vendor|sql|README|packages)(/|$) - [F,L,NC]
-    RewriteRule ^(artisan|composer\.(json|lock)|phpunit\.xml|server\.php)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|resources|routes|sql|storage|tests|vendor|README)(/|$) - [F,L,NC]
+    RewriteRule ^(artisan|composer\.(json|lock)|phpunit\.xml)$ - [F,L,NC]
     RewriteRule \.(sql|log|gz|zip|bak|sample|sqlite)$ - [F,L,NC]
     RewriteRule (^|/)\.(?!well-known) - [F,L]
 

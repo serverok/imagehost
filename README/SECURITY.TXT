@@ -6,19 +6,26 @@ NEW INSTALLATION
 
 1. Apache: AllowOverride must be on, the .htaccess files protect the site.
    Nginx: copy the rules from README/nginx.conf.sample.
-2. Check that http://YOUR-SITE/app/storage/logs/laravel.log does not open.
+2. Check that http://YOUR-SITE/storage/logs/laravel.log does not open.
 3. The installer shows a random admin password once. Save it.
 4. Use HTTPS.
 
-UPGRADE FROM 1.0 OR 1.1
+UPGRADE FROM 1.0, 1.1 OR 1.2
+
+Version 2 is built on Laravel 13 and needs PHP 8.3 or newer.
 
 1. Back up files and database.
-2. Upload the new files. Keep uploads, thumb, app/config/database.php and
-   app/mail_env.php from your site. If you do not have app/mail_env.php, copy
-   app/mail_env.php.sample to that name.
-3. Log in to the admin area, then open http://YOUR-SITE/upgrade
-4. Sites installed with the old default admin password are asked to change it.
-5. Older versions let visitors upload PHP files. Look for them, no result is
+2. Delete the old files, but keep these:
+
+   uploads
+   thumb
+   app/config/database.php
+
+3. Upload the new files. The folder storage must be writable by the web server.
+   Nginx: replace the rules with the ones in README/nginx.conf.sample.
+4. Log in to the admin area, then open http://YOUR-SITE/upgrade
+5. Sites installed with the old default admin password are asked to change it.
+6. Older versions let visitors upload PHP files. Look for them, no result is
    good:
 
    find uploads thumb -type f ! -iname "*.jpg" ! -iname "*.jpeg" ! -iname "*.png" ! -iname "*.gif" ! -iname "*.bmp" ! -name .htaccess
@@ -26,11 +33,14 @@ UPGRADE FROM 1.0 OR 1.1
    If any are found, the site was probably hacked: change the database, mail
    and admin passwords and check the server.
 
-An encryption key is made for each site in app/storage/meta/app_key.php. Keep
+An encryption key is made for each site in storage/meta/app_key.php. Keep
 it private. Everyone has to log in again after the upgrade.
 
 If the site is behind a proxy or Cloudflare, set trusted_proxies in
-app/config/security.php or restore the visitor IP in the web server.
+config/security.php or restore the visitor IP in the web server.
+
+Mailgun and Mandrill are no longer in the mail settings. Use their SMTP details
+with the SMTP driver.
 
 Private images are hidden on the site, but anyone who has the direct link to
 an image file can open it.

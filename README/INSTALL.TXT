@@ -12,8 +12,16 @@ IMAGE HOST SERVER REQUIREMENTS
 
 Script need following
 
-PHP 5.4 or latest.
-MySQL
+PHP 8.3 or newer, with the gd, curl, mbstring and pdo_mysql extensions.
+MySQL or MariaDB.
+
+The web server must be able to write to these folders:
+
+storage (and everything in it)
+uploads
+thumb
+
+If you downloaded the code from GitHub, first run: composer install --no-dev
 
 You can find more requirements at
 

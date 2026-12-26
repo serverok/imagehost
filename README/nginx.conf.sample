@@ -3,8 +3,8 @@
 # uploaded files are not protected.
 
 location ~ /\.(?!well-known) { return 404; }
-location ~* ^/(app|bootstrap|vendor|sql|README|packages)(/|$) { return 404; }
-location ~* (^/(artisan|composer\.(json|lock)|phpunit\.xml|server\.php)$|\.(sql|log|gz|zip|bak|sample|sqlite)$) { return 404; }
+location ~* ^/(app|bootstrap|config|resources|routes|sql|storage|tests|vendor|README)(/|$) { return 404; }
+location ~* (^/(artisan|composer\.(json|lock)|phpunit\.xml)$|\.(sql|log|gz|zip|bak|sample|sqlite)$) { return 404; }
 
 location ~* ^/(uploads|thumb)/ {
     location ~* \.(jpe?g|png|gif|bmp)$ {

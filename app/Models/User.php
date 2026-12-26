@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\UserToken;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+
+class User extends Authenticatable
+{
+    protected $hidden = ['password', 'remember_token'];
+
+    public static function sendActivationMail($userId) {
+        $user = self::find($userId);
+        $verifyUrl = url('/signup/verify/' . UserToken::create($user, UserToken::ACTIVATE));
+
+        Mail::send(['text' => 'emails.auth.verify'], [
+            'name' => $user->name,
+            'verifyUrl' => $verifyUrl,
+        ], function($message) use($user) {
+            $message->to($user->email, $user->name)
+                ->subject('[ImageHost] Account Verification');
+        });
+    }
+
+    public static function login($userId) {
+        Auth::loginUsingId($userId);
+    }
+
+    public static function logout()
+    {
+        Auth::logout();
+    }
+
+    public static function imageCount($id)
+    {
+        return Image::where('user_id', $id)->count();
+    }
+
+    public static function remove($id)
+    {
+        $images = Image::where('user_id', $id)->get();
+
+        foreach ($images as $image) {
+            Image::remove($image->id);
+        }
+
+        $userInfo = User::find($id);
+
+        if ($userInfo) {
+            $userInfo->delete();
+        }
+    }
+
+    public static function createAnonymous()
+    {
+        $name = 'anon_' . self::makeRandomName();
+
+        while (true) {
+            $user = self::where('name', $name)->first();
+
+            if (! $user) break;
+
+            $name = 'anon_' . self::makeRandomName();
+        }
+
+        $email = $name . '@anonymous.invalid';
+        $userPassword = Str::random(10);
+        $userPasswordHashed = Hash::make($userPassword);
+
+        $user = new User;
+        $user->name = $name;
+        $user->email = $email;
+        $user->password = $userPasswordHashed;
+        $user->status = 'active';
+        $user->auto = 1;
+        $user->save();
+
+        return $user->id;
+    }
+
+    public static function makeRandomName($length = 12)
+    {
+        return Str::random($length);
+    }
+}
