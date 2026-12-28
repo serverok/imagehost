@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Facade;
 // Anything not set here uses the Laravel default.
 return [
     'name' => 'ImageHost',
-    'version' => '2.0',
+    'version' => '2.0.1',
     'env' => env('APP_ENV', 'production'),
     'debug' => (bool) env('APP_DEBUG', false),
     'url' => env('APP_URL', 'http://localhost'),

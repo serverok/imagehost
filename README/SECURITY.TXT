@@ -10,6 +10,14 @@ NEW INSTALLATION
 3. The installer shows a random admin password once. Save it.
 4. Use HTTPS.
 
+UPGRADE FROM 2.0
+
+Version 2.0.1 updates the Carbon library, which had two security problems.
+Delete the "vendor" folder on your site and upload the new one, then replace
+composer.lock and config/app.php. The database and all other files stay as
+they are. If you changed config/app.php yourself, keep your own changes.
+
+
 UPGRADE FROM 1.0, 1.1 OR 1.2
 
 Version 2 is built on Laravel 13 and needs PHP 8.3 or newer.
