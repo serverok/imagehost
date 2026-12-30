@@ -21,9 +21,9 @@
             <div class="tab-content">
                 <br>
                 <div role="tabpanel" class="tab-pane fade in active" id="computer">
-                    <link href="/css/uploadfile.min.css" rel="stylesheet">
-                    <script src="/js/jquery.form.js"></script>
-                    <script src="/js/uploadfile.min.js"></script>
+                    <link href="/css/uploadfile.min.css?v={{ Config::get('app.version') }}" rel="stylesheet">
+                    <script src="/js/jquery.form.js?v={{ Config::get('app.version') }}"></script>
+                    <script src="/js/uploadfile.min.js?v={{ Config::get('app.version') }}"></script>
                     <div id="fileuploader"><img src="images/select-file-btn.png" class="img-responsive" alt="Select File"></div>
                     <div id="eventsmessage" class="text-danger"></div>
                     <script>

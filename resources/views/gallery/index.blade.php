@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', ($sort == 'viewed' ? 'Most viewed images' : 'Gallery') . ($images->currentPage() > 1 ? ', page ' . $images->currentPage() : ''))
+
 @section('content')
 
 <div class="page-header">

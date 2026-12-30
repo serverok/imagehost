@@ -103,6 +103,10 @@ $xss = '"><img src=x onerror=alert(1)>.png';
 $r = $b->upload("$dir/a.png", 'b' . $xss); $id = isset($r['json']['imageUid']) ? $r['json']['imageUid'] : 0; $uploaded[] = $id;
 foreach (array("/v/$id", "/upload/success?id=$id", "/image-nextprev/$id") as $p) { $r = $b->request($p); check("file name is escaped on " . strtok($p, '?'), $r['code'] == 200 && strpos($r['body'], '<img src=x') === false, $r['code']); }
 
+$r = $b->request('/js/ekko-lightbox.min.js'); check('image popup shows the file name as text', strpos($r['body'], 'title").html(') === false && strpos($r['body'], '(this.options.title||"&nbsp;")') === false);
+$r = $b->request("/v/$id"); check('image page has its own title and no AddThis', preg_match('/<title>b[^<]+ - /', $r['body']) && stripos($r['body'], 'addthis') === false);
+foreach (array('/sitemap.xml', '/sitemap-0.xml') as $p) { $r = $b->request($p); check("$p is valid XML", $r['code'] == 200 && @simplexml_load_string($r['body']) !== false, $r['code']); }
+
 echo "== Upload by URL\n";
 foreach (array('http://127.0.0.1/a.png', 'http://localhost/a.png', 'http://169.254.169.254/latest/meta-data/a.png', 'http://10.0.0.1/a.png', 'http://[::1]/a.png', 'http://2130706433/a.png', 'http://0x7f.1/a.png',
     'http://127.0.0.1.nip.io/a.png', 'http://example.com:22/a.png', 'http://example.com@127.0.0.1/a.png', 'file:///etc/passwd.png', 'ftp://example.com/a.png', 'http://example.com/a.png') as $url) {

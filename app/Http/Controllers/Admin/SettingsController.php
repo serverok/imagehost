@@ -28,7 +28,6 @@ class SettingsController extends Controller
         Settings::put('thumb_width', Request::input('thumb_width'));
         Settings::put('thumb_height', Request::input('thumb_height'));
         Settings::put('num_popular_images', Request::input('num_popular_images'));
-        Settings::put('addthis_pubid', Request::input('addthis_pubid'));
         Settings::put('facebook_app_id', Request::input('facebook_app_id'));
         Settings::put('facebook_app_secret', Request::input('facebook_app_secret'));
         Settings::put('google_client_id', Request::input('google_client_id'));

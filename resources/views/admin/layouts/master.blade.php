@@ -5,11 +5,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - ImageHost</title>
-    <link href="/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/css/admin.css" rel="stylesheet">
+    <link href="/css/bootstrap.min.css?v={{ Config::get('app.version') }}" rel="stylesheet">
+    <link href="/css/admin.css?v={{ Config::get('app.version') }}" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script src="/js/jquery.min.js"></script>
-    <script src="/js/post-links.js"></script>
+    <script src="/js/jquery.min.js?v={{ Config::get('app.version') }}"></script>
+    <script src="/js/post-links.js?v={{ Config::get('app.version') }}"></script>
 </head>
 <body>
 
@@ -91,7 +91,7 @@
     </div>
 </div>
 
-<script src="/js/bootstrap.min.js"></script>
+<script src="/js/bootstrap.min.js?v={{ Config::get('app.version') }}"></script>
 
 </body>
 </html>

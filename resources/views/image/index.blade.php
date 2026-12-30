@@ -1,8 +1,10 @@
 @extends('layouts.master')
 
+@section('title', $imageInfo->file_name)
+
 @section('content')
 
-<link href="/css/ekko-lightbox.min.css" rel="stylesheet">
+<link href="/css/ekko-lightbox.min.css?v={{ Config::get('app.version') }}" rel="stylesheet">
 
 <div class="page-header">
     <h1>{{ $imageInfo->file_name }}</h1>
@@ -95,23 +97,21 @@
                 </div>
             </div>
         </div>
-        @if (Settings::get('addthis_pubid'))
-        <!-- Go to www.addthis.com/dashboard to customize your tools -->
-        <script type="text/javascript">
-        var addthis_config = {
-             pubid: {!! json_encode(Settings::get('addthis_pubid'), JSON_HEX_TAG) !!}
-        }
-        </script>
-        <a href="http://www.addthis.com/bookmark.php?v=250" class="addthis_button">
-            <button class="btn btn-lg btn-default" title="Share">
+        <?php $shareUrl = urlencode(url('/v/' . $imageInfo->id)); $shareText = rawurlencode($imageInfo->file_name); ?>
+        <div class="btn-group">
+            <button type="button" class="btn btn-lg btn-default dropdown-toggle" title="Share" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="glyphicon glyphicon-share"></span>
             </button>
-        </a>
-        <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-523fe3f378137c01" async="async"></script>
-        @endif
+            <ul class="dropdown-menu dropdown-menu-right share-links">
+                <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener nofollow">Facebook</a></li>
+                <li><a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&amp;text={{ $shareText }}" target="_blank" rel="noopener nofollow">X (Twitter)</a></li>
+                <li><a href="https://wa.me/?text={{ $shareUrl }}" target="_blank" rel="noopener nofollow">WhatsApp</a></li>
+                <li><a href="mailto:?subject={{ $shareText }}&amp;body={{ $shareUrl }}">Email</a></li>
+            </ul>
+        </div>
     </div>
 </div>
-<script src="/js/ekko-lightbox.min.js"></script>
+<script src="/js/ekko-lightbox.min.js?v={{ Config::get('app.version') }}"></script>
 <script>
 $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
     event.preventDefault();

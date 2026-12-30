@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', 'Resend activation mail')
+
 @section('content')
 
 <div class="page-header">

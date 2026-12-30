@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', 'Forgot password')
+
 @section('content')
 <div class="row">
     <div class="reset-password col-md-offset-2 col-md-8">

@@ -11,6 +11,7 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SignupController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UserController;
@@ -68,6 +69,8 @@ Route::get('/p/{name}', [PageController::class, 'index']);
 Route::get('/image-nextprev/{id}', [ImageController::class, 'nextPrev']);
 Route::get('/crop/{id}', [ImageController::class, 'crop'])->middleware('active');
 Route::post('/crop/{id}', [ImageController::class, 'crop'])->middleware('active');
+Route::get('/sitemap.xml', [SitemapController::class, 'index']);
+Route::get('/sitemap-{number}.xml', [SitemapController::class, 'images'])->where('number', '[0-9]{1,5}');
 Route::get('/social/facebook', [SocialController::class, 'facebook']);
 Route::get('/social/google', [SocialController::class, 'google']);
 

@@ -45,7 +45,6 @@ class ImageController extends Controller
         return View::make('image.index', [
             'imageInfo' => $imageInfo,
             'userLiked' => $userLiked,
-            'htmlTitle' => $imageInfo->file_name,
             'imageUrl' => asset('thumb/' . $imageInfo->folder . '/' . $imageInfo->id . '.' . $imageInfo->file_extn),
         ]);
     }

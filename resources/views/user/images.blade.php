@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', 'My images')
+
 @section('content')
 
 <div class="page-header">

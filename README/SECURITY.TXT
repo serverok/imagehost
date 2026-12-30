@@ -10,13 +10,20 @@ NEW INSTALLATION
 3. The installer shows a random admin password once. Save it.
 4. Use HTTPS.
 
-UPGRADE FROM 2.0
+UPGRADE FROM 2.0 OR 2.0.1
 
-Version 2.0.1 updates the Carbon library, which had two security problems.
-Delete the "vendor" folder on your site and upload the new one, then replace
-composer.lock and config/app.php. The database and all other files stay as
-they are. If you changed config/app.php yourself, keep your own changes.
+Version 2.0.2 fixes a security hole: an uploaded file name could run
+JavaScript in the image popup, also for the admin. It also updates
+jQuery, Bootstrap and PHP libraries with known security problems, and has
+share links without AddThis, page titles and /sitemap.xml.
 
+1. Back up files and database.
+2. Delete the folder vendor on your site, then upload the new files over the
+   old ones. Do not delete storage, uploads, thumb or app/config, they hold
+   your settings and images.
+3. If you changed files in config yourself, keep your own changes, but not the
+   old version number in config/app.php.
+4. The database does not change, /upgrade is not needed.
 
 UPGRADE FROM 1.0, 1.1 OR 1.2
 

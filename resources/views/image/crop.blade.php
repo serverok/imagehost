@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', 'Crop image')
+
 @section('content')
 
 <div class="page-header">
@@ -19,8 +21,8 @@
     {{ Form::token() }}
 </form>
 
-<script src="{{ asset('js/jquery.Jcrop.js') }}"></script>
-<script src="{{ asset('js/jquery.Jcrop_custom.js') }}"></script>
-<link rel="stylesheet" href="{{ asset('css/jquery.Jcrop.css') }}">
+<script src="{{ asset('js/jquery.Jcrop.js') }}?v={{ Config::get('app.version') }}"></script>
+<script src="{{ asset('js/jquery.Jcrop_custom.js') }}?v={{ Config::get('app.version') }}"></script>
+<link rel="stylesheet" href="{{ asset('css/jquery.Jcrop.css') }}?v={{ Config::get('app.version') }}">
 
 @stop

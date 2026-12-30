@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('title', 'Image settings')
+
 @section('content')
 
 <div class="row">

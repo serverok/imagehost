@@ -2,7 +2,7 @@
 
 @section('content')
 
-<link href="/css/ekko-lightbox.min.css" rel="stylesheet">
+<link href="/css/ekko-lightbox.min.css?v={{ Config::get('app.version') }}" rel="stylesheet">
 
 <div class="page-header">
     <h1>{{ $imageInfo->file_name }}</h1>
@@ -74,7 +74,7 @@
     </tr>
 </table>
 
-<script src="/js/ekko-lightbox.min.js"></script>
+<script src="/js/ekko-lightbox.min.js?v={{ Config::get('app.version') }}"></script>
 <script>
 $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event){
     event.preventDefault();

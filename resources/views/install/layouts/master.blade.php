@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Image Hosting Script Installation</title>
     <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-    <link href="/css/bootstrap.min.css" rel="stylesheet">
-    <script src="/js/jquery.min.js"></script>
+    <link href="/css/bootstrap.min.css?v={{ Config::get('app.version') }}" rel="stylesheet">
+    <script src="/js/jquery.min.js?v={{ Config::get('app.version') }}"></script>
 </head>
 <body>
     <div class="container">
